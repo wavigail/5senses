@@ -5,11 +5,164 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>מעבדת הדמויות · Verse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="verse.css">
 <style>
-.shop-hero{background:radial-gradient(ellipse 55% 80% at 80% 0%,#e9a23b26,transparent 65%),var(--night);padding-block:44px 28px}
-.shop-hero .wrap{display:grid;gap:12px}
+/* Lab: a workbench. Steps on the right (stepper), the journal always open beside them. Paper = things the teen makes; night panels = tools. */
+.lab-hero{background:radial-gradient(ellipse 45% 90% at 80% 0%,#e9a23b24,transparent 65%),radial-gradient(ellipse 40% 70% at 8% 20%,#f08a5d1c,transparent 70%),var(--night);padding-block:40px 22px}
+.lab-hero .wrap{display:grid;gap:12px}
+.real{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:.78rem;border-radius:999px;padding:3px 10px;border:1px solid var(--line);color:var(--muted);background:var(--night2)}
+.chip b{font-weight:600;color:var(--text)}
+.chip.work{border-color:#7fd39a66}.chip.work b{color:var(--good)}
+.chip.mock{border-color:#f08a5d66}.chip.mock b{color:var(--ai)}
+.chip.human{border-color:#6fa5ee66}.chip.human b{color:var(--human)}
+.stepper{position:sticky;top:calc(env(safe-area-inset-top,0px) + 63px);z-index:40;background:var(--night);border-bottom:1px solid #ffffff14}
+.stepper ol{list-style:none;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding-block:8px;scrollbar-width:none;counter-reset:st}
+.stepper li{flex:none}
+.stepper button{display:flex;align-items:center;gap:8px;white-space:nowrap;border:0;background:none;color:var(--muted);font:inherit;font-size:.92rem;padding:6px 12px 6px 14px;border-radius:999px;cursor:pointer}
+.stepper button::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--night3);font-size:.78rem;font-weight:700;color:var(--text)}
+.stepper button.on{background:var(--night2);color:var(--text)}
+.stepper button.on::before{background:var(--lamp);color:var(--lamp-ink)}
+.stepper button.done::before{content:"✓";background:#7fd39a33;color:var(--good)}
+.stepper button:disabled{opacity:.45;cursor:not-allowed}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start;padding-block:28px 60px}
+@media (max-width:980px){.bench{grid-template-columns:1fr}}
+.step{display:grid;gap:18px;min-width:0}
+.step-head{display:grid;gap:6px}
+.step-head p{color:var(--muted);max-width:62ch}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.panel{background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;min-width:0}
+.panel h3{font-size:1rem}
+.sheet{background:var(--paper);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:14px;min-width:0}
+.sheet .muted{color:#5c607a}
+.field{display:grid;gap:5px;font-size:.88rem;color:inherit}
+.field>span{font-weight:600}
+.field small{color:#6a6d85;font-weight:400}
+.sheet input[type=text],.sheet textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fffdf7;border:1px solid #1c203626;border-radius:10px;padding:9px 12px}
+.sheet textarea{min-height:110px;resize:vertical;line-height:1.7}
+.sheet input:focus,.sheet textarea:focus{outline:2px solid var(--lamp);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.two{grid-template-columns:1fr}}
+.musts{display:grid;gap:8px}
+.musts label{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:8px}
+.musts label b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--human);color:#0d1a33;font-size:.8rem}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.why{font-size:.88rem;color:var(--lamp)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-sm{padding:7px 14px;font-size:.88rem}
+/* prompt */
+.prompt{display:grid;gap:8px}
+.prompt pre{margin:0;white-space:pre-wrap;font:400 .88rem/1.7 var(--f-text);background:var(--night);border:1px dashed #f08a5d66;border-radius:12px;padding:12px 14px;color:var(--text);max-height:220px;overflow:auto}
+.ai-av{width:40px;height:40px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#ffd1b8,var(--ai) 60%,#b8410f);display:grid;place-items:center;color:#2a1206;font:800 1rem var(--f-head);box-shadow:0 0 0 4px #f08a5d33}
+.ai-row{display:flex;gap:12px;align-items:center}
+.ai-row p{font-size:.9rem;color:var(--muted)}
+/* sketches */
+.sketches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.sketches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sketches{grid-template-columns:1fr}}
+.sk{background:var(--paper);color:var(--ink);border-radius:16px;padding:12px;display:grid;gap:10px;align-content:start;border:2px solid transparent;min-width:0}
+.sk.chosen{border-color:var(--lamp);box-shadow:0 0 0 4px #e9a23b33}
+.sk.p{opacity:.6}
+.sk-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem}
+.sk-top b{font-size:.92rem}
+.src{font-size:.7rem;font-weight:700;border-radius:6px;padding:1px 7px;background:#f08a5d2e;color:#9a3a10}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fffdf7;border-radius:10px;border:1px solid #1c20361a}
+.views figure{margin:0;display:grid;justify-items:center;padding:6px 2px 4px}
+.views svg{width:100%;height:auto;max-height:230px}
+.views figcaption{font-size:.7rem;color:#6a6d85}
+.views img{grid-column:1/-1;width:100%;height:220px;object-fit:contain}
+.ticks{display:grid;gap:4px;font-size:.84rem}
+.ticks label{display:flex;gap:8px;align-items:center}
+.ticks input{accent-color:var(--human);width:17px;height:17px;color-scheme:light}
+.ashaf{display:flex;gap:6px;flex-wrap:wrap}
+.ashaf button{border-radius:999px;border:1px solid #1c203633;background:#fffdf7;color:var(--ink);font:inherit;font-size:.8rem;padding:4px 12px;cursor:pointer}
+.ashaf button:hover{border-color:var(--ink)}
+.ashaf button.on[data-v=a]{background:#f08a5d;border-color:#f08a5d;color:#2a1206}
+.ashaf button.on[data-v=s]{background:var(--human);border-color:var(--human);color:#0d1a33}
+.ashaf button.on[data-v=p]{background:#3a3e58;border-color:#3a3e58;color:#fff}
+.note{display:flex;gap:6px}
+.note input{flex:1;min-width:0;font:inherit;font-size:.85rem;border:1px solid #1c203633;border-radius:10px;padding:6px 10px;background:#fffdf7;color:var(--ink)}
+.pickme{font-size:.84rem;display:flex;gap:6px;align-items:center;font-weight:600}
+.pickme input{accent-color:var(--lamp);width:17px;height:17px}
+.upload{border:2px dashed var(--line);background:var(--night2);color:var(--text);display:grid;place-items:center;text-align:center;min-height:200px;cursor:pointer}
+.upload:hover{border-color:var(--lamp)}
+.upload p{font-size:.88rem;color:var(--muted);max-width:28ch}
+.upload p b{color:var(--text)}
+.drawing svg{animation:draw 1s ease-out both}
+@keyframes draw{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+/* generator */
+.gen{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.gen{grid-template-columns:1fr}}
+.ctl{display:grid;gap:5px;font-size:.88rem}
+.ctl>span{display:flex;justify-content:space-between;color:var(--muted)}
+.ctl>span b{color:var(--text);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:var(--lamp)}
+.ctl input[type=text]{width:100%;font:inherit;font-size:.95rem;background:var(--night);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--text)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:var(--night);border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+.seg button.on{border-color:var(--lamp);color:var(--text);background:#e9a23b1a}
+.cutfile{background:#fffdf7;border-radius:14px;padding:10px;overflow-x:auto}
+.cutfile svg{display:block;width:100%;min-width:420px;height:auto}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:.78rem;color:#5c607a}
+.layers b{display:block;color:var(--ink);font-size:.85rem}
+.side3d{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:520px){.side3d{grid-template-columns:1fr}}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.88rem}
+.checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:start}
+.checks li::before{content:"✓";color:var(--good);font-weight:700}
+.checks li.warn::before{content:"!";color:var(--lamp)}
+.checks li.err::before{content:"✕";color:#ff8a8a}
+.checks li.err{color:#ffc4c4}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:#5c607a}
+.legend i{display:inline-block;width:16px;height:0;border-top:2px solid #e0201a;vertical-align:middle;margin-inline-end:5px}
+.legend i.e{border:0;height:10px;width:10px;background:#111;border-radius:2px}
+/* print check */
+.parts{display:grid;gap:10px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) 120px 110px;gap:10px;align-items:center;background:var(--night);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+@media (max-width:600px){.part{grid-template-columns:1fr 1fr}.part .nm{grid-column:1/-1}}
+.part .nm{display:grid;gap:2px;min-width:0}
+.part .nm small{color:var(--muted);font-size:.78rem}
+.part input{width:100%;font:inherit;background:var(--night2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:var(--text);font-variant-numeric:tabular-nums}
+.st{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px;text-align:center}
+.st.ok{background:#7fd39a22;color:var(--good)}.st.mid{background:#e9a23b22;color:var(--lamp)}.st.bad{background:#ff8a8a22;color:#ff9c9c}
+.fix{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--muted)}
+.fix button{border-radius:999px;border:1px solid var(--line);background:var(--night2);color:var(--text);font:inherit;font-size:.8rem;padding:3px 10px;cursor:pointer}
+.fix button.on{border-color:var(--human);background:#6fa5ee26}
+.addpart{display:flex;gap:8px;flex-wrap:wrap}
+.addpart input{flex:1 1 180px;font:inherit;background:var(--night);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--text)}
+/* summary */
+.sum{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:700px){.sum{grid-template-columns:1fr}}
+.sum-fig{background:#fffdf7;border-radius:14px;padding:8px;display:grid;place-items:center}
+.sum-fig svg,.sum-fig img{width:100%;max-height:300px;height:auto;object-fit:contain}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:.92rem;margin:0}
+.facts dt{color:#5c607a}
+.facts dd{margin:0;font-weight:600}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.next{grid-template-columns:1fr}}
+.next div{background:var(--night);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+.next b{color:var(--text)}
+/* journal (side) */
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 124px);display:grid;gap:14px}
+@media (max-width:980px){.side{position:static}}
+.journal ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:360px;overflow:auto;font-size:.84rem}
+.journal li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;color:var(--muted)}
+.journal li span b{color:var(--text);font-weight:600}
+.jt{font-weight:700;border-radius:6px;padding:0 6px;font-size:.72rem;height:fit-content;white-space:nowrap}
+.jt.a{background:#f08a5d33;color:#ffc2a6}.jt.s{background:#6fa5ee33;color:#bcd6fb}.jt.p{background:#ffffff1a;color:var(--text)}.jt.h{background:#6fa5ee1f;color:var(--human);border:1px solid #6fa5ee55}.jt.r{background:#7fd39a22;color:var(--good)}
+.trans{display:grid;gap:4px}
+.trans .bar{height:8px;border-radius:99px;background:var(--human);overflow:hidden;display:flex;justify-content:flex-end}
+.trans .bar i{display:block;background:var(--ai);transition:width .3s}
+.trans .key{display:flex;gap:12px;flex-wrap:wrap;font-size:.76rem;color:var(--muted)}
+.trans .key span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:middle;background:var(--human)}
+.trans .key span.ai::before{background:var(--ai)}
+details.truth{background:var(--night2);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:.86rem}
+details.truth summary{cursor:pointer;font-weight:600}
+details.truth ul{margin:10px 0 0;padding-inline-start:1.1em;display:grid;gap:6px;color:var(--muted)}
+details.truth b{color:var(--text);font-weight:600}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,120px);background:var(--paper);color:var(--ink);padding:12px 20px;border-radius:14px;font-weight:600;box-shadow:0 18px 40px -10px #000c;transition:transform .35s;z-index:90;visibility:hidden;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
 </style>
 </head>
 <body>
@@ -58,24 +211,469 @@
     <a href="prince.html">הנסיך הקטן</a>
     <a href="studio.html">הסטודיו</a>
     <a href="build.html">אזור הבנייה</a>
-    <a href="lab.html">מעבדת הדמויות</a>
-    <a href="shop.html" aria-current="page">חנות</a>
+    <a href="lab.html" aria-current="page">מעבדת הדמויות</a>
+    <a href="shop.html">חנות</a>
   </nav>
-  <button class="cart-btn" id="openCart" aria-label="הסל שלי"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><b id="count" hidden>0</b></button>
+  <a class="btn btn-lamp" href="index.html#try">לסרוק דמות</a>
   <a class="me" href="me.html" aria-label="המדף שלי">נ</a>
 </div></header>
+
 <main>
-<section class="shop-hero"><div class="wrap">
-  <span class="eyebrow">מעבדת הדמויות</span>
-  <h1>המעבדה נפתחת בקרוב</h1>
-  <p class="lead">כאן תוכלו לעצב דמות חדשה מאפס: סקיצה, בסיס עץ עם כיס לשבב, ובדיקה שהכול יוצא טוב בהדפסה.</p>
-  <a class="btn" href="index.html" style="justify-self:start">חזרה למדף</a>
+<section class="lab-hero"><div class="wrap">
+  <span class="eyebrow" style="margin:0">מעבדת הדמויות</span>
+  <h1><span class="hk-sr">מעצבים דמות חדשה למדף</span><span class="hk" aria-hidden="true"><svg viewBox="0 267 2764 1000" style="width:2.764em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M170 934C222 955 357 945 415 941C438 940 438 937 440 915C442 891 441 868 439 844C433 781 391 729 323 727C263 725 223 726 147 726C131 728 125 731 121 747C119 762 117 841 118 865C121 902 133 921 170 934ZM427 1066C238 1069 238 1073 165 1065C134 1062 93 1044 86 998C82 964 87 929 90 895L99 728L54 725C44 724 41 714 43 705C50 672 59 639 71 608C75 597 81 595 92 595C155 595 306 594 342 595C422 597 468 651 475 732C479 780 493 1065 427 1066Z M672 811V796C672 776 678 724 641 716C613 710 567 712 546 711C528 710 523 705 526 689C537 635 538 627 544 602C545 596 547 592 553 592H579H633C663 592 705 602 705 655C705 689 705 766 684 809C680 817 673 818 672 811Z M828 592H1032C1098 592 1148 634 1155 705C1162 749 1150 823 1141 867C1138 882 1133 924 1128 940C1146 940 1188 941 1228 932C1236 930 1242 933 1240 941C1232 978 1218 1017 1205 1049C1202 1056 1197 1067 1188 1067H763C740 1067 736 1062 743 1038L768 950C772 939 773 939 784 939L1018 940C1063 940 1095 941 1101 913C1116 845 1112 734 1006 725C965 722 965 724 938 724C874 725 778 727 785 701L812 605C814 596 819 592 828 592Z M1359 598C1376 612 1375 614 1393 627C1450 668 1497 702 1547 730C1554 714 1559 702 1568 686C1605 624 1647 580 1731 585C1750 586 1761 591 1755 611C1746 647 1738 671 1731 698C1730 706 1726 711 1714 711C1654 706 1603 717 1581 745C1589 750 1668 793 1686 805C1746 846 1730 900 1714 966C1702 1010 1674 1036 1636 1050C1586 1071 1436 1104 1297 1035C1289 1031 1288 1022 1290 1012C1299 984 1307 958 1320 926C1323 919 1323 919 1334 924C1428 967 1486 968 1579 959C1607 956 1697 940 1657 916C1574 866 1569 865 1446 801C1423 789 1305 716 1309 689C1313 675 1330 626 1343 600C1345 594 1352 592 1359 598Z M2009 939C2074 924 2135 901 2171 842C2179 829 2182 816 2181 800C2175 746 2141 710 2087 700C2075 697 2067 690 2069 677C2075 648 2080 617 2087 590C2092 576 2100 571 2113 573C2145 579 2177 595 2194 621C2213 649 2222 683 2220 716C2216 783 2203 854 2181 917C2119 1072 1975 1074 1806 1077C1778 1077 1748 1078 1754 1058C1768 1009 1759 1039 1777 982C1785 956 1786 950 1814 950L1908 952C1927 952 1983 953 1989 927C1994 905 1994 876 1986 852C1977 824 1966 797 1949 771C1929 742 1905 720 1870 711C1843 703 1842 700 1849 672C1855 645 1862 619 1872 595C1876 583 1882 580 1894 583C1944 596 1980 628 2003 673C2035 731 2043 766 2032 835C2026 862 2021 894 2013 919C2011 926 2010 931 2009 939Z M2368 853C2366 832 2365 810 2361 795C2351 756 2337 723 2299 712C2286 709 2286 710 2287 702C2294 666 2303 632 2317 594C2320 588 2328 585 2338 589C2394 608 2400 647 2416 697C2430 673 2448 650 2471 626C2530 568 2664 602 2711 655C2753 703 2753 747 2746 798C2740 853 2726 907 2706 961C2688 1012 2653 1043 2592 1054C2518 1068 2404 1072 2331 1061C2307 1057 2311 1056 2315 1042C2320 1013 2329 985 2337 955C2344 935 2345 935 2374 938C2459 950 2689 963 2704 862C2718 771 2595 694 2492 723C2451 735 2426 766 2403 805L2375 855C2371 861 2368 858 2368 853Z"/></svg> <svg viewBox="0 267 1837 1000" style="width:1.837em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M509 1047C505 1025 508 1006 508 986C508 929 507 872 488 827C457 749 402 721 318 724L247 725C247 731 255 900 242 946C219 1031 154 1087 47 1067C19 1062 28 1058 37 1025L56 952C63 927 66 930 102 935C158 943 189 927 209 887C231 844 217 771 217 726C187 726 152 728 140 728C118 728 114 724 116 701C116 699 138 616 148 596C150 592 153 592 158 592C204 592 338 591 374 592C449 595 483 614 511 682C527 719 533 749 533 800C533 889 533 950 529 1026C528 1033 526 1040 521 1049C517 1056 510 1055 509 1047Z M753 1061C750 1051 752 1020 752 1004V908C752 788 746 721 663 721H611C594 721 614 655 632 600C634 594 637 592 642 592H727C810 592 788 949 766 1043C765 1051 757 1073 753 1061Z M934 853C932 832 931 810 927 795C917 756 903 723 865 712C852 709 852 710 853 702C860 666 869 632 883 594C886 588 894 585 904 589C960 608 966 647 982 697C996 673 1014 650 1037 626C1096 568 1230 602 1277 655C1319 703 1319 747 1312 798C1306 853 1292 907 1272 961C1254 1012 1219 1043 1158 1054C1084 1068 970 1072 897 1061C873 1057 877 1056 881 1042C886 1013 895 985 903 955C910 935 911 935 940 938C1025 950 1255 963 1270 862C1284 771 1161 694 1058 723C1017 735 992 766 969 805L941 855C937 861 934 858 934 853Z M1692 1058C1666 1031 1619 972 1615 919C1611 875 1611 830 1621 788L1626 766C1633 732 1633 723 1604 723C1541 722 1503 724 1428 722C1396 721 1348 725 1351 707L1380 604C1383 596 1388 592 1398 592C1615 593 1615 593 1799 592C1822 592 1828 591 1821 612C1811 647 1806 671 1795 705C1793 715 1787 723 1775 724C1741 723 1721 723 1687 724C1659 726 1655 732 1654 768C1654 803 1665 836 1689 863L1728 905C1734 912 1740 920 1739 932C1732 967 1724 1012 1712 1053C1709 1065 1700 1067 1692 1058Z"/></svg> <svg viewBox="0 267 2531 1000" style="width:2.531em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M123 783C126 777 136 766 132 797C125 845 143 881 182 902C196 912 210 921 224 928C237 934 242 942 240 955C231 991 221 1026 208 1060C204 1073 196 1073 187 1068C168 1057 148 1047 131 1033C92 1002 80 959 85 912C90 871 106 826 123 783ZM779 1055C776 1045 777 1021 777 1005V918C769 797 734 724 663 722C628 721 94 722 59 722C36 722 62 657 80 604C83 596 89 592 98 592H210C259 592 627 591 659 592C706 593 739 599 766 622C849 690 813 945 792 1037C791 1045 781 1061 779 1055Z M1053 748 1072 701C1112 596 1180 586 1269 585C1281 584 1288 590 1287 604C1280 646 1271 672 1261 712C1258 723 1253 725 1241 724C1203 718 1122 717 1090 746C1080 755 1061 767 1062 794C1063 835 1068 891 1062 931C1062 934 1327 842 1390 808C1439 781 1441 788 1412 732C1402 712 1375 692 1384 661C1394 629 1399 598 1415 567C1418 561 1423 560 1427 565C1469 613 1489 666 1478 727C1471 770 1457 813 1442 853C1430 884 1409 909 1381 927C1325 962 1209 997 1149 1022C1102 1041 1083 1048 1014 1077C1008 1080 1003 1077 1003 1070C1004 1051 1007 1032 1010 1014C1022 942 1011 872 982 806C963 760 930 726 880 712C870 709 867 704 869 695C876 660 887 624 899 590C906 574 917 576 930 582C979 602 1011 639 1030 687C1036 702 1047 728 1053 748Z M1860 1058C1834 1031 1787 972 1783 919C1779 875 1779 830 1789 788L1794 766C1801 732 1801 723 1772 723C1709 722 1671 724 1596 722C1564 721 1516 725 1519 707L1548 604C1551 596 1556 592 1566 592C1783 593 1783 593 1967 592C1990 592 1996 591 1989 612C1979 647 1974 671 1963 705C1961 715 1955 723 1943 724C1909 723 1889 723 1855 724C1827 726 1823 732 1822 768C1822 803 1833 836 1857 863L1896 905C1902 912 1908 920 1907 932C1900 967 1892 1012 1880 1053C1877 1065 1868 1067 1860 1058Z M2084 592H2191H2326C2398 592 2488 586 2501 730C2508 810 2504 965 2482 1038C2480 1046 2463 1064 2463 1056L2459 933C2455 858 2451 721 2351 721H2177C2162 721 2157 729 2157 743C2157 819 2183 869 2227 933C2232 941 2233 946 2232 953C2223 988 2212 1022 2199 1055C2187 1071 2182 1069 2174 1055C2151 1016 2131 975 2115 933C2098 890 2090 845 2103 799C2111 772 2117 770 2124 748C2130 729 2126 720 2100 720C2059 720 2044 724 2047 714C2061 658 2062 655 2074 600C2075 595 2079 592 2084 592Z"/></svg> <svg viewBox="0 267 1960 1000" style="width:1.960em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M301 806C309 804 308 813 308 817L289 921C287 933 282 942 269 944C167 956 70 957 70 856L69 720L35 719C21 719 1 713 5 696L37 600C38 594 42 592 47 592L268 591C402 592 423 684 424 751C429 984 429 1217 429 1368C429 1479 396 1470 395 1429C393 1354 397 1108 396 1068C390 855 418 718 228 718L129 720C86 720 96 788 136 808C183 832 257 817 301 806Z M831 1058C805 1031 758 972 754 919C750 875 750 830 760 788L765 766C772 732 772 723 743 723C680 722 642 724 567 722C535 721 487 725 490 707L519 604C522 596 527 592 537 592C754 593 754 593 938 592C961 592 967 591 960 612C950 647 945 671 934 705C932 715 926 723 914 724C880 723 860 723 826 724C798 726 794 732 793 768C793 803 804 836 828 863L867 905C873 912 879 920 878 932C871 967 863 1012 851 1053C848 1065 839 1067 831 1058Z M1106 832C1094 777 1070 745 1030 717C1021 712 1024 704 1025 696C1033 673 1053 621 1063 598C1071 580 1082 578 1096 593C1128 633 1140 652 1156 684C1195 622 1272 574 1364 613C1430 640 1471 696 1493 761C1510 816 1505 874 1494 931C1441 1191 1272 1255 1072 1292C922 1317 784 1317 629 1319C574 1320 526 1314 477 1310C446 1307 447 1301 449 1274C450 1250 459 1218 465 1194C470 1178 478 1165 494 1165C561 1162 631 1180 766 1173C1059 1164 1440 1133 1447 927C1449 869 1416 819 1371 777C1325 735 1271 721 1212 738C1179 747 1159 775 1141 810C1137 819 1134 828 1129 837C1123 849 1109 846 1106 832Z M1558 415C1571 415 1576 446 1577 461C1578 472 1578 497 1578 547C1578 587 1596 593 1615 593C1686 593 1793 592 1864 593C1926 593 1927 656 1927 722C1927 771 1900 1017 1625 1061C1574 1069 1569 1062 1579 1011L1594 958C1598 944 1594 940 1615 937C1696 926 1824 878 1873 812C1894 783 1883 733 1848 724C1835 721 1820 721 1807 721H1606C1558 721 1533 701 1534 666C1536 598 1539 560 1545 473C1546 459 1545 426 1558 415Z"/></svg></span></h1>
+  <p class="lead">מתארים דמות מספר שאוהבים, מקבלים סקיצות מהבינה, בונים לה בסיס עם שבב, ובודקים שאפשר להדפיס אותה. <b>אתם מחליטים בכל שלב</b>, וכל החלטה נרשמת ביומן האש״ף.</p>
+  <div class="real" aria-label="מה עובד כאן באמת">
+    <span class="chip human"><b>אתם:</b> התיאור, הבחירות, הבדיקה</span>
+    <span class="chip mock"><b>בינה:</b> הסקיצות (בעמוד הזה הדגמה)</span>
+    <span class="chip work"><b>עובד באמת:</b> ההנחיה לבינה, מחולל הבסיס, בדיקת ההדפסה</span>
+  </div>
 </div></section>
+
+<nav class="stepper" aria-label="שלבי המעבדה"><div class="wrap"><ol id="stepper">
+  <li><button data-go="0">מתארים</button></li>
+  <li><button data-go="1">סקיצות</button></li>
+  <li><button data-go="2">מחולל הבסיס</button></li>
+  <li><button data-go="3">בדיקת הדפסה</button></li>
+  <li><button data-go="4">להגשה</button></li>
+</ol></div></nav>
+
+<div class="wrap bench">
+<div style="display:grid;gap:18px;min-width:0">
+
+<!-- STEP 1 -->
+<section class="step" id="s0" aria-labelledby="h0">
+  <div class="step-head">
+    <div class="who"><span class="chip human"><b>אתם</b></span></div>
+    <h2 id="h0"><span class="hk-sr">מי הדמות שלכם?</span><span class="hk" aria-hidden="true"><svg viewBox="0 267 728 1000" style="width:0.728em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M165 811V796C165 776 171 724 134 716C106 710 60 712 39 711C21 710 16 705 19 689C30 635 31 627 37 602C38 596 40 592 46 592H72H126C156 592 198 602 198 655C198 689 198 766 177 809C173 817 166 818 165 811Z M332 853C330 832 329 810 325 795C315 756 301 723 263 712C250 709 250 710 251 702C258 666 267 632 281 594C284 588 292 585 302 589C358 608 364 647 380 697C394 673 412 650 435 626C494 568 628 602 675 655C717 703 717 747 710 798C704 853 690 907 670 961C652 1012 617 1043 556 1054C482 1068 368 1072 295 1061C271 1057 275 1056 279 1042C284 1013 293 985 301 955C308 935 309 935 338 938C423 950 653 963 668 862C682 771 559 694 456 723C415 735 390 766 367 805L339 855C335 861 332 858 332 853Z"/></svg> <svg viewBox="0 267 2759 1000" style="width:2.759em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M919 1047C915 1025 918 1006 918 986C918 929 917 872 898 827C867 749 812 721 728 724C712 724 266 724 244 725C244 825 249 860 240 928C228 1022 208 1072 97 1066C36 1063 47 1067 47 1011C47 991 47 971 49 950C53 914 55 914 91 920C139 927 175 927 201 889C225 854 214 771 214 726C184 726 149 728 137 728C115 728 111 724 113 701C113 699 135 616 145 596C147 592 150 592 155 592C201 592 748 591 784 592C859 595 893 614 921 682C937 719 943 749 943 800C943 889 943 950 939 1026C938 1033 936 1040 931 1049C927 1056 920 1055 919 1047Z M1173 1061C1170 1051 1172 1020 1172 1004V908C1172 788 1166 721 1083 721H1031C1014 721 1034 655 1052 600C1054 594 1057 592 1062 592H1147C1230 592 1208 949 1186 1043C1185 1051 1177 1073 1173 1061Z M1354 853C1352 832 1351 810 1347 795C1337 756 1323 723 1285 712C1272 709 1272 710 1273 702C1280 666 1289 632 1303 594C1306 588 1314 585 1324 589C1380 608 1386 647 1402 697C1416 673 1434 650 1457 626C1516 568 1650 602 1697 655C1739 703 1739 747 1732 798C1726 853 1712 907 1692 961C1674 1012 1639 1043 1578 1054C1504 1068 1390 1072 1317 1061C1293 1057 1297 1056 1301 1042C1306 1013 1315 985 1323 955C1330 935 1331 935 1360 938C1445 950 1675 963 1690 862C1704 771 1581 694 1478 723C1437 735 1412 766 1389 805L1361 855C1357 861 1354 858 1354 853Z M2112 1058C2086 1031 2039 972 2035 919C2031 875 2031 830 2041 788L2046 766C2053 732 2053 723 2024 723C1961 722 1923 724 1848 722C1816 721 1768 725 1771 707L1800 604C1803 596 1808 592 1818 592C2035 593 2035 593 2219 592C2242 592 2248 591 2241 612C2231 647 2226 671 2215 705C2213 715 2207 723 2195 724C2161 723 2141 723 2107 724C2079 726 2075 732 2074 768C2074 803 2085 836 2109 863L2148 905C2154 912 2160 920 2159 932C2152 967 2144 1012 2132 1053C2129 1065 2120 1067 2112 1058Z M2377 783C2380 777 2390 766 2386 797C2379 845 2397 881 2436 902C2450 912 2464 921 2478 928C2491 934 2496 942 2494 955C2485 991 2475 1026 2462 1060C2458 1073 2450 1073 2441 1068C2422 1057 2402 1047 2385 1033C2346 1002 2334 959 2339 912C2344 871 2360 826 2377 783ZM2704 1055C2701 1045 2702 1021 2702 1005V918C2694 797 2659 724 2588 722C2553 721 2348 722 2313 722C2290 722 2316 657 2334 604C2337 596 2343 592 2352 592H2464C2584 592 2645 584 2691 622C2774 690 2738 945 2717 1037C2716 1045 2706 1061 2704 1055Z"/></svg> <svg viewBox="0 267 2469 1000" style="width:2.469em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M141 889C142 929 101 944 102 881V819C102 726 239 684 255 677C304 654 233 559 107 636C67 661 21 696 31 640C34 612 36 608 44 569C54 524 143 483 198 492C260 503 279 556 289 586C305 641 298 754 241 788C189 818 142 854 141 889ZM141 1098C130 1107 125 1102 116 1094C104 1082 95 1073 81 1057C71 1047 71 1036 81 1027C95 1011 102 1003 116 989C128 977 134 977 145 987C159 999 172 1014 183 1027C192 1036 192 1044 187 1052Z M515 934C567 955 702 945 760 941C783 940 783 937 785 915C787 891 786 868 784 844C778 781 736 729 668 727C608 725 568 726 492 726C476 728 470 731 466 747C464 762 462 841 463 865C466 902 478 921 515 934ZM772 1066C583 1069 583 1073 510 1065C479 1062 438 1044 431 998C427 964 432 929 435 895L444 728L399 725C389 724 386 714 388 705C395 672 404 639 416 608C420 597 426 595 437 595C500 595 651 594 687 595C767 597 813 651 820 732C824 780 838 1065 772 1066Z M42 1435C46 1392 49 1352 73 1314C122 1231 222 1216 314 1209C508 1190 591 1198 863 1179C1001 1169 1265 1130 1281 975C1288 911 1265 855 1232 805C1200 755 1156 727 1096 721C1050 716 1005 719 958 720L911 722C873 723 869 721 879 685L901 612C906 599 913 590 930 590C993 590 1056 588 1119 589C1180 591 1232 619 1268 666C1315 730 1338 806 1334 886C1328 986 1308 1213 1077 1271C1000 1291 920 1304 842 1310C604 1330 449 1311 220 1350C146 1363 109 1397 55 1442C48 1449 41 1445 42 1435Z M1407 415C1420 415 1425 446 1426 461C1427 472 1427 497 1427 547C1427 587 1445 593 1464 593C1535 593 1642 592 1713 593C1775 593 1776 656 1776 722C1776 771 1749 1017 1474 1061C1423 1069 1418 1062 1428 1011L1443 958C1447 944 1443 940 1464 937C1545 926 1673 878 1722 812C1743 783 1732 733 1697 724C1684 721 1669 721 1656 721H1455C1407 721 1382 701 1383 666C1385 598 1388 560 1394 473C1395 459 1394 426 1407 415Z M2024 748 2043 701C2083 596 2151 586 2240 585C2252 584 2259 590 2258 604C2251 646 2242 672 2232 712C2229 723 2224 725 2212 724C2174 718 2093 717 2061 746C2051 755 2032 767 2033 794C2034 835 2039 891 2033 931C2033 934 2298 842 2361 808C2410 781 2412 788 2383 732C2373 712 2346 692 2355 661C2365 629 2370 598 2386 567C2389 561 2394 560 2398 565C2440 613 2460 666 2449 727C2442 770 2428 813 2413 853C2401 884 2380 909 2352 927C2296 962 2180 997 2120 1022C2073 1041 2054 1048 1985 1077C1979 1080 1974 1077 1974 1070C1975 1051 1978 1032 1981 1014C1993 942 1982 872 1953 806C1934 760 1901 726 1851 712C1841 709 1838 704 1840 695C1847 660 1858 624 1870 590C1877 574 1888 576 1901 582C1950 602 1982 639 2001 687C2007 702 2018 728 2024 748Z"/></svg></span></h2>
+    <p>מתארים במילים שלכם, ובוחרים 3 פרטים מהספר שבלעדיהם זו לא הדמות. אלה הפרטים שתבדקו בכל סקיצה.</p>
+  </div>
+  <div class="sheet">
+    <div class="two">
+      <label class="field"><span>שם הדמות</span><input type="text" id="fName" maxlength="30" placeholder="למשל: פינוקיו"></label>
+      <label class="field"><span>מאיזה ספר</span><input type="text" id="fBook" maxlength="40" placeholder="למשל: הרפתקאות פינוקיו"></label>
+    </div>
+    <label class="field"><span>מי כתב</span><input type="text" id="fAuthor" maxlength="40" placeholder="למשל: קרלו קולודי"></label>
+    <label class="field"><span>איך היא נראית? <small>צבעים, בגדים, מה היא מחזיקה, איך היא עומדת</small></span><textarea id="fDesc" maxlength="400" placeholder="בובת עץ קטנה עם אף ארוך, כובע מחודד אדום, ז׳קט ירוק..."></textarea></label>
+    <div class="field"><span>3 פרטים שחייבים להופיע <small>מהספר, לא מהסרט</small></span>
+      <div class="musts">
+        <label><b>1</b><input type="text" id="fD0" maxlength="40" placeholder="פרט ראשון"></label>
+        <label><b>2</b><input type="text" id="fD1" maxlength="40" placeholder="פרט שני"></label>
+        <label><b>3</b><input type="text" id="fD2" maxlength="40" placeholder="פרט שלישי"></label>
+      </div>
+    </div>
+  </div>
+  <div class="navrow"><button class="btn btn-ghost btn-sm" id="example">למלא דוגמה: פינוקיו</button><span class="why" id="why0"></span><button class="btn btn-lamp" id="next0">לסקיצות</button></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" id="s1" aria-labelledby="h1" hidden>
+  <div class="step-head">
+    <div class="who"><span class="chip mock"><b>בינה</b> מציירת</span><span class="chip human"><b>אתם</b> בודקים ומחליטים</span></div>
+    <h2 id="h1"><span class="hk-sr">שלוש סקיצות, החלטה אחת</span><span class="hk" aria-hidden="true"><svg viewBox="0 267 2056 1000" style="width:2.056em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M215 748 234 701C274 596 342 586 431 585C443 584 450 590 449 604C442 646 433 672 423 712C420 723 415 725 403 724C365 718 284 717 252 746C242 755 223 767 224 794C225 835 230 891 224 931C224 934 489 842 552 808C601 781 603 788 574 732C564 712 537 692 546 661C556 629 561 598 577 567C580 561 585 560 589 565C631 613 651 666 640 727C633 770 619 813 604 853C592 884 571 909 543 927C487 962 371 997 311 1022C264 1041 245 1048 176 1077C170 1080 165 1077 165 1070C166 1051 169 1032 172 1014C184 942 173 872 144 806C125 760 92 726 42 712C32 709 29 704 31 695C38 660 49 624 61 590C68 574 79 576 92 582C141 602 173 639 192 687C198 702 209 728 215 748Z M863 1061C860 1051 862 1020 862 1004V908C862 788 856 721 773 721H721C704 721 724 655 742 600C744 594 747 592 752 592H837C920 592 898 949 876 1043C875 1051 867 1073 863 1061Z M994 415C1007 415 1012 446 1013 461C1014 472 1014 497 1014 547C1014 587 1032 593 1051 593C1122 593 1229 592 1300 593C1362 593 1363 656 1363 722C1363 771 1336 1017 1061 1061C1010 1069 1005 1062 1015 1011L1030 958C1034 944 1030 940 1051 937C1132 926 1260 878 1309 812C1330 783 1319 733 1284 724C1271 721 1256 721 1243 721H1042C994 721 969 701 970 666C972 598 975 560 981 473C982 459 981 426 994 415Z M1611 748 1630 701C1670 596 1738 586 1827 585C1839 584 1846 590 1845 604C1838 646 1829 672 1819 712C1816 723 1811 725 1799 724C1761 718 1680 717 1648 746C1638 755 1619 767 1620 794C1621 835 1626 891 1620 931C1620 934 1885 842 1948 808C1997 781 1999 788 1970 732C1960 712 1933 692 1942 661C1952 629 1957 598 1973 567C1976 561 1981 560 1985 565C2027 613 2047 666 2036 727C2029 770 2015 813 2000 853C1988 884 1967 909 1939 927C1883 962 1767 997 1707 1022C1660 1041 1641 1048 1572 1077C1566 1080 1561 1077 1561 1070C1562 1051 1565 1032 1568 1014C1580 942 1569 872 1540 806C1521 760 1488 726 1438 712C1428 709 1425 704 1427 695C1434 660 1445 624 1457 590C1464 574 1475 576 1488 582C1537 602 1569 639 1588 687C1594 702 1605 728 1611 748Z"/></svg> <svg viewBox="0 267 2739 1000" style="width:2.739em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M99 1162C72 1189 73 1160 88 1144C111 1113 108 1087 83 1056C75 1047 62 1037 61 1026C62 1012 74 1001 81 990L119 937C128 924 137 925 148 936C187 972 194 1020 167 1067C147 1101 126 1133 99 1162Z M713 1047C709 1025 712 1006 712 986C712 929 711 872 692 827C661 749 606 721 522 724L451 725C451 731 459 900 446 946C423 1031 358 1087 251 1067C223 1062 232 1058 241 1025L260 952C267 927 270 930 306 935C362 943 393 927 413 887C435 844 421 771 421 726C391 726 356 728 344 728C322 728 318 724 320 701C320 699 342 616 352 596C354 592 357 592 362 592C408 592 542 591 578 592C653 595 687 614 715 682C731 719 737 749 737 800C737 889 737 950 733 1026C732 1033 730 1040 725 1049C721 1056 714 1055 713 1047Z M957 1061C954 1051 956 1020 956 1004V908C956 788 950 721 867 721H815C798 721 818 655 836 600C838 594 841 592 846 592H931C1014 592 992 949 970 1043C969 1051 961 1073 957 1061Z M1135 598C1152 612 1151 614 1169 627C1226 668 1273 702 1323 730C1330 714 1335 702 1344 686C1381 624 1423 580 1507 585C1526 586 1537 591 1531 611C1522 647 1514 671 1507 698C1506 706 1502 711 1490 711C1430 706 1379 717 1357 745C1365 750 1444 793 1462 805C1522 846 1506 900 1490 966C1478 1010 1450 1036 1412 1050C1362 1071 1212 1104 1073 1035C1065 1031 1064 1022 1066 1012C1075 984 1083 958 1096 926C1099 919 1099 919 1110 924C1204 967 1262 968 1355 959C1383 956 1473 940 1433 916C1350 866 1345 865 1222 801C1199 789 1081 716 1085 689C1089 675 1106 626 1119 600C1121 594 1128 592 1135 598Z M1716 811V796C1716 776 1722 724 1685 716C1657 710 1611 712 1590 711C1572 710 1567 705 1570 689C1581 635 1582 627 1588 602C1589 596 1591 592 1597 592H1623H1677C1707 592 1749 602 1749 655C1749 689 1749 766 1728 809C1724 817 1717 818 1716 811Z M2149 1227C2133 1292 2130 1342 2098 1306C2043 1244 1988 1187 1938 1123C1889 1064 1870 994 1882 918C1887 882 1895 844 1906 809C1920 762 1928 783 1922 808C1906 874 1929 932 1970 985C2020 1046 2075 1108 2132 1167C2150 1187 2155 1203 2149 1227ZM2196 1011C2193 1001 2194 977 2194 961V903C2186 782 2151 726 2080 724C2045 723 1872 724 1837 724C1814 724 1840 659 1858 606C1861 598 1867 594 1876 594H1988C2076 594 2137 586 2183 624C2266 692 2230 901 2209 993C2208 1001 2198 1017 2196 1011Z M2413 730C2377 729 2376 752 2372 785C2366 837 2395 894 2453 923C2544 969 2673 931 2673 801C2673 749 2630 732 2569 732C2508 732 2465 732 2413 730ZM2357 592H2592C2664 591 2703 635 2703 707C2703 768 2709 840 2686 909C2665 971 2620 1057 2513 1062C2441 1065 2391 1029 2359 965C2337 920 2335 873 2342 823C2345 802 2349 780 2361 747C2364 735 2362 730 2351 729C2313 729 2309 726 2314 705C2327 663 2334 636 2346 599C2348 594 2351 592 2357 592Z"/></svg> <svg viewBox="0 267 2922 1000" style="width:2.922em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M123 783C126 777 136 766 132 797C125 845 143 881 182 902C196 912 210 921 224 928C237 934 242 942 240 955C231 991 221 1026 208 1060C204 1073 196 1073 187 1068C168 1057 148 1047 131 1033C92 1002 80 959 85 912C90 871 106 826 123 783ZM779 1055C776 1045 777 1021 777 1005V918C769 797 734 724 663 722C628 721 94 722 59 722C36 722 62 657 80 604C83 596 89 592 98 592H210C259 592 627 591 659 592C706 593 739 599 766 622C849 690 813 945 792 1037C791 1045 781 1061 779 1055Z M1039 928C1106 935 1250 904 1305 855C1332 832 1334 798 1329 775C1322 744 1303 716 1270 708C1254 703 1233 712 1216 719C1202 727 1187 737 1174 751C1167 757 1165 755 1169 745C1182 714 1196 683 1211 653C1226 621 1250 601 1283 587C1330 566 1364 581 1383 629C1393 654 1392 679 1390 705C1389 723 1386 739 1380 755C1362 811 1338 862 1308 913C1285 953 1256 983 1214 1005C1140 1042 1062 1061 979 1061C960 1060 958 1059 965 1042C989 985 1007 970 1004 909C998 830 961 767 896 720C865 698 866 698 883 662C893 637 904 612 917 586C923 573 920 567 940 581C1067 662 1076 780 1049 895C1047 903 1045 912 1039 928Z M1492 415C1505 415 1510 446 1511 461C1512 472 1512 497 1512 547C1512 587 1530 593 1549 593C1620 593 1727 592 1798 593C1860 593 1861 656 1861 722C1861 771 1834 1017 1559 1061C1508 1069 1503 1062 1513 1011L1528 958C1532 944 1528 940 1549 937C1630 926 1758 878 1807 812C1828 783 1817 733 1782 724C1769 721 1754 721 1741 721H1540C1492 721 1467 701 1468 666C1470 598 1473 560 1479 473C1480 459 1479 426 1492 415Z M1973 592H2080H2215C2287 592 2377 586 2390 730C2397 810 2393 965 2371 1038C2369 1046 2352 1064 2352 1056L2348 933C2344 858 2340 721 2240 721H2066C2051 721 2046 729 2046 743C2046 819 2072 869 2116 933C2121 941 2122 946 2121 953C2112 988 2101 1022 2088 1055C2076 1071 2071 1069 2063 1055C2040 1016 2020 975 2004 933C1987 890 1979 845 1992 799C2000 772 2006 770 2013 748C2019 729 2015 720 1989 720C1948 720 1933 724 1936 714C1950 658 1951 655 1963 600C1964 595 1968 592 1973 592Z M2540 783C2543 777 2553 766 2549 797C2542 845 2560 881 2599 902C2613 912 2627 921 2641 928C2654 934 2659 942 2657 955C2648 991 2638 1026 2625 1060C2621 1073 2613 1073 2604 1068C2585 1057 2565 1047 2548 1033C2509 1002 2497 959 2502 912C2507 871 2523 826 2540 783ZM2867 1055C2864 1045 2865 1021 2865 1005V918C2857 797 2822 724 2751 722C2716 721 2511 722 2476 722C2453 722 2479 657 2497 604C2500 596 2506 592 2515 592H2627C2747 592 2808 584 2854 622C2937 690 2901 945 2880 1037C2879 1045 2869 1061 2867 1055Z"/></svg> <svg viewBox="0 267 1591 1000" style="width:1.591em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M-1220 1421C-1231 1464 -1250 1460 -1241 1417C-1234 1383 -1224 1347 -1211 1314C-1170 1208 -983 1205 -885 1206C-625 1209 -675 1218 -397 1203C-254 1196 -150 1186 -23 1143C42 1121 97 1081 145 1033C169 1009 181 980 178 944C174 875 163 810 127 748C123 741 119 730 119 730H80C35 729 32 727 44 679C50 654 58 636 66 611C69 601 73 590 86 592H340C438 592 498 649 509 739C517 810 513 1004 468 1063C463 1070 455 1069 454 1060C453 1054 456 1048 457 1042C471 988 475 907 462 854C445 778 401 734 309 728C284 726 258 727 232 727C217 727 213 736 215 749L222 795C232 877 208 953 186 1031C151 1157 64 1231 -54 1275C-144 1309 -239 1325 -335 1332C-515 1345 -696 1347 -877 1340C-984 1335 -1052 1331 -1155 1362C-1178 1369 -1213 1395 -1220 1421Z M609 592H716H851C923 592 1013 586 1026 730C1033 810 1029 965 1007 1038C1005 1046 988 1064 988 1056L984 933C980 858 976 721 876 721H702C687 721 682 729 682 743C682 819 708 869 752 933C757 941 758 946 757 953C748 988 737 1022 724 1055C712 1071 707 1069 699 1055C676 1016 656 975 640 933C623 890 615 845 628 799C636 772 642 770 649 748C655 729 651 720 625 720C584 720 569 724 572 714C586 658 587 655 599 600C600 595 604 592 609 592Z M1152 605C1163 587 1156 592 1192 625C1219 650 1307 711 1356 743C1364 728 1367 719 1370 711C1377 692 1386 669 1397 652C1410 631 1446 594 1507 592L1579 591C1585 591 1588 597 1587 603C1581 643 1571 666 1557 699C1551 714 1543 715 1535 715C1521 714 1508 714 1494 714C1457 714 1421 717 1381 760C1406 779 1462 817 1485 842C1509 866 1566 921 1550 975C1543 1000 1537 1019 1524 1054C1519 1066 1512 1066 1508 1054C1486 997 1444 959 1399 924C1359 892 1314 861 1267 833L1169 766C1149 813 1160 864 1203 897C1230 918 1261 933 1294 944C1311 951 1315 948 1309 977L1291 1051C1287 1071 1277 1075 1260 1070C1221 1058 1184 1038 1152 1008C1115 973 1109 924 1115 876C1120 837 1133 797 1145 758C1148 746 1151 745 1140 735C1099 702 1119 686 1126 660C1134 640 1142 624 1152 605Z"/></svg></span></h2>
+    <p>הבינה מציירת 3 סקיצות, מלפנים ומהצד, באותו סגנון של כל הדמויות על המדף. בכל סקיצה מסמנים איזה פרט מופיע, ואז מחליטים: אימצתי, שיניתי או פסלתי.</p>
+  </div>
+  <div class="panel prompt">
+    <div class="ai-row"><div class="ai-av" aria-hidden="true">ב</div><p><b style="color:var(--text)">ההנחיה שנשלחת לבינה.</b> היא נבנית מהתיאור שלכם ומכללי הסגנון של Verse, כמו גובה, פרופורציות, ובלי טקסט על הבסיס. אפשר להעתיק אותה לג׳מיני ולהעלות לכאן את מה שיצא.</p></div>
+    <pre id="prompt"></pre>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-lamp btn-sm" id="gen">לבקש 3 סקיצות</button><button class="btn btn-ghost btn-sm" id="copyPrompt">להעתיק את ההנחיה</button></div>
+  </div>
+  <div class="sketches" id="sketches"></div>
+  <p class="demo-note" style="justify-self:start">הדגמה: בעמוד הזה הסקיצות מצוירות בקוד מתוך המילים שלכם, לא במודל תמונה. כמו בבינה אמיתית, סקיצה אחת עלולה לפספס פרט. בשביל זה אתם בודקים.</p>
+  <div class="navrow"><button class="btn btn-ghost btn-sm" data-back>חזרה</button><span class="why" id="why1"></span><button class="btn btn-lamp" id="next1">למחולל הבסיס</button></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" id="s2" aria-labelledby="h2" hidden>
+  <div class="step-head">
+    <div class="who"><span class="chip work"><b>פרמטרי</b>, עובד באמת</span><span class="chip human"><b>אתם</b> קובעים את המידות</span></div>
+    <h2 id="h2"><span class="hk-sr">בסיס עם שבב, מוכן ללייזר</span><span class="hk" aria-hidden="true"><svg viewBox="0 267 1630 1000" style="width:1.630em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M149 730C113 729 112 752 108 785C102 837 131 894 189 923C280 969 409 931 409 801C409 749 366 732 305 732C244 732 201 732 149 730ZM93 592H328C400 591 439 635 439 707C439 768 445 840 422 909C401 971 356 1057 249 1062C177 1065 127 1029 95 965C73 920 71 873 78 823C81 802 85 780 97 747C100 735 98 730 87 729C49 729 45 726 50 705C63 663 70 636 82 599C84 594 87 592 93 592Z M640 811V796C640 776 646 724 609 716C581 710 535 712 514 711C496 710 491 705 494 689C505 635 506 627 512 602C513 596 515 592 521 592H547H601C631 592 673 602 673 655C673 689 673 766 652 809C648 817 641 818 640 811Z M841 730C805 729 804 752 800 785C794 837 823 894 881 923C972 969 1101 931 1101 801C1101 749 1058 732 997 732C936 732 893 732 841 730ZM785 592H1020C1092 591 1131 635 1131 707C1131 768 1137 840 1114 909C1093 971 1048 1057 941 1062C869 1065 819 1029 787 965C765 920 763 873 770 823C773 802 777 780 789 747C792 735 790 730 779 729C741 729 737 726 742 705C755 663 762 636 774 599C776 594 779 592 785 592Z M1261 592H1465C1531 592 1581 634 1588 705C1595 749 1583 823 1574 867C1571 882 1566 924 1561 940C1579 940 1621 941 1661 932C1669 930 1675 933 1673 941C1665 978 1651 1017 1638 1049C1635 1056 1630 1067 1621 1067H1196C1173 1067 1169 1062 1176 1038L1201 950C1205 939 1206 939 1217 939L1451 940C1496 940 1528 941 1534 913C1549 845 1545 734 1439 725C1398 722 1398 724 1371 724C1307 725 1211 727 1218 701L1245 605C1247 596 1252 592 1261 592Z"/></svg> <svg viewBox="0 267 995 1000" style="width:0.995em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M170 934C222 955 357 945 415 941C438 940 438 937 440 915C442 891 441 868 439 844C433 781 391 729 323 727C263 725 223 726 147 726C131 728 125 731 121 747C119 762 117 841 118 865C121 902 133 921 170 934ZM427 1066C238 1069 238 1073 165 1065C134 1062 93 1044 86 998C82 964 87 929 90 895L99 728L54 725C44 724 41 714 43 705C50 672 59 639 71 608C75 597 81 595 92 595C155 595 306 594 342 595C422 597 468 651 475 732C479 780 493 1065 427 1066Z M761 939C826 924 887 901 923 842C931 829 934 816 933 800C927 746 893 710 839 700C827 697 819 690 821 677C827 648 832 617 839 590C844 576 852 571 865 573C897 579 929 595 946 621C965 649 974 683 972 716C968 783 955 854 933 917C871 1072 727 1074 558 1077C530 1077 500 1078 506 1058C520 1009 511 1039 529 982C537 956 538 950 566 950L660 952C679 952 735 953 741 927C746 905 746 876 738 852C729 824 718 797 701 771C681 742 657 720 622 711C595 703 594 700 601 672C607 645 614 619 624 595C628 583 634 580 646 583C696 596 732 628 755 673C787 731 795 766 784 835C778 862 773 894 765 919C763 926 762 931 761 939Z"/></svg> <svg viewBox="0 267 1880 1000" style="width:1.880em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M99 1162C72 1189 73 1160 88 1144C111 1113 108 1087 83 1056C75 1047 62 1037 61 1026C62 1012 74 1001 81 990L119 937C128 924 137 925 148 936C187 972 194 1020 167 1067C147 1101 126 1133 99 1162Z M308 592H512C578 592 628 634 635 705C642 749 630 823 621 867C618 882 613 924 608 940C626 940 668 941 708 932C716 930 722 933 720 941C712 978 698 1017 685 1049C682 1056 677 1067 668 1067H243C220 1067 216 1062 223 1038L248 950C252 939 253 939 264 939L498 940C543 940 575 941 581 913C596 845 592 734 486 725C445 722 445 724 418 724C354 725 258 727 265 701L292 605C294 596 299 592 308 592Z M851 592H1055C1121 592 1171 634 1178 705C1185 749 1173 823 1164 867C1161 882 1156 924 1151 940C1169 940 1211 941 1251 932C1259 930 1265 933 1263 941C1255 978 1241 1017 1228 1049C1225 1056 1220 1067 1211 1067H786C763 1067 759 1062 766 1038L791 950C795 939 796 939 807 939L1041 940C1086 940 1118 941 1124 913C1139 845 1135 734 1029 725C988 722 988 724 961 724C897 725 801 727 808 701L835 605C837 596 842 592 851 592Z M1435 748 1454 701C1494 596 1562 586 1651 585C1663 584 1670 590 1669 604C1662 646 1653 672 1643 712C1640 723 1635 725 1623 724C1585 718 1504 717 1472 746C1462 755 1443 767 1444 794C1445 835 1450 891 1444 931C1444 934 1709 842 1772 808C1821 781 1823 788 1794 732C1784 712 1757 692 1766 661C1776 629 1781 598 1797 567C1800 561 1805 560 1809 565C1851 613 1871 666 1860 727C1853 770 1839 813 1824 853C1812 884 1791 909 1763 927C1707 962 1591 997 1531 1022C1484 1041 1465 1048 1396 1077C1390 1080 1385 1077 1385 1070C1386 1051 1389 1032 1392 1014C1404 942 1393 872 1364 806C1345 760 1312 726 1262 712C1252 709 1249 704 1251 695C1258 660 1269 624 1281 590C1288 574 1299 576 1312 582C1361 602 1393 639 1412 687C1418 702 1429 728 1435 748Z"/></svg> <svg viewBox="0 267 1553 1000" style="width:1.553em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M222 1440C217 1482 202 1453 202 1408C202 1170 199 1117 196 811C195 705 133 720 86 720C55 720 40 724 44 703L69 600C70 595 74 592 79 592H124C171 592 200 587 215 610C226 627 235 667 235 719C235 952 239 1366 222 1440Z M381 592H440L578 593C698 592 746 679 738 781C723 980 628 1073 381 1065C375 1065 334 1066 336 1055C344 1012 350 986 356 945C358 933 370 932 378 932C489 932 552 929 620 907C667 892 715 858 694 796C683 762 643 728 587 725C540 722 503 723 456 723C434 723 343 730 348 703C355 667 363 640 371 600C372 595 375 592 381 592Z M976 1061C973 1051 975 1020 975 1004V908C975 788 969 721 886 721H834C817 721 837 655 855 600C857 594 860 592 865 592H950C1033 592 1011 949 989 1043C988 1051 980 1073 976 1061Z M1157 853C1155 832 1154 810 1150 795C1140 756 1126 723 1088 712C1075 709 1075 710 1076 702C1083 666 1092 632 1106 594C1109 588 1117 585 1127 589C1183 608 1189 647 1205 697C1219 673 1237 650 1260 626C1319 568 1453 602 1500 655C1542 703 1542 747 1535 798C1529 853 1515 907 1495 961C1477 1012 1442 1043 1381 1054C1307 1068 1193 1072 1120 1061C1096 1057 1100 1056 1104 1042C1109 1013 1118 985 1126 955C1133 935 1134 935 1163 938C1248 950 1478 963 1493 862C1507 771 1384 694 1281 723C1240 735 1215 766 1192 805L1164 855C1160 861 1157 858 1157 853Z"/></svg> <svg viewBox="0 267 2095 1000" style="width:2.095em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M359 1054 358 1053C356 1049 356 1040 356 1025V917C347 790 310 725 243 723H44C37 723 33 717 33 707C33 694 40 669 57 630L66 606C69 598 74 593 83 593L240 592C262 592 281 595 298 599C315 604 331 612 345 623C380 651 397 713 397 809C397 849 394 888 389 930C383 971 378 1007 371 1035C370 1039 369 1043 366 1047C363 1052 361 1054 359 1054Z M590 1058C558 954 560 835 587 728H480C465 728 460 729 464 713C481 645 483 646 497 600C498 594 502 592 507 592H679C706 592 707 599 704 626C698 657 694 666 687 700C684 714 679 727 663 727H640C609 727 612 745 610 785C610 831 615 870 630 915C633 924 636 933 635 943C629 980 619 1020 602 1059C599 1067 592 1066 590 1058Z M879 811V796C879 776 885 724 848 716C820 710 774 712 753 711C735 710 730 705 733 689C744 635 745 627 751 602C752 596 754 592 760 592H786H840C870 592 912 602 912 655C912 689 912 766 891 809C887 817 880 818 879 811Z M1096 811V796C1096 776 1102 724 1065 716C1037 710 991 712 970 711C952 710 947 705 950 689C961 635 962 627 968 602C969 596 971 592 977 592H1003H1057C1087 592 1129 602 1129 655C1129 689 1129 766 1108 809C1104 817 1097 818 1096 811Z M2047 187C2056 141 2028 184 2027 185C1965 270 1881 279 1818 277C1767 274 1716 270 1665 268C1586 264 1506 270 1429 293C1325 324 1196 449 1196 632C1195 667 1212 717 1263 717H1466C1479 717 1494 717 1506 719C1542 728 1561 777 1541 810C1482 908 1354 925 1272 934C1255 936 1256 941 1252 954C1246 977 1245 984 1241 1007C1231 1058 1233 1067 1283 1058C1577 1006 1586 766 1586 717C1586 651 1585 589 1523 589C1451 587 1344 588 1272 589C1252 589 1241 589 1235 581C1227 571 1222 516 1308 453C1363 410 1408 403 1476 392C1544 382 1614 384 1682 388C1813 396 1917 417 1993 312C2019 273 2036 232 2047 187Z M1693 415C1706 415 1711 446 1712 461C1713 472 1713 497 1713 547C1713 587 1731 593 1750 593C1821 593 1928 592 1999 593C2061 593 2062 656 2062 722C2062 771 2035 1017 1760 1061C1709 1069 1704 1062 1714 1011L1729 958C1733 944 1729 940 1750 937C1831 926 1959 878 2008 812C2029 783 2018 733 1983 724C1970 721 1955 721 1942 721H1741C1693 721 1668 701 1669 666C1671 598 1674 560 1680 473C1681 459 1680 426 1693 415Z"/></svg></span></h2>
+    <p>משנים מספר, והקובץ מתעדכן לבד. שלוש שכבות עץ: תחתית, שכבה עם שקע לשבב ה־NFC, ומכסה עם חור ליתד של הדמות ושם הספר חרוט מסביב.</p>
+  </div>
+  <div class="gen">
+    <div class="panel">
+      <label class="ctl"><span>קוטר הבסיס <b id="vD"></b></span><input type="range" id="gD" min="40" max="100" step="1"></label>
+      <div class="ctl"><span>עובי הדיקט</span><div class="seg" id="gT"></div></div>
+      <div class="ctl"><span>מדבקת NFC</span><div class="seg" id="gN"></div></div>
+      <label class="ctl"><span>קוטר היתד של הדמות <b id="vP"></b></span><input type="range" id="gP" min="3" max="12" step=".5"></label>
+      <label class="ctl"><span>חריטה למעלה</span><input type="text" id="gBook" maxlength="40"></label>
+      <label class="ctl"><span>חריטה למטה</span><input type="text" id="gAuthor" maxlength="40"></label>
+      <label class="check" style="font-size:.85rem;color:var(--muted);display:flex;gap:8px;align-items:center"><input type="checkbox" id="gName" style="accent-color:var(--lamp);width:17px;height:17px"> לחרוט את שם הדמות בתחתית</label>
+    </div>
+    <div style="display:grid;gap:14px;min-width:0">
+      <div class="sheet" style="gap:10px">
+        <div class="cutfile" id="cut"></div>
+        <div class="layers"><div><b>תחתית</b>שכבה 1</div><div><b>שקע לשבב</b>שכבה 2</div><div><b>מכסה</b>שכבה 3</div></div>
+        <div class="legend"><span><i></i>קו אדום: חיתוך</span><span><i class="e"></i>שחור: חריטה</span><span>מידות במילימטרים</span></div>
+      </div>
+      <div class="panel side3d">
+        <div id="iso" aria-hidden="true"></div>
+        <div style="display:grid;gap:8px;min-width:0">
+          <h3>בדיקות של המחולל</h3>
+          <ul class="checks" id="gChecks"></ul>
+        </div>
+      </div>
+      <div class="panel" style="gap:8px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-lamp btn-sm" id="dl">להוריד קובץ לחיתוך (SVG)</button><button class="btn btn-ghost btn-sm" id="copySvg">להעתיק את קוד הקובץ</button></div>
+        <p class="muted" style="font-size:.82rem">אם ההורדה לא מתחילה, מעתיקים את הקוד ושומרים כקובץ ‎.svg. לפני החיתוך פותחים באילוסטרייטור או ב־Inkscape וממירים את הטקסט לקווים.</p>
+      </div>
+    </div>
+  </div>
+  <div class="navrow"><button class="btn btn-ghost btn-sm" data-back>חזרה</button><span class="why" id="why2"></span><button class="btn btn-lamp" id="next2">לבדיקת הדפסה</button></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" id="s3" aria-labelledby="h3" hidden>
+  <div class="step-head">
+    <div class="who"><span class="chip work"><b>כללים</b>, עובד באמת</span><span class="chip human"><b>אתם</b> מודדים ומחליטים</span></div>
+    <h2 id="h3"><span class="hk-sr">האם זה יחזיק במדפסת?</span><span class="hk" aria-hidden="true"><svg viewBox="0 267 1902 1000" style="width:1.902em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M173 929C225 950 705 939 763 936C786 934 786 934 788 912C790 888 789 865 787 841C781 778 739 724 671 724C271 722 231 723 155 723C139 725 133 728 129 744C127 759 123 834 124 858C125 895 137 915 173 929ZM782 1060 723 1063C648 1065 211 1068 164 1060C133 1054 92 1036 87 990C84 956 90 921 95 887C95 885 107 736 107 725L62 722C52 721 49 711 51 702C58 669 67 636 79 605C83 594 89 591 100 593C154 592 657 590 690 592C770 597 816 648 823 729C827 777 826 1058 782 1060Z M961 605C972 587 965 592 1001 625C1028 650 1116 711 1165 743C1173 728 1176 719 1179 711C1186 692 1195 669 1206 652C1219 631 1255 594 1316 592L1388 591C1394 591 1397 597 1396 603C1390 643 1380 666 1366 699C1360 714 1352 715 1344 715C1330 714 1317 714 1303 714C1266 714 1230 717 1190 760C1215 779 1271 817 1294 842C1318 866 1375 921 1359 975C1352 1000 1346 1019 1333 1054C1328 1066 1321 1066 1317 1054C1295 997 1253 959 1208 924C1168 892 1123 861 1076 833L978 766C958 813 969 864 1012 897C1039 918 1070 933 1103 944C1120 951 1124 948 1118 977L1100 1051C1096 1071 1086 1075 1069 1070C1030 1058 993 1038 961 1008C924 973 918 924 924 876C929 837 942 797 954 758C957 746 960 745 949 735C908 702 928 686 935 660C943 640 951 624 961 605Z M1520 783C1523 777 1533 766 1529 797C1522 845 1540 881 1579 902C1593 912 1607 921 1621 928C1634 934 1639 942 1637 955C1628 991 1618 1026 1605 1060C1601 1073 1593 1073 1584 1068C1565 1057 1545 1047 1528 1033C1489 1002 1477 959 1482 912C1487 871 1503 826 1520 783ZM1847 1055C1844 1045 1845 1021 1845 1005V918C1837 797 1802 724 1731 722C1696 721 1491 722 1456 722C1433 722 1459 657 1477 604C1480 596 1486 592 1495 592H1607C1727 592 1788 584 1834 622C1917 690 1881 945 1860 1037C1859 1045 1849 1061 1847 1055Z"/></svg> <svg viewBox="0 267 797 1000" style="width:0.797em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M120 783C123 777 133 766 129 797C122 845 140 881 179 902C193 912 207 921 221 928C234 934 239 942 237 955C228 991 218 1026 205 1060C201 1073 193 1073 184 1068C165 1057 145 1047 128 1033C89 1002 77 959 82 912C87 871 103 826 120 783ZM447 1055C444 1045 445 1021 445 1005V918C437 797 402 724 331 722C296 721 91 722 56 722C33 722 59 657 77 604C80 596 86 592 95 592H207C327 592 388 584 434 622C517 690 481 945 460 1037C459 1045 449 1061 447 1055Z M664 1058C632 954 634 835 661 728H554C539 728 534 729 538 713C555 645 557 646 571 600C572 594 576 592 581 592H753C780 592 781 599 778 626C772 657 768 666 761 700C758 714 753 727 737 727H714C683 727 686 745 684 785C684 831 689 870 704 915C707 924 710 933 709 943C703 980 693 1020 676 1059C673 1067 666 1066 664 1058Z"/></svg> <svg viewBox="0 267 1725 1000" style="width:1.725em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M361 1227C345 1292 342 1342 310 1306C255 1244 200 1187 150 1123C101 1064 82 994 94 918C99 882 107 844 118 809C132 762 140 783 134 808C118 874 141 932 182 985C232 1046 287 1108 344 1167C362 1187 367 1203 361 1227ZM408 1011C405 1001 406 977 406 961V903C398 782 363 726 292 724C257 723 84 724 49 724C26 724 52 659 70 606C73 598 79 594 88 594H200C288 594 349 586 395 624C478 692 442 901 421 993C420 1001 410 1017 408 1011Z M641 811V796C641 776 647 724 610 716C582 710 536 712 515 711C497 710 492 705 495 689C506 635 507 627 513 602C514 596 516 592 522 592H548H602C632 592 674 602 674 655C674 689 674 766 653 809C649 817 642 818 641 811Z M855 1058C823 954 825 835 852 728H745C730 728 725 729 729 713C746 645 748 646 762 600C763 594 767 592 772 592H944C971 592 972 599 969 626C963 657 959 666 952 700C949 714 944 727 928 727H905C874 727 877 745 875 785C875 831 880 870 895 915C898 924 901 933 900 943C894 980 884 1020 867 1059C864 1067 857 1066 855 1058Z M1067 592H1174H1309C1381 592 1471 586 1484 730C1491 810 1487 965 1465 1038C1463 1046 1446 1064 1446 1056L1442 933C1438 858 1434 721 1334 721H1160C1145 721 1140 729 1140 743C1140 819 1166 869 1210 933C1215 941 1216 946 1215 953C1206 988 1195 1022 1182 1055C1170 1071 1165 1069 1157 1055C1134 1016 1114 975 1098 933C1081 890 1073 845 1086 799C1094 772 1100 770 1107 748C1113 729 1109 720 1083 720C1042 720 1027 724 1030 714C1044 658 1045 655 1057 600C1058 595 1062 592 1067 592Z M1673 811V796C1673 776 1679 724 1642 716C1614 710 1568 712 1547 711C1529 710 1524 705 1527 689C1538 635 1539 627 1545 602C1546 596 1548 592 1554 592H1580H1634C1664 592 1706 602 1706 655C1706 689 1706 766 1685 809C1681 817 1674 818 1673 811Z"/></svg> <svg viewBox="0 267 3333 1000" style="width:3.333em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M141 889C142 929 101 944 102 881V819C102 726 239 684 255 677C304 654 233 559 107 636C67 661 21 696 31 640C34 612 36 608 44 569C54 524 143 483 198 492C260 503 279 556 289 586C305 641 298 754 241 788C189 818 142 854 141 889ZM141 1098C130 1107 125 1102 116 1094C104 1082 95 1073 81 1057C71 1047 71 1036 81 1027C95 1011 102 1003 116 989C128 977 134 977 145 987C159 999 172 1014 183 1027C192 1036 192 1044 187 1052Z M790 1058C788 1052 788 1044 788 1039C795 960 805 917 789 839C786 825 780 811 774 797C761 763 736 738 698 730C654 721 587 725 542 725C536 725 536 722 536 737C536 813 548 933 482 1066C430 1171 356 1246 245 1282C119 1324 -12 1329 -142 1304C-186 1296 -229 1283 -269 1267C-285 1261 -292 1251 -287 1234L-264 1155C-253 1124 -243 1120 -213 1131C-48 1190 114 1196 279 1142C355 1117 420 1069 457 1013C501 947 493 781 493 726C476 726 441 726 427 727C416 727 406 720 409 707C415 671 426 644 439 610C444 594 461 592 471 591C534 592 570 591 628 591C678 591 775 597 807 687C823 728 828 769 831 813C834 848 827 1017 804 1061C797 1073 793 1069 790 1058Z M1004 730C968 729 967 752 963 785C957 837 986 894 1044 923C1135 969 1264 931 1264 801C1264 749 1221 732 1160 732C1099 732 1056 732 1004 730ZM948 592H1183C1255 591 1294 635 1294 707C1294 768 1300 840 1277 909C1256 971 1211 1057 1104 1062C1032 1065 982 1029 950 965C928 920 926 873 933 823C936 802 940 780 952 747C955 735 953 730 942 729C904 729 900 726 905 705C918 663 925 636 937 599C939 594 942 592 948 592Z M1436 716C1407 713 1349 720 1357 696C1369 657 1375 637 1390 599C1392 594 1395 592 1401 592H1644C1755 592 1807 673 1811 765C1818 914 1751 1026 1604 1058C1537 1073 1425 1074 1383 1070C1359 1068 1357 1066 1364 1048C1373 1020 1383 991 1394 962C1400 952 1406 947 1420 948C1566 957 1786 945 1766 826C1756 766 1710 731 1643 719C1589 712 1536 712 1483 714C1466 715 1463 719 1468 734C1475 754 1490 765 1513 770C1549 776 1571 776 1590 775L1640 774C1646 773 1649 777 1648 783C1645 803 1638 825 1624 865C1618 883 1549 881 1511 878C1456 874 1425 851 1428 805C1431 764 1436 742 1436 716Z M2204 1058C2178 1031 2131 972 2127 919C2123 875 2123 830 2133 788L2138 766C2145 732 2145 723 2116 723C2053 722 2015 724 1940 722C1908 721 1860 725 1863 707L1892 604C1895 596 1900 592 1910 592C2127 593 2127 593 2311 592C2334 592 2340 591 2333 612C2323 647 2318 671 2307 705C2305 715 2299 723 2287 724C2253 723 2233 723 2199 724C2171 726 2167 732 2166 768C2166 803 2177 836 2201 863L2240 905C2246 912 2252 920 2251 932C2244 967 2236 1012 2224 1053C2221 1065 2212 1067 2204 1058Z M2464 853C2462 832 2461 810 2457 795C2447 756 2433 723 2395 712C2382 709 2382 710 2383 702C2390 666 2399 632 2413 594C2416 588 2424 585 2434 589C2490 608 2496 647 2512 697C2526 673 2544 650 2567 626C2626 568 2760 602 2807 655C2849 703 2849 747 2842 798C2836 853 2822 907 2802 961C2784 1012 2749 1043 2688 1054C2614 1068 2500 1072 2427 1061C2403 1057 2407 1056 2411 1042C2416 1013 2425 985 2433 955C2440 935 2441 935 2470 938C2555 950 2785 963 2800 862C2814 771 2691 694 2588 723C2547 735 2522 766 2499 805L2471 855C2467 861 2464 858 2464 853Z M2964 592H3168C3234 592 3284 634 3291 705C3298 749 3286 823 3277 867C3274 882 3269 924 3264 940C3282 940 3324 941 3364 932C3372 930 3378 933 3376 941C3368 978 3354 1017 3341 1049C3338 1056 3333 1067 3324 1067H2899C2876 1067 2872 1062 2879 1038L2904 950C2908 939 2909 939 2920 939L3154 940C3199 940 3231 941 3237 913C3252 845 3248 734 3142 725C3101 722 3101 724 3074 724C3010 725 2914 727 2921 701L2948 605C2950 596 2955 592 2964 592Z"/></svg></span></h2>
+    <p>חלקים דקים נשברים בהדפסה. מצאנו בתיאור חלקים שכדאי לבדוק. כמה הם עבים בדמות בגובה שבחרתם? אם משהו דק מדי, מחליטים מה עושים איתו.</p>
+  </div>
+  <div class="panel" style="gap:14px">
+    <div class="two">
+      <div class="ctl"><span>מדפסת</span><div class="seg" id="pType"></div></div>
+      <label class="ctl"><span>גובה הדמות <b id="vH"></b></span><input type="range" id="pH" min="50" max="150" step="5"></label>
+    </div>
+    <p class="muted" style="font-size:.85rem" id="pRule"></p>
+    <div class="parts" id="parts"></div>
+    <form class="addpart" id="addPart"><input id="newPart" maxlength="30" placeholder="עוד חלק דק שראיתם בסקיצה, למשל: אצבעות" aria-label="שם החלק"><button class="btn btn-ghost btn-sm" type="submit">להוסיף לבדיקה</button></form>
+  </div>
+  <div class="panel"><h3>הבסיס</h3><ul class="checks" id="pBase"></ul></div>
+  <p class="demo-note" style="justify-self:start">הבדיקה עובדת על המידות שאתם מכניסים. בדיקה אוטומטית של קובץ תלת־ממד היא השלב הבא.</p>
+  <div class="navrow"><button class="btn btn-ghost btn-sm" data-back>חזרה</button><span class="why" id="why3"></span><button class="btn btn-lamp" id="next3">לסיכום</button></div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" id="s4" aria-labelledby="h4" hidden>
+  <div class="step-head">
+    <div class="who"><span class="chip human"><b>אתם</b> מגישים</span></div>
+    <h2 id="h4"><span class="hk-sr">הדמות מוכנה להצבעה</span><span class="hk" aria-hidden="true"><svg viewBox="0 267 2759 1000" style="width:2.759em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M919 1047C915 1025 918 1006 918 986C918 929 917 872 898 827C867 749 812 721 728 724C712 724 266 724 244 725C244 825 249 860 240 928C228 1022 208 1072 97 1066C36 1063 47 1067 47 1011C47 991 47 971 49 950C53 914 55 914 91 920C139 927 175 927 201 889C225 854 214 771 214 726C184 726 149 728 137 728C115 728 111 724 113 701C113 699 135 616 145 596C147 592 150 592 155 592C201 592 748 591 784 592C859 595 893 614 921 682C937 719 943 749 943 800C943 889 943 950 939 1026C938 1033 936 1040 931 1049C927 1056 920 1055 919 1047Z M1173 1061C1170 1051 1172 1020 1172 1004V908C1172 788 1166 721 1083 721H1031C1014 721 1034 655 1052 600C1054 594 1057 592 1062 592H1147C1230 592 1208 949 1186 1043C1185 1051 1177 1073 1173 1061Z M1354 853C1352 832 1351 810 1347 795C1337 756 1323 723 1285 712C1272 709 1272 710 1273 702C1280 666 1289 632 1303 594C1306 588 1314 585 1324 589C1380 608 1386 647 1402 697C1416 673 1434 650 1457 626C1516 568 1650 602 1697 655C1739 703 1739 747 1732 798C1726 853 1712 907 1692 961C1674 1012 1639 1043 1578 1054C1504 1068 1390 1072 1317 1061C1293 1057 1297 1056 1301 1042C1306 1013 1315 985 1323 955C1330 935 1331 935 1360 938C1445 950 1675 963 1690 862C1704 771 1581 694 1478 723C1437 735 1412 766 1389 805L1361 855C1357 861 1354 858 1354 853Z M2112 1058C2086 1031 2039 972 2035 919C2031 875 2031 830 2041 788L2046 766C2053 732 2053 723 2024 723C1961 722 1923 724 1848 722C1816 721 1768 725 1771 707L1800 604C1803 596 1808 592 1818 592C2035 593 2035 593 2219 592C2242 592 2248 591 2241 612C2231 647 2226 671 2215 705C2213 715 2207 723 2195 724C2161 723 2141 723 2107 724C2079 726 2075 732 2074 768C2074 803 2085 836 2109 863L2148 905C2154 912 2160 920 2159 932C2152 967 2144 1012 2132 1053C2129 1065 2120 1067 2112 1058Z M2377 783C2380 777 2390 766 2386 797C2379 845 2397 881 2436 902C2450 912 2464 921 2478 928C2491 934 2496 942 2494 955C2485 991 2475 1026 2462 1060C2458 1073 2450 1073 2441 1068C2422 1057 2402 1047 2385 1033C2346 1002 2334 959 2339 912C2344 871 2360 826 2377 783ZM2704 1055C2701 1045 2702 1021 2702 1005V918C2694 797 2659 724 2588 722C2553 721 2348 722 2313 722C2290 722 2316 657 2334 604C2337 596 2343 592 2352 592H2464C2584 592 2645 584 2691 622C2774 690 2738 945 2717 1037C2716 1045 2706 1061 2704 1055Z"/></svg> <svg viewBox="0 267 2064 1000" style="width:2.064em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M120 783C123 777 133 766 129 797C122 845 140 881 179 902C193 912 207 921 221 928C234 934 239 942 237 955C228 991 218 1026 205 1060C201 1073 193 1073 184 1068C165 1057 145 1047 128 1033C89 1002 77 959 82 912C87 871 103 826 120 783ZM447 1055C444 1045 445 1021 445 1005V918C437 797 402 724 331 722C296 721 91 722 56 722C33 722 59 657 77 604C80 596 86 592 95 592H207C327 592 388 584 434 622C517 690 481 945 460 1037C459 1045 449 1061 447 1055Z M559 928C694 935 740 867 740 783C740 754 725 734 695 730C629 721 604 736 611 703L631 600C632 595 636 592 642 592L690 593C760 595 769 686 769 755C769 825 770 888 743 953C701 1043 639 1069 558 1067C544 1067 523 1069 526 1054C534 1006 542 967 548 935C549 929 553 928 559 928Z M892 592H951L1089 593C1209 592 1257 679 1249 781C1234 980 1139 1073 892 1065C886 1065 845 1066 847 1055C855 1012 861 986 867 945C869 933 881 932 889 932C1000 932 1063 929 1131 907C1178 892 1226 858 1205 796C1194 762 1154 728 1098 725C1051 722 1014 723 967 723C945 723 854 730 859 703C866 667 874 640 882 600C883 595 886 592 892 592Z M1487 1061C1484 1051 1486 1020 1486 1004V908C1486 788 1480 721 1397 721H1345C1328 721 1348 655 1366 600C1368 594 1371 592 1376 592H1461C1544 592 1522 949 1500 1043C1499 1051 1491 1073 1487 1061Z M1668 853C1666 832 1665 810 1661 795C1651 756 1637 723 1599 712C1586 709 1586 710 1587 702C1594 666 1603 632 1617 594C1620 588 1628 585 1638 589C1694 608 1700 647 1716 697C1730 673 1748 650 1771 626C1830 568 1964 602 2011 655C2053 703 2053 747 2046 798C2040 853 2026 907 2006 961C1988 1012 1953 1043 1892 1054C1818 1068 1704 1072 1631 1061C1607 1057 1611 1056 1615 1042C1620 1013 1629 985 1637 955C1644 935 1645 935 1674 938C1759 950 1989 963 2004 862C2018 771 1895 694 1792 723C1751 735 1726 766 1703 805L1675 855C1671 861 1668 858 1668 853Z"/></svg> <svg viewBox="0 267 3012 1000" style="width:3.012em;height:1em;vertical-align:-.2em;overflow:visible" aria-hidden="true" focusable="false"><path fill="currentColor" d="M120 783C123 777 133 766 129 797C122 845 140 881 179 902C193 912 207 921 221 928C234 934 239 942 237 955C228 991 218 1026 205 1060C201 1073 193 1073 184 1068C165 1057 145 1047 128 1033C89 1002 77 959 82 912C87 871 103 826 120 783ZM447 1055C444 1045 445 1021 445 1005V918C437 797 402 724 331 722C296 721 91 722 56 722C33 722 59 657 77 604C80 596 86 592 95 592H207C327 592 388 584 434 622C517 690 481 945 460 1037C459 1045 449 1061 447 1055Z M786 939C851 924 912 901 948 842C956 829 959 816 958 800C952 746 918 710 864 700C852 697 844 690 846 677C852 648 857 617 864 590C869 576 877 571 890 573C922 579 954 595 971 621C990 649 999 683 997 716C993 783 980 854 958 917C896 1072 752 1074 583 1077C555 1077 525 1078 531 1058C545 1009 536 1039 554 982C562 956 563 950 591 950L685 952C704 952 760 953 766 927C771 905 771 876 763 852C754 824 743 797 726 771C706 742 682 720 647 711C620 703 619 700 626 672C632 645 639 619 649 595C653 583 659 580 671 583C721 596 757 628 780 673C812 731 820 766 809 835C803 862 798 894 790 919C788 926 787 931 786 939Z M1104 592H1308C1374 592 1424 634 1431 705C1438 749 1426 823 1417 867C1414 882 1409 924 1404 940C1422 940 1464 941 1504 932C1512 930 1518 933 1516 941C1508 978 1494 1017 1481 1049C1478 1056 1473 1067 1464 1067H1039C1016 1067 1012 1062 1019 1038L1044 950C1048 939 1049 939 1060 939L1294 940C1339 940 1371 941 1377 913C1392 845 1388 734 1282 725C1241 722 1241 724 1214 724C1150 725 1054 727 1061 701L1088 605C1090 596 1095 592 1104 592Z M1616 581C1683 663 1754 712 1828 776L1848 724C1882 647 1906 595 2009 592C2028 591 2047 593 2064 593C2077 594 2082 600 2080 612C2074 653 2074 670 2060 709C2058 713 2054 716 2049 716C1993 716 1930 709 1880 765C1853 795 1850 794 1878 820C1970 905 1952 991 1952 1034C1952 1157 1813 1192 1669 1216C1592 1229 1415 1255 1333 1296C1286 1319 1246 1356 1229 1380C1216 1399 1215 1359 1215 1359C1219 1262 1281 1197 1350 1167C1443 1126 1577 1108 1665 1092C1765 1074 1935 1056 1904 996C1890 969 1708 834 1684 813C1669 799 1562 710 1566 694C1574 662 1590 619 1606 582C1609 577 1612 576 1616 581Z M2163 783C2166 777 2176 766 2172 797C2165 845 2183 881 2222 902C2236 912 2250 921 2264 928C2277 934 2282 942 2280 955C2271 991 2261 1026 2248 1060C2244 1073 2236 1073 2227 1068C2208 1057 2188 1047 2171 1033C2132 1002 2120 959 2125 912C2130 871 2146 826 2163 783ZM2490 1055C2487 1045 2488 1021 2488 1005V918C2480 797 2445 724 2374 722C2339 721 2134 722 2099 722C2076 722 2102 657 2120 604C2123 596 2129 592 2138 592H2250C2370 592 2431 584 2477 622C2560 690 2524 945 2503 1037C2502 1045 2492 1061 2490 1055Z M2610 415C2623 415 2628 446 2629 461C2630 472 2630 497 2630 547C2630 587 2648 593 2667 593C2738 593 2845 592 2916 593C2978 593 2979 656 2979 722C2979 771 2952 1017 2677 1061C2626 1069 2621 1062 2631 1011L2646 958C2650 944 2646 940 2667 937C2748 926 2876 878 2925 812C2946 783 2935 733 2900 724C2887 721 2872 721 2859 721H2658C2610 721 2585 701 2586 666C2588 598 2591 560 2597 473C2598 459 2597 426 2610 415Z"/></svg></span></h2>
+    <p>זה מה שהקהילה תראה: הסקיצה שבחרתם, הבסיס, ויומן ההכרעות. הדמות שמקבלת הכי הרבה קולות מודפסת בסדנה.</p>
+  </div>
+  <div class="sheet">
+    <div class="sum">
+      <div class="sum-fig" id="sumFig"></div>
+      <div style="display:grid;gap:12px;min-width:0">
+        <dl class="facts" id="facts"></dl>
+        <div class="trans"><div class="bar"><i id="sumBar" style="width:0%"></i></div><div class="key"><span id="sumH"></span><span class="ai" id="sumA"></span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="next">
+    <div><b>1. חותכים</b>את קובץ הבסיס בלייזר, 3 שכבות, ומדביקים.</div>
+    <div><b>2. מכניסים שבב</b>מדבקת NFC לשקע, וסוגרים במכסה.</div>
+    <div><b>3. מדפיסים</b>את הדמות לפי הסקיצה, ומעמידים על המדף.</div>
+  </div>
+  <div class="navrow"><button class="btn btn-ghost btn-sm" data-back>חזרה</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" id="copyJ">להעתיק את היומן</button><button class="btn btn-lamp" id="submit">לשלוח להצבעת הקהילה</button></div></div>
+</section>
+
+</div>
+
+<aside class="side">
+  <div class="panel journal">
+    <h3>יומן ההכרעות - האש״ף</h3>
+    <div class="trans"><div class="bar"><i id="bar" style="width:0%"></i></div><div class="key"><span id="kh">שלכם 0</span><span class="ai" id="ka">מהבינה 0</span></div></div>
+    <ul id="journal"><li class="muted">כאן יופיעו ההחלטות שלכם. אימצתי, שיניתי, פסלתי.</li></ul>
+  </div>
+  <details class="truth">
+    <summary>מה עובד כאן באמת, ומה הדגמה</summary>
+    <ul>
+      <li><b>ההנחיה לבינה</b> עובדת. מעתיקים לג׳מיני, ומעלים את התמונה שיצאה.</li>
+      <li><b>הסקיצות בעמוד</b> הן הדגמה. הן מצוירות בקוד מתוך המילים שלכם. בגרסה המלאה מחליף אותן מודל תמונה עם הנחיית הסגנון.</li>
+      <li><b>מחולל הבסיס</b> עובד. הקובץ במילימטרים, אדום לחיתוך ושחור לחריטה.</li>
+      <li><b>בדיקת ההדפסה</b> עובדת לפי כללים קבועים, על מידות שאתם מכניסים. היא לא בינה.</li>
+      <li><b>ההצבעה</b> היא הדגמה. ההגשה נשמרת רק בדפדפן שלכם.</li>
+    </ul>
+  </details>
+</aside>
+</div>
 </main>
+
 <footer class="footer"><div class="wrap" style="display:grid;gap:6px">
   <p>Verse · אב־טיפוס של פרויקט גמר במגמת אמנויות העיצוב, האקתון 24.11.2026. על בסיס פרויקט הגמר של מיכל אלג׳ם, ורעיונות של צילה משנקר.</p>
-  <p>יצירות מעריצים, לא למכירה. הדמויות והספרים שייכים ליוצריהם. כל המשתמשים, המחירים והיצירות באתר הם דוגמה.</p>
+  <p>מעבדת הדמויות: הסקיצות בעמוד הזה מצוירות בקוד לצורך הדגמה. מחולל הבסיס ובדיקת ההדפסה עובדים.</p>
 </div></footer>
+<div class="toast" id="toast" role="status"></div>
 
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('verse-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('verse-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2800);}
+function copy(text,ok){const done=()=>toast(ok);try{navigator.clipboard.writeText(text).then(done,()=>fallback())}catch(e){fallback()}
+  function fallback(){const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('לא הצלחנו להעתיק. סמנו את הטקסט והעתיקו ידנית.')}t.remove();}}
+
+/* ---------- state ---------- */
+const DEF={step:0,max:0,name:'',book:'',author:'',desc:'',d:['','',''],seed:1,sk:[],chosen:null,
+  base:{D:60,T:3,N:25,P:6,book:'',author:'',engName:true},print:{type:'fdm',H:80,parts:null},J:[],sent:false};
+let S=Object.assign(structuredClone(DEF),store.get('lab',{}));
+let upload=null; // uploaded sketch stays in memory only
+const save=()=>{const c={...S};store.set('lab',c);};
+
+/* ---------- journal ---------- */
+const TAG={a:'אימצתי',s:'שיניתי',p:'פסלתי',h:'שלי',r:'בדיקה'};
+function log(t,text,key){ // key: replace an earlier entry about the same thing
+  if(key)S.J=S.J.filter(j=>j.key!==key);S.J.push({t,text,key,at:Date.now()});save();renderJ();}
+function counts(){let h=0,a=0;S.J.forEach(j=>{if(j.t==='a')a++;else if(j.t==='s'){h+=.5;a+=.5}else if(j.t==='h'||j.t==='p')h++;});return{h,a};}
+function renderJ(){
+  const ul=$('#journal');
+  ul.innerHTML=S.J.length?S.J.map(j=>`<li><span class="jt ${j.t}">${TAG[j.t]}</span><span>${j.text}</span></li>`).join(''):'<li class="muted">כאן יופיעו ההחלטות שלכם. אימצתי, שיניתי, פסלתי.</li>';
+  ul.scrollTop=ul.scrollHeight;
+  const {h,a}=counts(),tot=h+a||1;$('#bar').style.width=(a/tot*100)+'%';
+  $('#kh').textContent='החלטות שלכם '+Math.round(h*10)/10;$('#ka').textContent='הצעות בינה שאומצו '+Math.round(a*10)/10;
+}
+
+/* ---------- step nav ---------- */
+function go(n){S.step=n;S.max=Math.max(S.max,n);save();
+  $$('.step').forEach((s,i)=>s.hidden=i!==n);
+  $$('#stepper button').forEach((b,i)=>{b.classList.toggle('on',i===n);b.classList.toggle('done',i<S.max&&i!==n);b.disabled=i>S.max;});
+  ({0:()=>{},1:renderSketchStep,2:renderGen,3:renderPrint,4:renderSum})[n]();
+  const top=$('.bench').getBoundingClientRect().top+scrollY-130;if(scrollY>top)scrollTo({top,behavior:'smooth'});
+}
+$$('#stepper button').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+$$('[data-back]').forEach(b=>b.onclick=()=>go(S.step-1));
+
+/* ---------- step 1 ---------- */
+const F=['fName','fBook','fAuthor','fDesc'],FK=['name','book','author','desc'];
+function fill1(){F.forEach((id,i)=>$('#'+id).value=S[FK[i]]);S.d.forEach((v,i)=>$('#fD'+i).value=v);check1();}
+function check1(){
+  F.forEach((id,i)=>S[FK[i]]=$('#'+id).value.trim());S.d=[0,1,2].map(i=>$('#fD'+i).value.trim());save();
+  let w='';if(!S.name)w='חסר שם לדמות.';else if(!S.book)w='מאיזה ספר היא?';else if(S.desc.length<15)w='עוד קצת תיאור, לפחות משפט.';else if(S.d.some(x=>!x))w='חסרים פרטים חובה. צריך 3.';
+  $('#why0').textContent=w;$('#next0').disabled=!!w;return !w;}
+[...F,'fD0','fD1','fD2'].forEach(id=>$('#'+id).addEventListener('input',check1));
+$('#example').onclick=()=>{Object.assign(S,{name:'פינוקיו',book:'הרפתקאות פינוקיו',author:'קרלו קולודי',desc:'בובת עץ קטנה ושובבה. כובע מחודד אדום, ז׳קט ירוק ומכנסיים צהובים. עומד ישר, יד אחת מורמת כאילו הוא מספר סיפור.',d:['אף ארוך','כובע מחודד','צרצר על הכתף']});fill1();toast('מילאנו דוגמה. אפשר לשנות הכול.');};
+$('#next0').onclick=()=>{if(!check1())return;
+  log('h',`תיארתי את <b>${esc(S.name)}</b> מתוך ״${esc(S.book)}״. פרטי חובה: ${S.d.map(esc).join(', ')}.`,'desc');
+  if(!S.base.book)S.base.book=S.book;if(!S.base.author)S.base.author=S.author;
+  go(1);};
+
+/* ---------- step 2: prompt + sketches ---------- */
+function promptText(){return `צרו 3 סקיצות של פסלון אספנות בסגנון Verse.
+הדמות: ${S.name}, מתוך הספר ״${S.book}״${S.author?' של '+S.author:''}.
+התיאור שלי: ${S.desc}
+חובה שיופיעו: ${S.d.join('; ')}.
+סגנון קבוע: גובה 8 ס״מ, ראש גדול יחסית לגוף (1 ל־3), צבעים מט, עומדת על בסיס עגול מעץ בהיר בלי שום כיתוב.
+לכל סקיצה: מבט מלפנים ומבט מהצד, על רקע לבן.
+להדפסה: בלי חלקים דקים מ־2 מ״מ. אביזרים דקים צמודים לגוף.
+בלי טקסט, בלי לוגו ובלי חתימה בתמונה.`;}
+
+const COLORS=[['אדום','#d2453a'],['כחול','#3f6fc4'],['ירוק','#3f8a4f'],['צהוב','#e7c13a'],['כתום','#e5813a'],['סגול','#7a55b8'],['ורוד','#e58fb0'],['חום','#8a5a33'],['שחור','#2b2b33'],['לבן','#f4f1ea'],['זהב','#d9a92b'],['אפור','#8b8f9c'],['תכלת','#7fc3e8']];
+const FEAT={crown:/כתר/,hatP:/כובע (מחודד|קוסמים|קוסם|גבוה)|כובע.{0,8}מחודד/,hat:/כובע/,staff:/שרביט|מטה|מקל|קנה/,sword:/חרב/,book:/ספר ביד|מחזיק ספר|ספר קטן|יומן/,scarf:/צעיף/,wings:/כנפ/,glasses:/משקפ/,tail:/זנב/,bag:/תיק|סל /,nose:/אף/,braids:/צמ(ה|ות)/,hair:/שיער ארוך|תלתלים|שיער/,flower:/פרח|ורד/,cape:/גלימה|שכמי/,dress:/שמלה|חצאית/,boots:/מגפ/,pet:/צרצר|ציפור|חתול|כלב|עכבר|שועל|ינשוף/};
+function feats(t){const o={};for(const k in FEAT)if(FEAT[k].test(t))o[k]=1;if(o.hatP)delete o.hat;return o;}
+function cols(t){const f=[];COLORS.forEach(([w,c])=>{const i=t.indexOf(w);if(i>=0)f.push([i,c])});return f.sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
+function rnd(seed){let s=seed>>>0||1;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
+
+function figSVG(f,c,v,side,uid){
+  const cx=70,W=side?.62:1,ink='#2b2f48',r=rnd(uid.length*31+v*7);
+  const p=c[0]||'#6fa5ee',q=c[1]||(v===1?'#7a55b8':'#e9a23b'),k=c[2]||'#f3eee2',skin='#f1d3b3';
+  const st=`stroke="${ink}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"`;
+  let back='',body='',front='';
+  const hy=v===0?50:52,hr=v===0?21:19;
+  if(f.wings)back+=`<ellipse cx="${cx-24*W}" cy="96" rx="${20*W}" ry="30" fill="#ffffff" fill-opacity=".8" ${st} transform="rotate(-20 ${cx-24*W} 96)"/><ellipse cx="${cx+24*W}" cy="96" rx="${20*W}" ry="30" fill="#ffffff" fill-opacity=".8" ${st} transform="rotate(20 ${cx+24*W} 96)"/>`;
+  if(f.cape||v===1)back+=`<path d="M${cx-15*W} 76 Q${cx-42*W} 140 ${cx-34*W} 180 L${cx+34*W} 180 Q${cx+42*W} 140 ${cx+15*W} 76 Z" fill="${q}" fill-opacity=".85" ${st}/>`;
+  if(f.hair)back+=`<path d="M${cx-hr*W-2} ${hy} Q${cx-hr*W-6} ${hy+40} ${cx-12*W} ${hy+42} L${cx+12*W} ${hy+42} Q${cx+hr*W+6} ${hy+40} ${cx+hr*W+2} ${hy} Z" fill="#6b4226" ${st}/>`;
+  if(f.tail)back+=`<path d="M${cx+8} 150 Q${cx+44} 160 ${cx+40} 128" fill="none" stroke="${ink}" stroke-width="5"/>`;
+  // legs / dress
+  if(f.dress)body+=`<path d="M${cx-14*W} 76 L${cx+14*W} 76 L${cx+30*W} 172 L${cx-30*W} 172 Z" fill="${p}" fill-opacity=".85" ${st}/>`;
+  else body+=`<rect x="${cx-12*W}" y="132" width="${10*W}" height="44" rx="3" fill="${c[2]||q}" fill-opacity=".85" ${st}/><rect x="${cx+2*W}" y="132" width="${10*W}" height="44" rx="3" fill="${c[2]||q}" fill-opacity=".85" ${st}/><path d="M${cx-17*W} 78 L${cx+17*W} 78 L${cx+19*W} 138 L${cx-19*W} 138 Z" fill="${p}" fill-opacity=".85" ${st}/>`;
+  if(f.boots)body+=`<rect x="${cx-14*W}" y="164" width="${13*W}" height="14" rx="3" fill="#3a2a1e" ${st}/><rect x="${cx+1*W}" y="164" width="${13*W}" height="14" rx="3" fill="#3a2a1e" ${st}/>`;
+  // arms
+  const up=v===2, lh=[cx+26*W,128], rh=up?[cx-32*W,46]:[cx-26*W,126];
+  if(!side)body+=`<path d="M${cx+15*W} 84 L${lh[0]} ${lh[1]}" ${st} stroke-width="7" stroke="${p}"/><path d="M${cx+15*W} 84 L${lh[0]} ${lh[1]}" fill="none" ${st}/><circle cx="${lh[0]}" cy="${lh[1]}" r="4.5" fill="${skin}" ${st}/>`;
+  body+=`<path d="M${cx-15*W} 84 L${rh[0]} ${rh[1]}" stroke="${p}" stroke-width="7" stroke-linecap="round"/><path d="M${cx-15*W} 84 L${rh[0]} ${rh[1]}" fill="none" ${st}/><circle cx="${rh[0]}" cy="${rh[1]}" r="4.5" fill="${skin}" ${st}/>`;
+  if(f.scarf)body+=`<path d="M${cx-14*W} 76 Q${cx} 84 ${cx+14*W} 76 L${cx+14*W} 82 Q${cx} 90 ${cx-14*W} 82 Z M${cx+6*W} 84 L${cx+10*W} 112" fill="${q}" ${st}/>`;
+  if(f.bag)body+=`<path d="M${cx-14*W} 80 L${cx+18*W} 128" ${st} fill="none"/><rect x="${cx+12*W}" y="122" width="16" height="14" rx="3" fill="#b0773f" ${st}/>`;
+  // held item
+  const [hx,hy2]=rh;
+  if(f.staff)front+=`<path d="M${hx} ${hy2-34} L${hx} ${hy2+46}" ${st} stroke-width="2.4" fill="none"/><circle cx="${hx}" cy="${hy2-37}" r="5" fill="${q}" ${st}/>`;
+  else if(f.sword)front+=`<path d="M${hx} ${hy2+4} L${hx-2} ${hy2-46}" ${st} stroke-width="2.4" fill="none"/><path d="M${hx-8} ${hy2-2} L${hx+8} ${hy2-2}" ${st} fill="none"/>`;
+  else if(f.book)front+=`<rect x="${hx-9}" y="${hy2-6}" width="18" height="13" rx="2" fill="${q}" ${st}/>`;
+  else if(f.flower)front+=`<path d="M${hx} ${hy2} L${hx} ${hy2-20}" ${st} fill="none"/><circle cx="${hx}" cy="${hy2-24}" r="6" fill="#d2453a" ${st}/>`;
+  // head
+  const fx=side?cx+5:cx;
+  front+=`<circle cx="${cx}" cy="${hy}" r="${hr}" fill="${skin}" ${st}/>`;
+  if(f.braids)front+=`<path d="M${cx-hr} ${hy+2} Q${cx-hr-6} ${hy+26} ${cx-hr+2} ${hy+40} M${cx+hr} ${hy+2} Q${cx+hr+6} ${hy+26} ${cx+hr-2} ${hy+40}" fill="none" stroke="#6b4226" stroke-width="4" stroke-linecap="round"/>`;
+  front+=side?`<circle cx="${fx+8}" cy="${hy-2}" r="2" fill="${ink}"/>`:`<circle cx="${cx-7}" cy="${hy-2}" r="2" fill="${ink}"/><circle cx="${cx+7}" cy="${hy-2}" r="2" fill="${ink}"/>`;
+  front+=`<path d="M${fx-5} ${hy+9} Q${fx} ${hy+13} ${fx+5} ${hy+9}" fill="none" ${st}/>`;
+  if(f.nose)front+=side?`<path d="M${cx+hr-1} ${hy+2} L${cx+hr+26} ${hy+4} L${cx+hr-1} ${hy+7}" fill="#d9a87a" ${st}/>`:`<path d="M${cx} ${hy+1} L${cx+24} ${hy+5} L${cx} ${hy+6}" fill="#d9a87a" ${st}/>`;
+  if(f.glasses)front+=side?`<circle cx="${fx+8}" cy="${hy-2}" r="5" fill="none" ${st}/>`:`<circle cx="${cx-7}" cy="${hy-2}" r="5.5" fill="none" ${st}/><circle cx="${cx+7}" cy="${hy-2}" r="5.5" fill="none" ${st}/><path d="M${cx-1.5} ${hy-2} L${cx+1.5} ${hy-2}" ${st}/>`;
+  if(f.crown)front+=`<path d="M${cx-13} ${hy-hr+4} L${cx-13} ${hy-hr-10} L${cx-6} ${hy-hr-3} L${cx} ${hy-hr-13} L${cx+6} ${hy-hr-3} L${cx+13} ${hy-hr-10} L${cx+13} ${hy-hr+4} Z" fill="#d9a92b" ${st}/>`;
+  if(f.hatP)front+=`<path d="M${cx-hr-3} ${hy-hr+8} L${cx+(side?10:4)} ${hy-hr-38} L${cx+hr+3} ${hy-hr+8} Z" fill="${p}" ${st}/>`;
+  if(f.hat)front+=`<rect x="${cx-hr-6}" y="${hy-hr+2}" width="${2*hr+12}" height="5" rx="2" fill="${q}" ${st}/><rect x="${cx-hr+5}" y="${hy-hr-18}" width="${2*hr-10}" height="21" rx="3" fill="${q}" ${st}/>`;
+  if(f.pet)front+=`<g transform="translate(${cx+(side?-4:22)} 77)"><circle r="7" fill="#5a8f3a" ${st}/><path d="M-4 -6 L-7 -13 M4 -6 L7 -13" ${st} fill="none"/><circle cx="-2.5" cy="-1" r="1.3" fill="${ink}"/><circle cx="2.5" cy="-1" r="1.3" fill="${ink}"/></g>`;
+  const base=`<ellipse cx="${cx}" cy="186" rx="44" ry="10" fill="#c9a679" ${st}/><path d="M${cx-44} 186 L${cx-44} 194 A44 10 0 0 0 ${cx+44} 194 L${cx+44} 186" fill="#a9824f" ${st}/><ellipse cx="${cx}" cy="186" rx="44" ry="10" fill="#d8b98a" ${st}/>`;
+  const fid='rough'+uid;
+  return `<svg viewBox="0 0 140 210" role="img" aria-label="סקיצה ${side?'מהצד':'מלפנים'}"><defs><filter id="${fid}"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${uid.length+v}"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter></defs><g filter="url(#${fid})">${base}${back}${body}${front}</g></svg>`;
+}
+const VNAME=['קלאסית','עם גלימה','בתנועה'];
+function makeSketches(){
+  const all=S.desc+' '+S.d.join(' ');const c=cols(all),f0=feats(all);
+  const drop=[...S.d].reverse().find(d=>Object.keys(feats(d)).length); // the detail sketch 3 "misses"
+  const sh=(arr,k)=>arr.map((_,i)=>arr[(i+k)%arr.length]);
+  S.sk=[0,1,2].map(v=>{const f={...f0};if(v===2&&drop)Object.keys(feats(drop)).forEach(k=>delete f[k]);
+    return{v,f,c:sh(c.length?c:['#6fa5ee','#e9a23b'],v===0&&S.seed===1?0:(S.seed+v)%Math.max(1,c.length)),ticks:[false,false,false],ver:null,note:''};});
+  S.chosen=null;save();
+}
+function skCard(s,i){
+  const uid='s'+S.seed+'_'+i;
+  const views=s.up?`<img src="${s.up}" alt="הסקיצה שהעליתם">`:`<figure>${figSVG(s.f,s.c,s.v,false,uid+'f')}<figcaption>מלפנים</figcaption></figure><figure>${figSVG(s.f,s.c,s.v,true,uid+'s')}<figcaption>מהצד</figcaption></figure>`;
+  return `<article class="sk ${S.chosen===i?'chosen':''} ${s.ver==='p'?'p':''}" data-i="${i}">
+   <div class="sk-top"><b>${s.up?'הסקיצה מג׳מיני':'סקיצה '+(i+1)+' · '+VNAME[s.v]}</b><span class="src">${s.up?'בינה, מבחוץ':'בינה · הדגמה'}</span></div>
+   <div class="views drawing">${views}</div>
+   <div class="ticks" role="group" aria-label="מה מופיע בסקיצה">${S.d.map((d,k)=>`<label><input type="checkbox" data-t="${k}" ${s.ticks[k]?'checked':''}> ${esc(d)}</label>`).join('')}</div>
+   <div class="ashaf">${['a','s','p'].map(v=>`<button data-v="${v}" class="${s.ver===v?'on':''}">${TAG[v]}</button>`).join('')}</div>
+   ${s.ver==='s'||s.ver==='p'?`<div class="note"><input data-note value="${esc(s.note)}" maxlength="80" placeholder="${s.ver==='s'?'מה שיניתם? למשל: להוסיף צרצר':'למה פסלתם?'}"><button class="btn btn-ghost btn-sm" data-save style="color:var(--ink);border-color:#1c203640">לשמור</button></div>`:''}
+   ${s.ver==='a'||s.ver==='s'?`<label class="pickme"><input type="radio" name="pick" ${S.chosen===i?'checked':''}> זו הסקיצה שממשיכה</label>`:''}
+  </article>`;
+}
+function renderSketches(){
+  const box=$('#sketches');
+  if(!S.sk.length&&!upload){box.innerHTML='';check2();return;}
+  const list=[...S.sk];if(upload)list.push(upload);
+  box.innerHTML=list.map(skCard).join('')+(upload?'':`<label class="sk upload" for="upl"><p><b>הכנתם בג׳מיני?</b><br>העלו כאן את התמונה, והיא תקבל בדיקה ואש״ף כמו כל סקיצה.</p><input type="file" id="upl" accept="image/*" hidden></label>`);
+  $$('#sketches .sk[data-i]').forEach(el=>{const i=+el.dataset.i,s=i<S.sk.length?S.sk[i]:upload,label=s.up?'הסקיצה מג׳מיני':'סקיצה '+(i+1);
+    el.querySelectorAll('[data-t]').forEach(cb=>cb.onchange=()=>{s.ticks[+cb.dataset.t]=cb.checked;save();check2();});
+    el.querySelectorAll('.ashaf button').forEach(b=>b.onclick=()=>{s.ver=b.dataset.v;
+      if(s.ver==='p'&&S.chosen===i)S.chosen=null;
+      if((s.ver==='a'||s.ver==='s')&&S.chosen===null)S.chosen=i;
+      const miss=S.d.filter((d,k)=>!s.ticks[k]);
+      log(s.ver,`${label}${s.ver==='a'&&miss.length?` <span style="color:var(--lamp)">(לא סימנתם: ${miss.map(esc).join(', ')})</span>`:''}`,'sk'+i);
+      save();renderSketches();});
+    const n=el.querySelector('[data-note]');if(n){const sv=()=>{s.note=n.value.trim();log(s.ver,`${label}: ${esc(s.note||'בלי הסבר')}`,'sk'+i);toast('נשמר ביומן');check2();};el.querySelector('[data-save]').onclick=sv;n.onkeydown=e=>{if(e.key==='Enter')sv()};}
+    const r=el.querySelector('[name=pick]');if(r)r.onchange=()=>{S.chosen=i;save();renderSketches();};
+  });
+  const u=$('#upl');if(u)u.onchange=()=>{const file=u.files[0];if(!file)return;const fr=new FileReader();fr.onload=()=>{upload={up:fr.result,v:0,ticks:[false,false,false],ver:null,note:''};renderSketches();toast('הסקיצה עלתה. עכשיו בודקים אותה.');};fr.readAsDataURL(file);};
+  check2();
+}
+function chosenSk(){if(S.chosen===null)return null;return S.chosen<S.sk.length?S.sk[S.chosen]:upload;}
+function check2(){let w='';const s=chosenSk();
+  if(!S.sk.length&&!upload)w='קודם מבקשים סקיצות.';
+  else if(!s)w='בחרו סקיצה אחת שממשיכה: אימצתי או שיניתי.';
+  else{const miss=S.d.filter((d,k)=>!s.ticks[k]);if(miss.length&&!(s.ver==='s'&&s.note))w=`בסקיצה שבחרתם חסר: ${miss.join(', ')}. סמנו ״שיניתי״ וכתבו מה מוסיפים, או בחרו סקיצה אחרת.`;else if(s.ver==='s'&&!s.note)w='כתבו מה שיניתם בסקיצה.';}
+  $('#why1').textContent=w;$('#next1').disabled=!!w;return !w;}
+function renderSketchStep(){$('#prompt').textContent=promptText();renderSketches();}
+$('#gen').onclick=()=>{if(S.sk.length)S.seed++;makeSketches();
+  log('r',`ביקשתי 3 סקיצות מהבינה${S.seed>1?' (סבב '+S.seed+')':''}.`,'gen'+S.seed);renderSketches();};
+$('#copyPrompt').onclick=()=>copy(promptText(),'ההנחיה הועתקה. הדביקו בג׳מיני.');
+$('#next1').onclick=()=>{if(check2())go(2);};
+
+/* ---------- step 3: parametric base ---------- */
+const POCKET={25:26,30:31};
+function baseCalc(){
+  const b=S.base,R=b.D/2,pk=POCKET[b.N],out=[];let err=0;
+  const wall=(b.D-pk)/2;
+  if(wall<5){out.push(['err',`הדופן סביב השבב היא ${wall.toFixed(1)} מ״מ. מתחת ל־5 מ״מ היא נשברת. הגדילו את הקוטר.`]);err++;}
+  else out.push(['ok',`דופן סביב השבב: ${wall.toFixed(1)} מ״מ.`]);
+  // engraving text fit along the rim
+  const m=2.2,fsMax=Math.min(6,b.D*.085);
+  const fit=(t,r)=>{if(!t)return fsMax;const L=Math.PI*r*.82;return Math.min(fsMax,L/(t.length*.56));};
+  const fsT=fit(b.book,R-m-fsMax*.75),fsB=fit(b.author,R-m-.6),fs=Math.min(fsT,fsB);
+  if(fs<3){out.push(['err',`הטקסט החרוט יוצא ${fs.toFixed(1)} מ״מ. מתחת ל־3 מ״מ הלייזר שורף אותו לכתם. קצרו או הגדילו את הקוטר.`]);err++;}
+  else out.push([fs<3.6?'warn':'ok',`גובה האותיות בחריטה: ${fs.toFixed(1)} מ״מ${fs<3.6?'. קריא, אבל על הגבול.':'.'}`]);
+  const inner=R-m-fs*1.1-fs;
+  if(b.P/2+2>inner){out.push(['err','החור של היתד נוגע בטקסט. הקטינו את היתד או הגדילו את הקוטר.']);err++;}
+  if(b.P>=pk-4){out.push(['err','היתד רחב כמעט כמו השבב. הדמות תשקע לתוך השקע.']);err++;}
+  else out.push(['ok',`יתד ${b.P} מ״מ יושב מעל השבב, ולא מפריע לקריאה.`]);
+  out.push(['ok',`גובה הבסיס: ${3*b.T} מ״מ (3 שכבות של ${b.T} מ״מ). המדבקה עבה פחות מחצי מילימטר, אז השקע מספיק.`]);
+  return{out,err,fs,R,pk,m};
+}
+function cutSVG(forPreview){
+  const b=S.base,{fs,R,pk,m}=baseCalc(),g=6,W=3*b.D+4*g,H=b.D+2*g;
+  const cut='fill="none" stroke="#e0201a" stroke-width="0.2"',eng='fill="#111"';
+  const cx=i=>g+R+(2-i)*(b.D+g),cy=g+R; // layer 1 on the right, like the labels under it
+  const font=`font-family="Open Sans, Arial, sans-serif" font-weight="700"`;
+  const rT=R-m-fs*.75,rB=R-m-.6;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}">`;
+  s+=`<title>Verse base: ${esc(S.name||'')}, D${b.D}mm, ${b.T}mm plywood, NFC ${b.N}mm</title>`;
+  // layer 1 bottom
+  s+=`<g id="layer1-bottom"><circle cx="${cx(0)}" cy="${cy}" r="${R}" ${cut}/>`;
+  s+=`<text x="${cx(0)}" y="${cy-1}" text-anchor="middle" direction="rtl" font-size="${Math.min(7,b.D*.11)}" ${font} ${eng}>Verse</text>`;
+  if(b.engName&&S.name)s+=`<text x="${cx(0)}" y="${cy+fs*1.6}" text-anchor="middle" direction="rtl" font-size="${fs}" ${font} ${eng}>${esc(S.name)}</text>`;
+  s+=`</g>`;
+  // layer 2 pocket
+  s+=`<g id="layer2-nfc"><circle cx="${cx(1)}" cy="${cy}" r="${R}" ${cut}/><circle cx="${cx(1)}" cy="${cy}" r="${pk/2}" ${cut}/></g>`;
+  // layer 3 top
+  const x=cx(2);
+  s+=`<g id="layer3-top"><circle cx="${x}" cy="${cy}" r="${R}" ${cut}/><circle cx="${x}" cy="${cy}" r="${b.P/2}" ${cut}/>`;
+  s+=`<circle cx="${x}" cy="${cy}" r="${R-m*.55}" fill="none" stroke="#111" stroke-width="0.35"/>`;
+  s+=`<path id="arcT" d="M${x-rT} ${cy} A${rT} ${rT} 0 0 1 ${x+rT} ${cy}" fill="none"/><path id="arcB" d="M${x-rB} ${cy} A${rB} ${rB} 0 0 0 ${x+rB} ${cy}" fill="none"/>`;
+  if(b.book)s+=`<text font-size="${fs}" ${font} ${eng} direction="rtl"><textPath href="#arcT" startOffset="50%" text-anchor="middle">${esc(b.book)}</textPath></text>`;
+  if(b.author)s+=`<text font-size="${fs*.85}" ${font} ${eng} direction="rtl"><textPath href="#arcB" startOffset="50%" text-anchor="middle">${esc(b.author)}</textPath></text>`;
+  s+=`</g></svg>`;return s;
+}
+function isoSVG(){const b=S.base,pk=POCKET[b.N],sc=120/b.D,rx=b.D/2*sc,ry=rx*.32,t=Math.max(5,b.T*sc*1.4),gap=14;
+  let s=`<svg viewBox="0 0 150 ${60+3*(t+gap)}" style="width:100%;height:auto"><g transform="translate(75 22)">`;
+  const layer=(y,fill,hole,label)=>`<path d="M${-rx} ${y} L${-rx} ${y+t} A${rx} ${ry} 0 0 0 ${rx} ${y+t} L${rx} ${y}" fill="#a9824f"/><ellipse cx="0" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="#8a5f33" stroke-width=".8"/>${hole?`<ellipse cx="0" cy="${y}" rx="${hole*sc/2}" ry="${hole*sc/2*.32}" fill="#5a3a1c"/>`:''}`;
+  s+=layer(0,'#e2c79c',b.P)+layer(t+gap,'#d8b98a',pk)+`<circle cx="0" cy="${t+gap}" r="${pk*sc/2*.55}" fill="#6fa5ee" opacity=".0"/>`+layer(2*(t+gap),'#d8b98a',0);
+  s+=`<ellipse cx="0" cy="${t+gap}" rx="${(b.N/2)*sc*.9}" ry="${(b.N/2)*sc*.29}" fill="none" stroke="#6fa5ee" stroke-width="1.4" stroke-dasharray="3 2"/>`;
+  s+=`</g></svg>`;return s;}
+function renderGen(){
+  const b=S.base;$('#gD').value=b.D;$('#gP').value=b.P;$('#gBook').value=b.book;$('#gAuthor').value=b.author;$('#gName').checked=b.engName;
+  $('#gT').innerHTML=[3,4,6].map(v=>`<button data-v="${v}" class="${b.T===v?'on':''}">${v} מ״מ</button>`).join('');
+  $('#gN').innerHTML=[25,30].map(v=>`<button data-v="${v}" class="${b.N===v?'on':''}">עגולה ${v} מ״מ</button>`).join('');
+  $$('#gT button').forEach(x=>x.onclick=()=>{b.T=+x.dataset.v;renderGen();});
+  $$('#gN button').forEach(x=>x.onclick=()=>{b.N=+x.dataset.v;renderGen();});
+  drawGen();}
+function drawGen(){const b=S.base;save();
+  $('#vD').textContent=b.D+' מ״מ';$('#vP').textContent=b.P+' מ״מ';
+  $('#cut').innerHTML=cutSVG(true);$('#iso').innerHTML=isoSVG();
+  const {out,err}=baseCalc();$('#gChecks').innerHTML=out.map(([k,t])=>`<li class="${k}">${t}</li>`).join('');
+  $('#why2').textContent=err?'יש בעיה בבסיס. התיקון כתוב בבדיקות.':'';$('#next2').disabled=!!err;}
+$('#gD').oninput=e=>{S.base.D=+e.target.value;drawGen();};
+$('#gP').oninput=e=>{S.base.P=+e.target.value;drawGen();};
+$('#gBook').oninput=e=>{S.base.book=e.target.value;drawGen();};
+$('#gAuthor').oninput=e=>{S.base.author=e.target.value;drawGen();};
+$('#gName').onchange=e=>{S.base.engName=e.target.checked;drawGen();};
+function fileName(){return 'verse-base-'+(S.name||'figure').replace(/[^\w֐-׿]+/g,'-')+'-D'+S.base.D+'.svg';}
+$('#dl').onclick=()=>{try{const u=URL.createObjectURL(new Blob([cutSVG()],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=u;a.download=fileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('הקובץ ירד: '+fileName());}catch(e){toast('ההורדה לא עבדה כאן. העתיקו את הקוד.');}
+  log('h',`הורדתי קובץ חיתוך לבסיס.`,'dl');};
+$('#copySvg').onclick=()=>copy(cutSVG(),'הקוד הועתק. שמרו אותו כקובץ ‎.svg');
+$('#next2').onclick=()=>{const b=S.base;log('h',`מידות הבסיס: קוטר ${b.D} מ״מ, דיקט ${b.T} מ״מ, מדבקת NFC ${b.N} מ״מ, יתד ${b.P} מ״מ.`,'base');go(3);};
+
+/* ---------- step 4: print check ---------- */
+const PART={staff:['שרביט / מקל',1.5],sword:['חרב',1.2],nose:['אף',2.2],crown:['שיני הכתר',1.0],hatP:['קצה הכובע',1.4],wings:['כנפיים',1.0],tail:['זנב',1.6],glasses:['משקפיים',.6],pet:['רגליים ומחושים של החיה',.8],braids:['צמות',2.0],flower:['גבעול הפרח',.8],scarf:['קצה הצעיף',1.2]};
+const MIN={fdm:2.0,resin:1.0};
+function initParts(){const s=chosenSk(),f=s&&!s.up?s.f:feats(S.desc+' '+S.d.join(' '));
+  S.print.parts=Object.keys(PART).filter(k=>f[k]).map(k=>({n:PART[k][0],mm:+(PART[k][1]*S.print.H/80).toFixed(1),fix:null}));
+  S.print.parts.push({n:'זרועות',mm:+(3.5*S.print.H/80).toFixed(1),fix:null});save();}
+function renderPrint(){if(!S.print.parts)initParts();const P=S.print,min=MIN[P.type];
+  $('#pType').innerHTML=[['fdm','חוטים (FDM)'],['resin','שרף (Resin)']].map(([v,t])=>`<button data-v="${v}" class="${P.type===v?'on':''}">${t}</button>`).join('');
+  $$('#pType button').forEach(b=>b.onclick=()=>{P.type=b.dataset.v;renderPrint();});
+  $('#pH').value=P.H;$('#vH').textContent=P.H+' מ״מ';
+  $('#pRule').textContent=`במדפסת ${P.type==='fdm'?'חוטים':'שרף'}, חלק דק מ־${min} מ״מ עלול להישבר או לא לצאת בכלל. בין ${min} ל־${(min*1.5).toFixed(1)} מ״מ זה גבולי.`;
+  $('#parts').innerHTML=P.parts.map((p,i)=>{const st=p.mm<min?'bad':p.mm<min*1.5?'mid':'ok';
+    return `<div class="part"><div class="nm"><b>${esc(p.n)}</b><small>עובי בדמות בגובה ${P.H} מ״מ</small></div>
+    <label><span class="hk-sr">עובי ${esc(p.n)} במ״מ</span><input type="number" step=".1" min="0" value="${p.mm}" data-mm="${i}"></label>
+    <span class="st ${st}">${st==='bad'?'דק מדי':st==='mid'?'גבולי':'יחזיק'}</span>
+    ${st==='bad'?`<div class="fix">מה עושים? ${['לעבות','להצמיד לגוף','להוריד את החלק'].map(t=>`<button data-fix="${i}" data-t="${t}" class="${p.fix===t?'on':''}">${t}</button>`).join('')}</div>`:''}</div>`;}).join('');
+  $$('[data-mm]').forEach(inp=>inp.onchange=()=>{const p=P.parts[+inp.dataset.mm];p.mm=+inp.value||0;if(p.mm>=min)p.fix=null;save();renderPrint();});
+  $$('[data-fix]').forEach(b=>b.onclick=()=>{const p=P.parts[+b.dataset.fix];p.fix=b.dataset.t;log('h',`בדיקת הדפסה: ${esc(p.n)} דק מדי (${p.mm} מ״מ). החלטתי ${b.dataset.t}.`,'fix'+p.n);save();renderPrint();});
+  const {out,err}=baseCalc();$('#pBase').innerHTML=out.map(([k,t])=>`<li class="${k}">${t}</li>`).join('');
+  const open=P.parts.filter(p=>p.mm<min&&!p.fix);
+  $('#why3').textContent=open.length?`עוד צריך להחליט על: ${open.map(p=>p.n).join(', ')}.`:'';$('#next3').disabled=!!open.length||!!err;
+  save();}
+$('#pH').oninput=e=>{const old=S.print.H,H=+e.target.value;S.print.parts.forEach(p=>p.mm=+(p.mm*H/old).toFixed(1));S.print.H=H;renderPrint();};
+$('#addPart').onsubmit=e=>{e.preventDefault();const n=$('#newPart').value.trim();if(!n)return;S.print.parts.push({n,mm:1,fix:null});$('#newPart').value='';log('h',`הוספתי לבדיקה חלק שהבינה לא סימנה: ${esc(n)}.`,'add'+n);renderPrint();};
+$('#next3').onclick=()=>{log('r',`בדיקת הדפסה עברה, מדפסת ${S.print.type==='fdm'?'חוטים':'שרף'}, גובה ${S.print.H} מ״מ.`,'print');go(4);};
+
+/* ---------- step 5 ---------- */
+function renderSum(){const s=chosenSk(),b=S.base;
+  $('#sumFig').innerHTML=s?(s.up?`<img src="${s.up}" alt="הסקיצה שבחרתם">`:figSVG(s.f,s.c,s.v,false,'sum')):'';
+  $('#facts').innerHTML=[['דמות',S.name],['ספר',S.book+(S.author?' · '+S.author:'')],['פרטי חובה',S.d.join(' · ')],['סקיצה',s?(s.up?'מג׳מיני':'סקיצה '+(S.chosen+1)+(s.ver==='s'?' + שינוי: '+s.note:'')):'-'],['בסיס',`${b.D} מ״מ, ${3*b.T} מ״מ גובה, שבב NFC`],['הדפסה',`${S.print.type==='fdm'?'חוטים':'שרף'}, ${S.print.H} מ״מ`]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  const {h,a}=counts(),tot=h+a||1;$('#sumBar').style.width=(a/tot*100)+'%';
+  $('#sumH').textContent=`${Math.round(h/tot*100)}% החלטות שלכם`;$('#sumA').textContent=`${Math.round(a/tot*100)}% הצעות בינה שאומצו`;
+  $('#submit').textContent=S.sent?'נשלח להצבעה ✓':'לשלוח להצבעת הקהילה';}
+function journalText(){return `יומן ההכרעות - האש״ף · ${S.name} (${S.book})\n`+S.J.map(j=>`[${TAG[j.t]}] ${j.text.replace(/<[^>]+>/g,'')}`).join('\n');}
+$('#copyJ').onclick=()=>copy(journalText(),'היומן הועתק');
+$('#submit').onclick=()=>{if(S.sent){toast('כבר שלחתם. אפשר לשנות ולשלוח שוב בסבב הבא.');return;}
+  S.sent=true;log('h','שלחתי את הדמות להצבעת הקהילה.','sent');
+  const w=store.get('my-works',[]);w.unshift({type:'דמות חדשה',title:S.name,ch:[],at:Date.now()});store.set('my-works',w.slice(0,12));
+  renderSum();toast('נשלח! הדמות מחכה להצבעה. (הדגמה: נשמר רק אצלכם)');};
+
+/* ---------- boot ---------- */
+fill1();renderJ();
+const start=Math.min(S.step,S.max);
+if(start>=2&&!chosenSk())go(1);else go(start);
+</script>
 </body>
 </html>

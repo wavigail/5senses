@@ -1,12 +1,12 @@
-/* Verse — shared styles. Night reading room: ink-blue ground, lamp amber, oak wood, paper. Fonts: Frank Ruhl Libre (headings), Rubik (text). */
+/* Verse — shared styles. Night reading room: ink-blue ground, lamp amber, oak wood, paper. Fonts: Open Sans for all text; Hebrew h1/h2/.h-sub are HK Avigail outlines baked in at build (hk.py), the font file never ships. */
 :root{
   --night:#161b33; --night2:#1f2648; --night3:#2a3260; --line:#39427a;
   --paper:#f3eee2; --ink:#1c2036; --text:#ecebf3; --muted:#b3b6d0;
   --lamp:#e9a23b; --lamp-ink:#1c1406; --wood:#c9a679; --wood-dark:#8a5f33;
   --human:#6fa5ee; --ai:#f08a5d; --good:#7fd39a;
   --c-prince:#2f8a4a; --c-prince2:#f2c230;
-  --f-head:"Frank Ruhl Libre","David",Georgia,serif;
-  --f-text:"Rubik",system-ui,"Segoe UI",Arial,sans-serif;
+  --f-head:"Open Sans",system-ui,"Segoe UI",Arial,sans-serif;
+  --f-text:"Open Sans",system-ui,"Segoe UI",Arial,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -16,11 +16,16 @@ body{background:var(--night);color:var(--text);font-family:var(--f-text);font-si
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--night)}
 a{color:inherit}
 /* type scale: one display size, one section size, then text-font levels */
-h1,h2{font-family:var(--f-head);font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2{font-family:var(--f-head);font-weight:800;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.2rem,5vw,3.6rem)}
 h2{font-size:clamp(1.5rem,2.6vw,2rem)}
 h3{font:600 1.1rem/1.3 var(--f-text);margin:0;text-wrap:balance}
 .h-sub{font:700 1.35rem/1.2 var(--f-head)}
+/* HK Avigail headline outlines: real text stays for screen readers and search */
+.hk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hk{font-size:1.14em;font-weight:400}
+.hk svg{display:inline-block}
+.hk .hk-em,em .hk svg{color:var(--lamp)}
 .lead{font-size:1.05rem;color:var(--muted);max-width:60ch}
 .lead b{color:var(--text);font-weight:600}
 p{margin:0;text-wrap:pretty}

@@ -24,8 +24,8 @@ function baseLabel(f){
   // burnt edge feel
   const g=x.createLinearGradient(0,0,0,160);g.addColorStop(0,'rgba(90,55,20,.0)');g.addColorStop(1,'rgba(90,55,20,.35)');x.fillStyle=g;x.fillRect(0,0,2048,160);
   x.fillStyle='#3a2410';x.textAlign='center';x.direction='rtl';
-  x.font='700 74px "Rubik", Arial';x.fillText(f.title,1024,78);
-  x.font='500 46px "Rubik", Arial';x.fillText(f.author,1024,138);
+  x.font='700 74px "Open Sans", Arial';x.fillText(f.title,1024,78);
+  x.font='500 46px "Open Sans", Arial';x.fillText(f.author,1024,138);
   const t=new THREE.CanvasTexture(c);t.anisotropy=8;t.encoding=THREE.sRGBEncoding;return t;
 }
 function makeBase(f){
