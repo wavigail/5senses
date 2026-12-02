@@ -826,7 +826,7 @@ function project(p){
   </div></section>
 
   <section class="stage d3" id="d3-${p.id}"><aside><div class="n">D3</div><div class="t">נביטה</div><small>רעיונאות: לפחות 10 רעיונות</small></aside><div>
-    <div class="nosol"><b>NEVITA_HEAD</b>NEVITA_BODY</div>
+    <div class="nosol"><b>עכשיו לרעיונות</b>לפחות 10 רעיונות משלכן. חמש השאלות כאן כדי לעזור לפתוח כיוונים, ולא כל רעיון חייב לענות על כולן.</div>
     <div class="iq">${INTEL.map((i,n)=>`<details ${n===0?"open":""}><summary>${i.n}</summary><div><p class="def">${i.d}</p><p>${esc(p.intel[i.k])}</p></div></details>`).join("")}</div>
   </div></section>
 
