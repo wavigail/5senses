@@ -1260,7 +1260,7 @@ function miniStar(names){
   const on=STAR.map((a,i)=>names.includes(a.n)?i:-1).filter(i=>i>=0);
   const full=[0,1,2,3,4].map(i=>P(i-.5,IN)+" "+P(i,OUT)).join(" ");
   const seams=on.filter(i=>on.includes((i+1)%5)).map(i=>pt(i+.5,IN));
-  return `<svg class="mstar" viewBox="-26 -26 52 50" width="34" height="33" aria-hidden="true"><polygon points="${full}" fill="#fff"/>${on.map(i=>`<polygon points="${kite(i)}" fill="#1d3a4b"/>`).join("")}<polygon points="${full}" fill="none" stroke="#1d3a4b" stroke-width="2.6" stroke-linejoin="round"/>${seams.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.2" fill="var(--c)" stroke="#fff" stroke-width="1.8"/>`).join("")}</svg>`;
+  return `<svg class="mstar" viewBox="-26 -26 52 50" width="34" height="33" aria-hidden="true">${on.map(i=>`<polygon points="${kite(i)}" fill="currentColor"/>`).join("")}<polygon points="${full}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>${seams.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.2" fill="var(--c)" stroke="currentColor" stroke-width="1.8"/>`).join("")}</svg>`;
 }
 function starSvg(v){
   const R=160, pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [(Math.cos(a)*R*r/4).toFixed(1),(Math.sin(a)*R*r/4).toFixed(1)];};
