@@ -61,14 +61,22 @@ section{scroll-margin-top:16px}
 .qbox{background:var(--navy);color:#fff;padding:22px}
 .qbox h3{font-size:22px;margin-bottom:8px;color:var(--yellow)}
 
-.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:34px}
-@media (max-width:820px){.phases{grid-template-columns:repeat(2,1fr)}}
-.ph{padding:14px;color:var(--ink-on-color);min-width:0}
-.ph .n{font-family:var(--display);font-size:26px;line-height:1}
-.ph .t{font-weight:700;font-size:19px}
-.ph small{display:block;font-size:14px;opacity:.95;line-height:1.4;margin-top:4px}
-.ph.d1{background:var(--d1);color:var(--ink-on-yellow)}.ph.d2{background:var(--d2);color:#0f3442}.ph.d3{background:var(--d3);color:#1d3a4b}.ph.d4{background:var(--red)}.ph.d5{background:#215068}
-.ph.dim{opacity:.55}
+.stages{margin-top:40px}
+.stages>h2{font-size:30px}
+.stages>p{color:var(--muted);margin:4px 0 16px;max-width:70ch}
+.stg-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;padding:0;margin:0}
+.stg{display:flex;flex-direction:column;min-width:0;background:var(--soft);border-bottom:6px solid var(--c)}
+.stg header{background:var(--c);color:var(--k);padding:14px 16px 14px 30px;clip-path:polygon(0 50%,18px 0,100% 0,100% 100%,18px 100%)}
+.stg:last-child header{padding-left:16px;clip-path:none}
+.stg .n{font-family:var(--display);font-size:15px;opacity:.85}
+.stg h3{font-size:30px;line-height:1.1}
+.stg .v{display:block;font-weight:700;font-size:16px;margin-top:2px}
+.stg ul{margin:0;padding:14px 16px 6px;padding-inline-start:30px;font-size:15.5px;line-height:1.45;display:grid;gap:6px;flex:1}
+.stg li::marker{color:var(--c)}
+.stg .ai{margin:6px 12px 14px;padding:10px 12px;background:var(--bg);border-inline-start:4px solid var(--c);font-size:14.5px;line-height:1.4}
+.stg .ai b{display:block;font-size:13px;color:var(--muted)}
+.stg.d1{--c:var(--d1);--k:#1d3a4b}.stg.d2{--c:var(--d2);--k:#0f3442}.stg.d3{--c:var(--d3);--k:#1d3a4b}.stg.d4{--c:var(--red);--k:#fff}.stg.d5{--c:#215068;--k:#fff}
+@media (max-width:1000px){.stg-row{grid-template-columns:1fr;gap:10px}.stg header{clip-path:none;padding:12px 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.stg h3{font-size:26px}}
 
 h2.sec{font-size:30px;margin:48px 0 6px}
 .sec-sub{color:var(--muted);margin-bottom:18px;max-width:70ch}
@@ -866,13 +874,17 @@ function home(){
     <p class="lead">לכל אחד מארבעה-עשר הנושאים יש כאן עמוד משלו: שאלות לשלב החריש, משימות מחקר לשלב הזריעה, ולפחות 10 מקורות עם תקציר והסבר איך להשתמש בכל אחד. בשלבי הנביטה וההנצה תמצאו רק שאלות. את התשובות תמצאו בעצמכן.</p></div>
     <div class="qbox"><h3>לפני שפותחות תוכנות עיצוב או דפי סקיצות</h3><p>התעמקו במקורות השונים כאן ואספו השראה רלוונטית לקובץ המחקר האישי שלכן.</p></div>
   </section>
-  <div class="phases" aria-label="שלבי 7D בתיק">
-    <div class="ph d1"><div class="n">D1</div><div class="t">חריש</div><small>מפת חשיבה, תיאור הבעיה והגדרתה</small></div>
-    <div class="ph d2"><div class="n">D2</div><div class="t">זריעה</div><small>מחקר משתמשים, שוק ו-STEM</small></div>
-    <div class="ph d3"><div class="n">D3</div><div class="t">נביטה</div><small>כאן: רק שאלות דרך 5 האינטליגנציות</small></div>
-    <div class="ph d4"><div class="n">D4</div><div class="t">הנצה</div><small>כאן: רק שאלות. הקונספט שלכן.</small></div>
-    <div class="ph d5"><div class="n">D5</div><div class="t">פריחה</div><small>CMF, שרטוטים, מיתוג</small></div>
-  </div>
+  <section class="stages" aria-labelledby="stages-h">
+    <h2 id="stages-h">חמשת השלבים של הפרויקט</h2>
+    <p>מהבעיה ועד התערוכה. כל שלב נשען על מה שגיליתן בשלב שלפניו.</p>
+    <ol class="stg-row">
+    <li class="stg d1"><header><span class="n">D1</span><h3>חריש</h3><span class="v">מגדירות את הבעיה</span></header><ul><li>מפת חשיבה ביד, בלי בינה, ובחירת תחום שמעניין אתכן</li><li>תיאור הבעיה וקהל היעד: מה קיים היום, ולמי זה מפריע</li><li>שלושה מקורות, ולכל אחד מסקנה במילים שלכן</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>שואל שאלות המשך על התשובות שלכן. לא כותב במקומכן.</p></li>
+    <li class="stg d2"><header><span class="n">D2</span><h3>זריעה</h3><span class="v">חוקרות לעומק</span></header><ul><li>שאלת מחקר: כיצד נוכל ל… עבור… ובכך…?</li><li>מחקר משתמשים: ראיון, סקר או תצפית, עם שני אנשים אמיתיים לפחות</li><li>פרסונה ומסע לקוחה שנבנים מתוך המחקר</li><li>טרנדים, STEM ודף השראה, ומהם מסקנות ושפה עיצובית</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>בודק את שאלות הראיון שכתבתן. פרסונה שבינה המציאה אינה מחקר.</p></li>
+    <li class="stg d3"><header><span class="n">D3</span><h3>נביטה</h3><span class="v">מייצרות רעיונות</span></header><ul><li>לפחות 10 רעיונות שונים באמת, בסקיצות ביד</li><li>יתרונות וחסרונות לכל רעיון. גם רעיון שנפסל נשאר בתיק, עם הסיבה</li><li>התנסות בחומרים, מתועדת בצילום</li><li>חמש האינטליגנציות ו-STEAM: ארגז כלים לבדיקת הרעיונות, לא רשימה שחייבים למלא</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>שואל שאלה אחת לפי אינטליגנציה. לא מציע רעיונות.</p></li>
+    <li class="stg d4"><header><span class="n">D4</span><h3>הנצה</h3><span class="v">בוחרות כיוון ומפתחות</span></header><ul><li>בחירת כיוון אחד מהנביטה, עם נימוק. ששת כובעי החשיבה יכולים לעזור, לפי בחירתכן</li><li>מודל מהיר בידיים של משתמשת אמיתית: לפני המשוב ואחריו</li><li>תרחישי שימוש: לפני, תוך כדי, אחרי</li><li>אפיון סופי: חומרים, מידות, צבעים, מנגנון ומשמעויות</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>עוזר לנסח קריטריונים לבחירה. ההחלטה שלכן.</p></li>
+    <li class="stg d5"><header><span class="n">D5</span><h3>פריחה</h3><span class="v">מציגות ומסכמות</span></header><ul><li>תוצר סופי: דגם, הדפסה וצילומים טובים</li><li>דף הכנה לפרזנטציה, טקסט לתערוכה ומעמד הגשה</li><li>רפלקציה, דף קרדיטים ויומן ההכרעות המלא</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>בוחן קשוח שמוצא חולשות בטקסט. הדמיה מבינה מסומנת ומונחת ליד הסקיצה שלכן.</p></li>
+    </ol>
+  </section>
   <a class="tikcta" href="#tik"><b>מלווה לתיק התהליך</b><span>מה חייב להופיע במצגת בכל פרק, משימות שמחברות בין האתר, כלי הבינה והמצגת, ובדיקת מוכנות לייצוא PDF ←</span></a>
   <a class="tikcta" href="#habits" style="background:var(--soft);color:var(--fg);border:2px solid var(--fg)"><b style="color:var(--fg)">שבעה הרגלים לתיק</b><span>לא רק מה עשיתן, איך החלטתן: יומן הכרעות, שני מרואיינים, אישור לשימוש במידע, קרדיטים ושאלות הכנות ←</span></a>
   <h2 class="sec">הנושאים, לפי החוש החסר</h2>
