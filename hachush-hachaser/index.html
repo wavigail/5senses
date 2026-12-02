@@ -99,6 +99,9 @@ h2.sec{font-size:30px;margin:48px 0 6px}
 .sense h3{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .sense h3 .sw{width:18px;height:18px;display:inline-block}
 .sicon{flex:none;display:inline-block;vertical-align:middle}
+.ashf{display:inline-flex;align-items:center;gap:6px;color:var(--yellow)}.ashf b{color:#fff}.wand{width:1.5em;height:1.5em;flex:none}
+.stage.d5>aside{background:var(--d5);color:#fff}
+.totik{display:inline-block;font-weight:700;text-decoration:none;border:2px solid var(--fg);padding:6px 12px}.totik:hover{background:var(--fg);color:var(--bg)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .card{display:flex;flex-direction:column;gap:6px;padding:16px;border:2px solid var(--line);text-decoration:none;min-width:0;background:var(--bg);transition:border-color .15s, transform .15s}
 .card:hover{border-color:var(--fg);transform:translateY(-2px)}
@@ -182,6 +185,8 @@ ol.links .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
 .tag{font-size:12px;font-weight:700;padding:1px 8px;letter-spacing:.03em}
 .tag.d1{background:var(--d1);color:#1d3a4b}.tag.d2{background:var(--d2);color:#0f3442}
 .tag.kind{background:var(--soft);border:1px solid var(--line)}
+.lng{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:2px solid var(--fg);font-family:var(--display);font-size:15px;line-height:1;margin-inline-end:8px;vertical-align:2px;flex:none}
+.lng.he{background:var(--fg);color:var(--bg)}
 ol.links p{font-size:16px}
 ol.links .use{font-size:15px;color:var(--muted);margin-top:4px}
 ol.links .use b{color:var(--fg)}
@@ -208,6 +213,7 @@ ol.links .use b{color:var(--fg)}
 .hat svg{width:44px;height:36px}
 .hat h5{font-family:var(--display);font-weight:400;font-size:17px;margin:0 0 2px}
 .hat p{margin:0;font-size:15px;line-height:1.45}
+.hatdoc{margin-top:12px;border-inline-start:6px solid var(--navy);background:var(--soft);padding:10px 14px}.hatdoc h5{font-family:var(--display);font-weight:400;font-size:18px;margin:0 0 4px}.hatdoc ol{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px}
 
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:20px}
 .gi{border:2px solid var(--line);display:flex;flex-direction:column;min-width:0}
@@ -768,6 +774,7 @@ const HATS=[
  {t:"הכובע הירוק: יצירתיות",c:"#2e9b4e",q:"איך אפשר לשפר את הכיוון, לחבר בין שני כיוונים, או לפתור את מה שעלה בכובע הזהירות?"},
  {t:"הכובע הכחול: ניהול",c:"#1f5fbf",q:"מה למדנו מכל הכובעים? איזה כיוון בוחרות, ומה הבדיקה הבאה עם משתמש?"}];
 const hatIcon=c=>`<svg viewBox="0 0 44 36" aria-hidden="true"><ellipse cx="22" cy="29" rx="20" ry="5" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 29V9q0-5 11-5t11 5v20" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 22h22" stroke="var(--fg)" stroke-width="1.5" opacity=".55"/></svg>`;
+const WAND = '<svg class="wand" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 27 L19 13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M23 3 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#f6ad0c"/><path d="M12 5 l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#4bc3c0"/><path d="M27 17 l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#f18215"/></svg>';
 const SENSES = {hear:{name:"שמיעה",color:"var(--orange)"},see:{name:"ראייה",color:"var(--teal)"},touch:{name:"מגע וטמפרטורה",color:"var(--red)"}};
 const SENSE_ICON = {"see":"<path d=\"M9 25.5 Q24 12 39 25.5 Q24 39 9 25.5Z\" fill=\"#fff\"/><circle cx=\"24\" cy=\"25.5\" r=\"6.2\" fill=\"C\"/><circle cx=\"24\" cy=\"25.5\" r=\"2.4\" fill=\"#fff\"/><path d=\"M11 17.5 Q24 7.5 37 17.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>","hear":"<path d=\"M24.5 9.5 C33 9.5 37 16 35.5 22.5 C34.6 26.6 31 28 30 32 C29 36.8 26 39.5 21.8 38.5 C16.5 37.2 13.5 31.5 13.5 24 C13.5 15 18 9.5 24.5 9.5Z\" fill=\"#fff\"/><path d=\"M19.5 22 C19.5 16.5 23 14.5 26.5 15 C30.5 15.6 31.5 20 29.4 22.7 C27.8 24.7 25.4 24.6 24.6 27.4 C24 29.6 25.4 31 26.6 31.2\" fill=\"none\" stroke=\"C\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>","touch":"<g fill=\"#fff\"><rect x=\"15.5\" y=\"22\" width=\"16\" height=\"16.5\" rx=\"6\"/><rect x=\"15.5\" y=\"12.5\" width=\"3.8\" height=\"15\" rx=\"1.9\"/><rect x=\"20\" y=\"9.5\" width=\"3.8\" height=\"17\" rx=\"1.9\"/><rect x=\"24.5\" y=\"10.5\" width=\"3.8\" height=\"16\" rx=\"1.9\"/><rect x=\"29\" y=\"13.5\" width=\"3.6\" height=\"14\" rx=\"1.8\"/><rect x=\"31\" y=\"21\" width=\"3.8\" height=\"12\" rx=\"1.9\" transform=\"rotate(38 33 27)\"/></g>"};
 const sicon = (k,px=34) => SENSE_ICON[k]?`<svg class="sicon" viewBox="0 0 48 48" width="${px}" height="${px}" aria-hidden="true" focusable="false"><rect width="48" height="48" fill="${SENSES[k].color}"/>${SENSE_ICON[k].replace(/"C"/g,`"${SENSES[k].color}"`)}</svg>`:"";
@@ -901,8 +908,8 @@ function linkList(links, id){
     <button type="button" data-f="d2" aria-pressed="false">זריעה D2</button>
   </div></div>
   <ol class="links" id="links-${id}">` + links.map(l=>`<li data-p="${l.p}"><div>
-    <a class="t" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>
-    <div class="tags"><span class="tag ${l.p}">${l.p==="d1"?"חריש":"זריעה"}</span><span class="tag kind">${esc(l.k)}</span><span class="tag kind">${l.lang}</span></div>
+    <span class="lng ${l.lang==="HE"?"he":"en"}" title="${l.lang==="HE"?"מקור בעברית":"מקור באנגלית"}" aria-label="${l.lang==="HE"?"בעברית":"באנגלית"}">${l.lang==="HE"?"א":"A"}</span><a class="t" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>
+    <div class="tags"><span class="tag ${l.p}">${l.p==="d1"?"חריש":"זריעה"}</span><span class="tag kind">${esc(l.k)}</span></div>
     <p>${esc(l.s)}</p>${l.use?`<p class="use"><b>איך להשתמש:</b> ${esc(l.use)}</p>`:""}
   </div></li>`).join("") + `</ol>`;
 }
@@ -935,6 +942,12 @@ function project(p){
   const cq = store.get("cq-"+p.id,{v:"",x:"",w:"",c:""});
   const done = store.get("tools-"+p.id,{});
   const legsNames=["קהל יעד","נושא וכאב","אילוץ סביבתי / זמני"];
+  const taskBlock=id=>{const c=TIK.find(x=>x.id===id); if(!c||!c.task) return ""; const pr=c.prompt.split("[הנושא]").join(p.title);
+    return `<div class="mix"><span class="k">משימה משולבת: אתר · בינה · מצגת</span><h3>${esc(c.task.h)}</h3><ol>${c.task.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+      <p class="trace"><b>מה רואים בתיק:</b> ${esc(c.task.trace)}</p></div>
+    <div class="prm"><h4>פרומפט רשות לכלי הבינה</h4><p class="note">רשות. אם את רוצה עזרה מכלי הבינה, העתיקי את זה, והוא ישאל אותך שאלות במקום לענות. את מה שבסוגריים המרובעים משלימות בעצמכן.</p><blockquote id="pr-${c.id}">${esc(pr)}</blockquote>
+      <div class="row"><button class="btn" type="button" data-copy="pr-${c.id}">העתקה</button><span class="note" data-msg="pr-${c.id}"></span></div></div>`;};
+  const toTik=id=>`<p><a class="totik" href="#tik/${id}">מה נכנס לתיק בשלב הזה ←</a></p>`;
   return `<div class="crumb"><a href="#home">כל הנושאים</a> · ${SENSES[p.sense].name}</div>
   <h2 class="ptitle">${esc(p.title)}</h2>
   <div class="pmeta"><span class="chip">${esc(p.who)}</span><span class="chip">${p.links.length} מקורות</span></div>
@@ -956,6 +969,8 @@ function project(p){
       <p class="note" style="margin-top:8px">שמרו גם את הגרסה הראשונה. בתיק היא תעמוד ליד הסופית.</p>
     </div>
     <div><h3>גבולות גזרה</h3><p>${esc(p.d1.bound)}</p></div>
+    ${taskBlock("t1")}
+    ${toTik("t1")}
   </div></section>
 
   <section class="stage d2" id="d2-${p.id}"><aside><div class="n">D2</div><div class="t">זריעה</div><small>מחקר עיצוב מבוסס STEM · 4–6 עמודים</small></aside><div>
@@ -966,11 +981,15 @@ function project(p){
     </div></div>
     <div><h3>עמוד התובנות (חובה)</h3><p>לכל מקור שבחרתן: <b>מה בדקנו ← מה גילינו ← מה המסקנה העיצובית?</b> ובסוף, 2–3 ״הזדמנויות לפעולה״.</p></div>
     <div>${linkList(p.links,p.id)}</div>
+    ${taskBlock("t2")}
+    ${toTik("t2")}
   </div></section>
 
   <section class="stage d3" id="d3-${p.id}"><aside><div class="n">D3</div><div class="t">נביטה</div><small>רעיונאות: לפחות 10 רעיונות</small></aside><div>
     <div class="nosol"><b>עכשיו לרעיונות</b>לפחות 10 רעיונות משלכן. חמש השאלות כאן כדי לעזור לפתוח כיוונים, ולא כל רעיון חייב לענות על כולן.</div>
     <div class="iq">${INTEL.map((i,n)=>`<details ${n===0?"open":""}><summary>${i.n}</summary><div><p class="def">${i.d}</p><p>${esc(p.intel[i.k])}</p></div></details>`).join("")}</div>
+    ${taskBlock("t3")}
+    ${toTik("t3")}
   </div></section>
 
   <section class="stage d4" id="d4-${p.id}"><aside><div class="n">D4</div><div class="t">הנצה</div><small>סינון, בחירת כיוון ומודלים</small></aside><div>
@@ -982,10 +1001,19 @@ function project(p){
     <details class="hats"><summary>כלי אפשרי לבחירת כיוון: ששת הכובעים</summary><div>
       <p class="def">שיטת ״ששת כובעי החשיבה״ של אדוארד דה בונו. זו הצעה, לא חובה. בחרו 2–3 רעיונות מובילים מהנביטה, ו״חבשו״ עליהם כל כובע בתורו. מה שעולה יעזור לכן לנמק את בחירת הכיוון בשקף 22.</p>
       <div class="hatgrid">${HATS.map(h=>`<div class="hat">${hatIcon(h.c)}<div><h5>${h.t}</h5><p>${h.q}</p></div></div>`).join("")}</div>
+      <div class="hatdoc"><h5>איך מתעדים בתיק</h5><ol><li>בשקף 22, טבלה קטנה: הרעיונות בעמודות, הכובעים בשורות, ובכל תא משפט אחד שלכן.</li><li>מתחת לטבלה: איזה כובע הכי השפיע על הבחירה, ולמה.</li><li>אם כובע שינה החלטה, רושמות שורה ביומן ההכרעות, לפי האש״ף.</li><li>אם נעזרתן בכלי הבינה כדי ״לחבוש״ כובע, מסמנות את התשובות שלו בכתום.</li></ol></div>
     </div></details>
+    ${taskBlock("t4")}
+    ${toTik("t4")}
   </div></section>
 
-  <a class="tikcta" href="#tik" style="margin-top:40px"><b>מה מכל זה נכנס לתיק?</b><span>למלווה לתיק התהליך: רשימת בדיקה, משימות משולבות ופרומפטים לכל פרק ←</span></a>
+  <section class="stage d5" id="d5-${p.id}"><aside><div class="n">D5</div><div class="t">פריחה וסיכום</div><small>פרזנטציה, רפלקציה ויומן</small></aside><div>
+    ${taskBlock("t5")}
+    ${taskBlock("t6")}
+    ${toTik("t5")}
+  </div></section>
+
+  <a class="tikcta" href="#tik" style="margin-top:40px"><b>הדרכה: מה נכנס לתיק</b><span>רשימת בדיקה לכל שקף, כללים, שבעה הרגלים, הכוכב שלי וייצוא ל-PDF ←</span></a>
   <div class="pager"><a href="#${prev.id}">→ ${esc(prev.title)}</a><a href="#${next.id}">${esc(next.title)} ←</a></div>`;
 }
 
@@ -1011,6 +1039,10 @@ function wire(p){
     const msg=document.getElementById("cq-msg");
     navigator.clipboard.writeText(txt).then(()=>msg.textContent="הועתק").catch(()=>{const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="מסומן. אפשר להעתיק ידנית.";});
   });
+  document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+    const el=document.getElementById(b.dataset.copy), msg=document.querySelector(`[data-msg="${b.dataset.copy}"]`);
+    navigator.clipboard.writeText(el.textContent).then(()=>msg.textContent="הועתק").catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="מסומן. אפשר להעתיק ידנית.";});
+  }));
   document.querySelectorAll("[data-tool]").forEach(c=>c.addEventListener("change",()=>{
     const d=store.get("tools-"+p.id,{}); d[c.dataset.tool]=c.checked; store.set("tools-"+p.id,d);
   }));
@@ -1088,7 +1120,7 @@ function tik(){
   <div class="airules"><h3>ארבעה כללים לעבודה עם בינה בתיק</h3><ol>
     <li><b>משתמשות רק בכלי שהמורה אישרה לכן בבית הספר.</b></li>
     <li><b>הבינה שואלת, אתן עונות.</b></li>
-    <li><b>מה שהגיע מבינה מסומן, וכל הכרעה נרשמת.</b> טקסט או תמונה מבינה מקבלים תווית ״בינה״ או צבע כתום. כל הצעה שהזיזה החלטה, מבינה, מאדם או מחיפוש, נכנסת ליומן ההכרעות בנספחים (שקף 28): אימצתי, שיניתי או פסלתי, ולמה. <a href="#tik" data-jump="habits-sec" style="color:var(--yellow);font-weight:700">איך מנהלים את היומן ←</a></li>
+    <li><b>מה שהגיע מבינה מסומן, וכל הכרעה נרשמת.</b> טקסט או תמונה מבינה מקבלים תווית ״בינה״ או צבע כתום. כל הצעה שהזיזה החלטה, מבינה, מאדם או מחיפוש, נכנסת ליומן ההכרעות בנספחים (שקף 28), לפי <span class="ashf">${WAND}<b>האש״ף: אימצתי, שיניתי, פסלתי, ולמה.</b></span> <a href="#tik" data-jump="habits-sec" style="color:var(--yellow);font-weight:700">איך מנהלים את היומן ←</a></li>
     <li><b>המשתמשים אמיתיים.</b> ציטוטים, ראיונות, תצפיות וצילומים מגיעים רק מהעולם.</li></ol>
 </div>
   <nav class="tjump" aria-label="פרקי התיק">${TIK.map(c=>`<a href="#tik" data-jump="${c.id}" style="background:${c.bg};color:${c.ink}">${c.n==="פתיחה"||c.n==="סיכום"?esc(c.n):c.n+" "+esc(c.t)}</a>`).join("")}<a href="#tik" data-jump="habits-sec" style="border:2px solid var(--fg)">שבעה הרגלים</a><a href="#tik" data-jump="pdf" style="border:2px solid var(--fg)">ייצוא PDF</a></nav>
@@ -1098,10 +1130,7 @@ function tik(){
     ${c.warn?`<p class="warnl">${esc(c.warn)}</p>`:""}
     ${c.consent?`<div class="consent"><h3>${esc(c.consent.h)}</h3><p>${esc(c.consent.p)}</p></div>`:""}
     ${c.extra?`<div class="xq"><h3>${esc(c.extra.h)}</h3><ol>${c.extra.q.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>${c.extra.note?`<p class="okn">${esc(c.extra.note)}</p>`:""}</div>`:""}
-    ${c.task?`<div class="mix"><span class="k">משימה משולבת: אתר · בינה · מצגת</span><h3>${esc(c.task.h)}</h3><ol>${c.task.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
-      <p class="trace"><b>מה רואים בתיק:</b> ${esc(c.task.trace)}</p></div>
-    <div class="prm"><h4>פרומפט לכלי הבינה</h4><p class="note">החליפו את מה שבסוגריים המרובעים. הפרומפט מבקש שאלות, לא תשובות.</p><blockquote id="pr-${c.id}">${esc(c.prompt)}</blockquote>
-      <div class="row"><button class="btn" type="button" data-copy="pr-${c.id}">העתקה</button><span class="note" data-msg="pr-${c.id}"></span></div></div>`:""}
+    ${c.task?`<p class="note">המשימה והפרומפט לשלב הזה נמצאים בעמוד הנושא שלכן.</p>`:""}
     <details class="rub"><summary>טיוטת מחוון לפרק · ${c.rub.reduce((x,r)=>x+r[1],0)} נק׳</summary><table><tbody>${c.rub.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></details>
   </div></section>`).join("")}
   ${habits()}
@@ -1262,6 +1291,7 @@ function route(){
   const app=document.getElementById("app");
   if(id==="kochav"){app.innerHTML=kochav();wireKochav();document.title="הכוכב שלי · החוש החסר";window.scrollTo(0,0);return;}
   if(id==="habits"){app.innerHTML=tik();wireTik();document.title="הדרכה · החוש החסר";document.getElementById("habits-sec").scrollIntoView();return;}
+  if(id.startsWith("tik/")){app.innerHTML=tik();wireTik();document.title="הדרכה · החוש החסר";const t=document.getElementById(id.slice(4));if(t)t.scrollIntoView();else window.scrollTo(0,0);return;}
   if(id==="tik"){app.innerHTML=tik();wireTik();document.title="הדרכה · החוש החסר";window.scrollTo(0,0);return;}
   if(id==="gallery"){app.innerHTML=gallery();wireGallery();document.title="גלריית השראה · החוש החסר";window.scrollTo(0,0);return;}
   app.innerHTML = p ? project(p) : home();
