@@ -44,6 +44,9 @@ header.top{padding-block:20px 8px}
 .brand .mark{font-family:var(--display);font-size:clamp(34px,6vw,58px);color:var(--teal-ink);line-height:1}
 .brand .mark b{font-weight:400;color:var(--fg)}
 .brand .sub{color:var(--muted);font-size:15px}
+.brand .school{margin-inline-start:auto;align-self:center;display:inline-flex;line-height:0}
+.brand .school img{height:52px;width:auto}
+.brand .school:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 
 nav.groups{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 nav.groups a{text-decoration:none;font-weight:700;font-size:15px;padding:6px 12px;border:2px solid var(--line)}
@@ -69,6 +72,27 @@ section{scroll-margin-top:16px}
 .ph small{display:block;font-size:14px;opacity:.95;line-height:1.4;margin-top:4px}
 .ph.d1{background:var(--d1);color:var(--ink-on-yellow)}.ph.d2{background:var(--d2);color:#0f3442}.ph.d3{background:var(--d3);color:#1d3a4b}.ph.d4{background:var(--red)}.ph.d5{background:#215068}
 .ph.dim{opacity:.55}
+.stages{margin-top:40px}
+.stages>h2{font-size:30px}
+.stages>p{color:var(--muted);margin:4px 0 16px;max-width:70ch}
+.stg-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;padding:0;margin:0}
+.stg{display:flex;flex-direction:column;min-width:0;background:var(--soft);border-bottom:6px solid var(--c)}
+.stg header{background:var(--c);color:var(--k);padding:14px 16px 14px 30px;clip-path:polygon(0 50%,18px 0,100% 0,100% 100%,18px 100%)}
+.stg:last-child header{padding-left:16px;clip-path:none}
+.stg .n{font-family:var(--display);font-size:15px;opacity:.85}
+.stg h3{font-size:30px;line-height:1.1}
+.stg .v{display:block;font-weight:700;font-size:16px;margin-top:2px}
+.stg .axs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:13px;font-weight:700}
+.stg .ax{white-space:nowrap;font-size:16px;display:inline-flex;align-items:center;gap:4px}
+.stg .axi{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.stg .mstar{flex:none;margin-inline-end:2px}
+.stages .own{margin-top:10px;font-size:15px;color:var(--fg)}
+.stg ul{margin:0;padding:14px 16px 6px;padding-inline-start:30px;font-size:15.5px;line-height:1.45;display:grid;gap:6px;flex:1}
+.stg li::marker{color:var(--c)}
+.stg .ai{margin:6px 12px 14px;padding:10px 12px;background:var(--bg);border-inline-start:4px solid var(--c);font-size:14.5px;line-height:1.4}
+.stg .ai b{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:2px}.stg .ai b svg{height:1.6em;width:auto;flex:none}
+.stg.d1{--c:var(--d1);--k:#1d3a4b}.stg.d2{--c:var(--d2);--k:#0f3442}.stg.d3{--c:var(--d3);--k:#1d3a4b}.stg.d4{--c:var(--red);--k:#fff}.stg.d5{--c:#215068;--k:#fff}
+@media (max-width:1000px){.stg-row{grid-template-columns:1fr;gap:10px}.stg header{clip-path:none;padding:12px 16px;display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}.stg .axs{margin-top:0;margin-inline-start:auto}.stg h3{font-size:26px}}
 
 h2.sec{font-size:30px;margin:48px 0 6px}
 .sec-sub{color:var(--muted);margin-bottom:18px;max-width:70ch}
@@ -76,6 +100,10 @@ h2.sec{font-size:30px;margin:48px 0 6px}
 .senses{display:grid;gap:26px}
 .sense h3{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .sense h3 .sw{width:18px;height:18px;display:inline-block}
+.sicon{flex:none;display:inline-block;vertical-align:middle}
+.ashf{display:inline-flex;align-items:center;gap:6px;color:var(--yellow)}.ashf b{color:#fff}.wand{width:1.5em;height:1.5em;flex:none}
+.stage.d5>aside{background:var(--d5);color:#fff}
+.totik{display:inline-block;font-weight:700;text-decoration:none;border:2px solid var(--fg);padding:6px 12px}.totik:hover{background:var(--fg);color:var(--bg)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .card{display:flex;flex-direction:column;gap:6px;padding:16px;border:2px solid var(--line);text-decoration:none;min-width:0;background:var(--bg);transition:border-color .15s, transform .15s}
 .card:hover{border-color:var(--fg);transform:translateY(-2px)}
@@ -111,7 +139,8 @@ h2.sec{font-size:30px;margin:48px 0 6px}
 .stage>aside small{display:block;font-size:13px;line-height:1.35;margin-top:4px}
 .stage.d1>aside{background:var(--d1);color:#1d3a4b}
 .stage.d2>aside{background:var(--d2);color:#0f3442}
-.stage.d34>aside{background:var(--d3);color:#1d3a4b;border-bottom:12px solid var(--red)}
+.stage.d3>aside{background:var(--d3);color:#1d3a4b}
+.stage.d4>aside{background:var(--d4);color:#fff}
 .stage>div{min-width:0;display:grid;gap:22px}
 .stage h3{font-size:23px;margin-bottom:8px}
 .stage h4{font-size:18px;margin-bottom:6px}
@@ -135,6 +164,7 @@ ul.q li::marker{color:var(--orange)}
 .btn:hover{background:var(--fg);color:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .note{font-size:14px;color:var(--muted)}
+.sug{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}.sug svg{height:1.6em;width:auto;flex:none;font-size:14px}.sug .note{margin:0;line-height:1.6}
 
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media (max-width:820px){.tools{grid-template-columns:1fr}}
@@ -157,6 +187,8 @@ ol.links .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
 .tag{font-size:12px;font-weight:700;padding:1px 8px;letter-spacing:.03em}
 .tag.d1{background:var(--d1);color:#1d3a4b}.tag.d2{background:var(--d2);color:#0f3442}
 .tag.kind{background:var(--soft);border:1px solid var(--line)}
+.lng{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:2px solid var(--fg);font-family:var(--display);font-size:15px;line-height:1;margin-inline-end:8px;vertical-align:2px;flex:none}
+.lng.he{background:var(--fg);color:var(--bg)}
 ol.links p{font-size:16px}
 ol.links .use{font-size:15px;color:var(--muted);margin-top:4px}
 ol.links .use b{color:var(--fg)}
@@ -171,6 +203,19 @@ ol.links .use b{color:var(--fg)}
 .iq details[open] summary::after{content:"–"}
 .iq details>div{padding:0 14px 14px}
 .iq .def{font-size:14px;color:var(--muted);margin-bottom:6px}
+.hats{border:2px solid var(--line)}
+.hats>summary{cursor:pointer;padding:12px 14px;font-family:var(--display);font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.hats>summary::-webkit-details-marker{display:none}
+.hats>summary::after{content:"+";color:var(--red)}
+.hats[open]>summary::after{content:"–"}
+.hats>div{padding:0 14px 14px}
+.hats .def{font-size:15px;color:var(--muted);margin:0 0 12px}
+.hatgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.hat{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;background:var(--soft);padding:10px 12px}
+.hat svg{width:44px;height:36px}
+.hat h5{font-family:var(--display);font-weight:400;font-size:17px;margin:0 0 2px}
+.hat p{margin:0;font-size:15px;line-height:1.45}
+.hatdoc{margin-top:12px;border-inline-start:6px solid var(--navy);background:var(--soft);padding:10px 14px}.hatdoc h5{font-family:var(--display);font-weight:400;font-size:18px;margin:0 0 4px}.hatdoc ol{margin:0;padding-inline-start:20px;display:grid;gap:4px;font-size:15px}
 
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:20px}
 .gi{border:2px solid var(--line);display:flex;flex-direction:column;min-width:0}
@@ -214,6 +259,33 @@ ul.chk input:checked+span{color:var(--muted);text-decoration:line-through;text-d
 .rub table,.rubt{border-collapse:collapse;width:100%;margin-top:8px;font-size:15px}
 .rub td,.rubt td{border-top:1px solid var(--line);padding:6px 4px}
 .rub td:last-child,.rubt td:last-child{width:60px;text-align:center;font-family:var(--display);font-variant-numeric:tabular-nums}
+/* my star: self-assessment at the end of הנצה */
+.kq{display:grid;gap:14px;margin-top:22px}
+.kax{border:2px solid var(--line);border-inline-start:8px solid var(--c);padding:16px 18px;display:grid;gap:10px;min-width:0}
+.kax h3{font-size:24px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.kax h3 small{font-family:var(--body);font-size:15px;font-weight:400;color:var(--muted)}
+.kopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.kopts{grid-template-columns:1fr}}
+.kopt{font:inherit;text-align:start;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--fg);padding:10px 12px;display:grid;gap:4px;align-content:start;font-size:15px;line-height:1.45}
+.kopt b{font-family:var(--display);font-weight:400;font-size:17px;color:var(--muted)}
+.kopt:hover{border-color:var(--c)}
+.kopt[aria-pressed="true"]{border-color:var(--c);background:var(--soft);box-shadow:inset 0 -5px 0 var(--c)}
+.kopt[aria-pressed="true"] b{color:var(--fg)}
+.kopt:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.kax label{font-size:14px;color:var(--muted);display:grid;gap:4px}
+.kax input{font:inherit;font-size:15px;border:2px solid var(--line);background:var(--bg);color:var(--fg);padding:7px 10px;width:100%}
+.kres{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--soft);padding:20px}
+@media (max-width:760px){.kres{grid-template-columns:1fr}}
+.kres svg{width:100%;max-width:520px;height:auto;justify-self:center}
+.kres .ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.kres .spoke{stroke:var(--line);stroke-width:1.5}
+.kres .al{font-family:var(--display);font-size:19px;fill:var(--fg)}
+.kres .goal{fill:none;stroke:var(--yellow);stroke-width:3;stroke-dasharray:8 6}
+.kres .me{fill:var(--teal);fill-opacity:.85;stroke:var(--navy);stroke-width:2.5;stroke-linejoin:round}
+.kres .tip{stroke:var(--bg);stroke-width:2}
+.ksum{display:grid;gap:10px;min-width:0}
+.ksum h3{font-size:26px}
+.ksum .k{font-size:15px}
 /* seven habits */
 .lead2{font-family:var(--display);font-size:clamp(24px,3.6vw,34px);margin-top:10px;line-height:1.25}
 .lead2 mark{background:var(--yellow);color:#1d3a4b;padding:0 .2em}
@@ -271,6 +343,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
   <div class="brand">
     <a href="#home" class="mark">החוש <b>החסר</b></a>
     <span class="sub">מיני-פרויקט בעיצוב מוצר · מגמת אמנויות העיצוב, כיתה י״א · שאלון 891589</span>
+    <a class="school" href="https://www.yeziratit.co.il/" target="_blank" rel="noopener" title="לאתר אולפנת צביה יצירתית"><img src="yeziratit-logo.png" alt="אולפנת צביה יצירתית" width="54" height="52"></a>
   </div>
   <nav class="groups" id="nav" aria-label="ניווט"></nav>
 </header>
@@ -300,7 +373,13 @@ links:[
 {t:"Neosensory",u:"https://neosensory.com/",p:"d2",k:"מוצר קיים",lang:"EN",s:"צמיד שמתרגם צלילים מהסביבה לדפוסי רטט על פרק היד, פרי מחקר של דייוויד איגלמן.",use:"מחקר שוק: ממשק, ארגונומיה, שפה חזותית."},
 {t:"Cymatics",u:"https://en.wikipedia.org/wiki/Cymatics",p:"d2",k:"השראה",lang:"EN",s:"תבניות שנוצרות כשחול או מים רוטטים בתדר מסוים (צורות חלדני). צליל שהופך לצורה נראית.",use:"לוח השראה (מודבורד) ונספח החריש."},
 {t:"But what is the Fourier Transform? (3Blue1Brown)",u:"https://www.youtube.com/watch?v=spUNpyF58BY",p:"d2",k:"STEM",lang:"EN",s:"סרטון ויזואלי שמסביר איך מפרקים צליל מורכב לתדרים בודדים. בהיר גם בלי רקע במתמטיקה.",use:"פרק ה-STEM: איך מכונה ״מבינה״ מוזיקה."},
-{t:"David Eagleman: Can we create new senses for humans? (TED)",u:"https://www.ted.com/talks/david_eagleman_can_we_create_new_senses_for_humans",p:"d1",k:"וידאו",lang:"EN",s:"חוקר מוח מסביר החלפה חושית: המוח לומד לפענח מידע מכל ערוץ שמגיע אליו.",use:"מושג מפתח לכל פרויקטי ״החוש החסר״."}
+{t:"David Eagleman: Can we create new senses for humans? (TED)",u:"https://www.ted.com/talks/david_eagleman_can_we_create_new_senses_for_humans",p:"d1",k:"וידאו",lang:"EN",s:"חוקר מוח מסביר החלפה חושית: המוח לומד לפענח מידע מכל ערוץ שמגיע אליו.",use:"מושג מפתח לכל פרויקטי ״החוש החסר״."},
+{t:"כּבדוּת שמיעה ומוזיקה: האם אפשר להשתמש ברטט כשמנגנים יחד? (Frontiers for Young Minds)",u:"https://kids.frontiersin.org/he/articles/10.3389/frym.2021.732713-he",p:"d2",k:"מחקר",lang:"HE",s:"מאמר מדעי בעברית שנכתב לבני נוער: מחקר שבדק אם רטט עוזר לנגנים כבדי שמיעה לנגן יחד ולשמור על קצב.",use:"בסיס מדעי לטבלת התובנות: מה נבדק, ואיך זה מתחבר לרעיון שלכן."},
+{t:"״מוזיקה אפשר גם להרגיש, לא חייב לשמוע״ (ynet)",u:"https://www.ynet.co.il/articles/0,7340,L-3687745,00.html",p:"d1",k:"כתבה",lang:"HE",s:"כתבה על סדנת היפ הופ לרקדניות כבדות שמיעה, שרוקדות בקצב בזכות הרטט בגוף.",use:"ציטוטים אותנטיים למבוא: איך הן מתארות את ״השמיעה״ בגוף?"},
+{t:"קול ודממה: להקת מחול של רקדנים חירשים ושומעים (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%A7%D7%95%D7%9C_%D7%95%D7%93%D7%9E%D7%9E%D7%94_(%D7%9C%D7%94%D7%A7%D7%94)",p:"d1",k:"היסטוריה",lang:"HE",s:"להקה ישראלית שהקים הכוריאוגרף משה אפרתי ובה רקדו יחד רקדנים חירשים ושומעים. דוגמה ישראלית לחיבור בין שני העולמות.",use:"מקור ישראלי לניגוד שבפרויקט: דממה מול קצב."},
+{t:"איך שרים את TOY בשפת הסימנים? (כאן)",u:"https://www.kan.org.il/content/kan/special-sections/p-12873/168020/",p:"d1",k:"וידאו",lang:"HE",s:"כאן הנגישו את שיר האירוויזיון לשפת הסימנים הישראלית. אפשר לראות איך מתרגמים קצב, רגש וצליל לתנועה.",use:"צפו ותעדו: מה מהשיר עובר בידיים ובפנים, ומה הולך לאיבוד?"},
+{t:"כיצד אנו שומעים? (מכון דוידסון)",u:"https://davidson.org.il/read-experience/maagarmada/%D7%9B%D7%99%D7%A6%D7%93-%D7%90%D7%A0%D7%95-%D7%A9%D7%95%D7%9E%D7%A2%D7%99%D7%9D/",p:"d2",k:"STEM",lang:"HE",s:"הסבר בעברית על הדרך של הצליל מהאוויר, דרך האוזן, ועד המוח.",use:"פרק ה-STEM: איפה בדרך הזו אפשר ״לעקוף״ את האוזן?"},
+{t:"אימפריית החושים: לראות באמצעות צלילים ולשמוע דרך רטט (ynet)",u:"https://www.ynet.co.il/menta/article/sjzovvs59",p:"d2",k:"כתבה",lang:"HE",s:"כתבה על החלפה חושית: איך המוח לומד לקבל מידע מחוש אחר, כמו לשמוע דרך רטט.",use:"מושג מפתח לפרויקט, בעברית פשוטה."}
 ],
 intel:{app:"באיזה רגע בדיוק בהופעה או בהאזנה המשתמש צריך מידע? מה הוא עושה עם הידיים והגוף באותו רגע (רוקד, עומד, יושב)?",cog:"איזה מידע מוזיקלי הכי חשוב להעביר: קצב, עוצמה, גובה צליל, רגש, מילים? איך יידע שהוא ״בזמן״ עם הקהל?",soc:"האם החוויה פרטית או משותפת עם שומעים? מה המוצר אומר על חירשות בעיני הסביבה?",cre:"מה אם הכלל ״מוזיקה = שמיעה״ מתהפך? מה אם השומעים הם אלה שצריכים להתאים את עצמם?",emo:"מה מרגיש אדם שרוקד בקצב יחד עם כולם בפעם הראשונה? שחרור, שייכות, גאווה?"}},
 
@@ -323,7 +402,11 @@ links:[
 {t:"Nicaraguan Sign Language",u:"https://en.wikipedia.org/wiki/Nicaraguan_Sign_Language",p:"d2",k:"מחקר",lang:"EN",s:"שפה שנולדה מעצמה בין ילדים חרשים בבית ספר אחד. מראה ששפה נוצרת מתוך צורך לתקשר.",use:"תובנה: תקשורת צומחת מלמטה, לא מוכתבת."},
 {t:"DeafSpace – Gallaudet University",u:"https://gallaudet.edu/campus-design-facilities/deafspace/",p:"d2",k:"עקרונות עיצוב",lang:"EN",s:"עקרונות תכנון של אוניברסיטה לחרשים: קווי ראייה, אור, מרחב לשיחה בידיים, צבעים שמרגיעים את העין.",use:"עקרונות לניתוח ״איך חרשים משתמשים במרחב״."},
 {t:"Sign Language Research Lab – University of Haifa",u:"https://signlab.haifa.ac.il/",p:"d2",k:"מחקר",lang:"EN",s:"המעבדה לחקר שפות סימנים באוניברסיטת חיפה, שחוקרת את שפת הסימנים הישראלית.",use:"מקור אקדמי לביבליוגרפיה."},
-{t:"Gesture recognition",u:"https://en.wikipedia.org/wiki/Gesture_recognition",p:"d2",k:"STEM",lang:"EN",s:"איך מחשבים מזהים תנועות ידיים: מצלמות, חיישני תאוצה, למידת מכונה. ומה עדיין קשה להם.",use:"מחקר טכנולוגי: גבולות הטכנולוגיה."}
+{t:"Gesture recognition",u:"https://en.wikipedia.org/wiki/Gesture_recognition",p:"d2",k:"STEM",lang:"EN",s:"איך מחשבים מזהים תנועות ידיים: מצלמות, חיישני תאוצה, למידת מכונה. ומה עדיין קשה להם.",use:"מחקר טכנולוגי: גבולות הטכנולוגיה."},
+{t:"שפת הסימנים הישראלית (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%A9%D7%A4%D7%AA_%D7%94%D7%A1%D7%99%D7%9E%D7%A0%D7%99%D7%9D_%D7%94%D7%99%D7%A9%D7%A8%D7%90%D7%9C%D7%99%D7%AA",p:"d1",k:"רקע",lang:"HE",s:"ערך מקיף על השפה: איך נוצרה, איך היא בנויה, ובמה היא שונה מעברית מדוברת.",use:"להבין שזו שפה שלמה, לא ״עברית בידיים״."},
+{t:"משרד הבריאות הנחה: מסכות שקופות מול כבדי שמיעה (ynet)",u:"https://www.ynet.co.il/health/article/rj0dftgr00",p:"d1",k:"כתבה",lang:"HE",s:"בתקופת הקורונה המסכות חסמו קריאת שפתיים, ובעקבות יוזמה הורה משרד הבריאות להשתמש במסכות שקופות.",use:"דוגמה לרגע שבו התקשורת נשברת, ולפתרון עיצובי פשוט."},
+{t:"כל זכות: תרגום ותיווך מרחוק לאנשים עם לקות שמיעה",u:"https://www.kolzchut.org.il/he/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%95%D7%AA%D7%99%D7%95%D7%95%D7%9A_%D7%9E%D7%A8%D7%97%D7%95%D7%A7_%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D_%D7%A2%D7%9D_%D7%9C%D7%A7%D7%95%D7%AA_%D7%A9%D7%9E%D7%99%D7%A2%D7%94",p:"d2",k:"רקע",lang:"HE",s:"שירות שבו מתורגמן לשפת הסימנים מצטרף לשיחה בווידאו. מה כבר קיים היום בישראל?",use:"מחקר שוק: מה השירות פותר, ואיפה הוא עדיין לא עוזר?"},
+{t:"משיחות טלפון לחירשים ועד כפתור סודי במסך (ynet)",u:"https://www.ynet.co.il/digital/article/sy92wgdmge",p:"d2",k:"מוצר קיים",lang:"HE",s:"סקירה של אפליקציות, ביניהן פתרון ישראלי שמאפשר לחירשים ולכבדי שמיעה לנהל שיחות טלפון.",use:"מחקר שוק: איך נראה הממשק, ולמי הוא מתאים?"}
 ],
 intel:{app:"מי מתחיל את השיחה? כמה שניות יש לה? באיזו יד מחזיקים מה (סל קניות, תיק, טלפון)?",cog:"איזה מידע חייב לעבור כדי שהרגע יצליח: מילה, כוונה, רגש? איך כל צד יודע שהבינו אותו?",soc:"מי ״עושה את המאמץ״ בשיחה? האם המוצר מעביר את המאמץ מהחרש אל השומע, או להפך?",cre:"מה אם השומע הוא זה ש״חסר חוש״ בשיחה הזו? מה אם הפתרון לא ״מתרגם״ בכלל?",emo:"מה מרגיש השומע שרוצה לעזור ולא יודע איך? ומה מרגיש החרש כשמתחילים לדבר אליו לאט ובקול רם?"}},
 
@@ -346,7 +429,10 @@ links:[
 {t:"Haptic technology",u:"https://en.wikipedia.org/wiki/Haptic_technology",p:"d2",k:"STEM",lang:"EN",s:"סקירת טכנולוגיות משוב מגע: מנועי רטט, LRA, פיזו. מה ההבדל בתחושה ובצריכת חשמל.",use:"מחקר חומרים ומנגנונים."},
 {t:"Siren (alarm)",u:"https://en.wikipedia.org/wiki/Siren_(alarm)",p:"d2",k:"STEM",lang:"EN",s:"איך צופר עובד: תדרים, עוצמה, ולמה צליל ״עולה ויורד״ מושך תשומת לב.",use:"להבין מה בדיוק ״חסר״ לאדם החרש."},
 {t:"Brain scans show deaf subjects ‘hear’ vibrations (Scientific American)",u:"https://www.scientificamerican.com/article/brain-scans-show-deaf-sub/",p:"d2",k:"מחקר",lang:"EN",s:"אצל חרשים, רטט מעורר את אזור השמיעה במוח. תמיכה מדעית לשימוש במגע כערוץ התרעה.",use:"שורה בטבלת התובנות."},
-{t:"Mimosa pudica (נוגע-לא-נוגע)",u:"https://en.wikipedia.org/wiki/Mimosa_pudica",p:"d2",k:"ביומימיקרי",lang:"EN",s:"צמח שמקפל עלים תוך שניות כשנוגעים בו. תגובה מהירה וגלויה לגירוי, בלי קול.",use:"מודבורד: איך הטבע ״מתריע״ בלי צליל?"}
+{t:"Mimosa pudica (נוגע-לא-נוגע)",u:"https://en.wikipedia.org/wiki/Mimosa_pudica",p:"d2",k:"ביומימיקרי",lang:"EN",s:"צמח שמקפל עלים תוך שניות כשנוגעים בו. תגובה מהירה וגלויה לגירוי, בלי קול.",use:"מודבורד: איך הטבע ״מתריע״ בלי צליל?"},
+{t:"המחדל שלא נפתר: כשכולם רצים למקלט, החירשים נותרים מאחור (ynet)",u:"https://www.ynet.co.il/activism/article/yokra14697958",p:"d1",k:"כתבה",lang:"HE",s:"סיפורן של שתי נשים שלא יודעות מתי יש אזעקה, ושל עשרות אלפי כבדי שמיעה שמחכים לפתרון.",use:"ציטוטים אמיתיים למפת האמפתיה ולתיאור הכאב."},
+{t:"בעקבות עתירה לבג״ץ: הצמידים המתריעים על אזעקות חזרו לפעול (ynet)",u:"https://www.ynet.co.il/activism/article/sjpdordczl",p:"d2",k:"כתבה",lang:"HE",s:"הצמידים שחולקו לחירשים-עיוורים הושבתו ואז חזרו לפעול. הכתבה מראה למי יש פתרון ולמי עדיין אין.",use:"מחקר שוק: מה הפתרון הקיים, ומה החולשות שלו?"},
+{t:"לא שומעים אזעקות: עדיין אין מענה לכבדי השמיעה (ישראל היום)",u:"https://www.israelhayom.co.il/news/welfare/article/16236400",p:"d1",k:"כתבה",lang:"HE",s:"נתונים על עשרות אלפי אנשים עם מוגבלות שמיעה שלא יודעים כשיש אזעקה, ועל צמידים רוטטים שהגיעו מתרומה.",use:"מספרים לשקופית החריש: כמה אנשים, ומה כבר נוסה."}
 ],
 intel:{app:"איפה המשתמש נמצא ב-3 מצבים: ער בבית, ישן, בחוץ? מה הפעולה הראשונה שהוא חייב לעשות?",cog:"איך הוא יבחין בין אזעקה אמיתית לבין צלצול בדלת? איך יידע שהסכנה עברה?",soc:"האם המוצר מחזק את העצמאות או את התלות בשכנים? האם אורח בבית יבין מה קורה?",cre:"מה אם ההתרעה לא מגיעה ״אליו״ אלא משנה את כל הסביבה? מה אם השקט הוא הסימן?",emo:"פחד, בהלה, ואז הקלה. איך מרגיש אדם שהוא היחיד שלא יודע מה קורה, ומה ירגיע אותו?"}},
 
@@ -370,7 +456,13 @@ links:[
 {t:"Tonotopy",u:"https://en.wikipedia.org/wiki/Tonotopy",p:"d2",k:"STEM",lang:"EN",s:"בשבלול שבאוזן, כל מקום מגיב לתדר אחר, כמו מקלדת פסנתר מגולגלת.",use:"השראה צורנית + הסבר מדעי."},
 {t:"Cocktail party effect",u:"https://en.wikipedia.org/wiki/Cocktail_party_effect",p:"d2",k:"מחקר",lang:"EN",s:"היכולת להתמקד בקול אחד בתוך רעש. בדיוק היכולת שנפגעת ראשונה אצל כבדי שמיעה.",use:"תובנה לטבלה המסכמת."},
 {t:"The Mosquito",u:"https://en.wikipedia.org/wiki/The_Mosquito",p:"d2",k:"השראה",lang:"EN",s:"מכשיר שמשמיע צליל גבוה שרק צעירים שומעים. דוגמה הפוכה: תדר שמבדיל בין אנשים לפי גיל.",use:"ניגוד מעניין לפרק הנושא השנתי."},
-{t:"Piezoelectricity",u:"https://en.wikipedia.org/wiki/Piezoelectricity",p:"d2",k:"STEM",lang:"EN",s:"חומרים שמייצרים חשמל כשלוחצים עליהם, ולהפך. הבסיס של מיקרופונים וזמזמים קטנים.",use:"מחקר חומרים ומנגנונים."}
+{t:"Piezoelectricity",u:"https://en.wikipedia.org/wiki/Piezoelectricity",p:"d2",k:"STEM",lang:"EN",s:"חומרים שמייצרים חשמל כשלוחצים עליהם, ולהפך. הבסיס של מיקרופונים וזמזמים קטנים.",use:"מחקר חומרים ומנגנונים."},
+{t:"לקות שמיעה (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%9C%D7%A7%D7%95%D7%AA_%D7%A9%D7%9E%D7%99%D7%A2%D7%94",p:"d1",k:"רקע",lang:"HE",s:"סקירה בעברית של סוגי לקות שמיעה, סיבות, ודרגות חומרה.",use:"להגדיר במדויק את קהל היעד שבחרתן."},
+{t:"אובדן שמיעה סמוי (מכון דוידסון)",u:"https://davidson.org.il/read-experience/scientificamerican/%D7%90%D7%95%D7%91%D7%93%D7%9F-%D7%A9%D7%9E%D7%99%D7%A2%D7%94-%D7%A1%D7%9E%D7%95%D7%99/",p:"d2",k:"מחקר",lang:"HE",s:"מאמר על נזק שמיעה מרעש שלא מופיע בבדיקה רגילה, אבל מקשה להבין דיבור ברעש.",use:"תובנה חשובה: למה ״אני שומע אבל לא מבין״."},
+{t:"לקרוא את בדיקת השמיעה: מה האודיוגרמה אומרת למוסיקאים (איגוד המוסיקאים)",u:"https://musiciansunion.org.il/knowledge/guides/reading-your-audiogram/",p:"d2",k:"מדריך",lang:"HE",s:"מדריך בעברית לקריאת אודיוגרמה: הצירים, הסימנים, ושקע הרעש בתדרים הגבוהים.",use:"כלי לחקר: איך נראית ירידה בתדרים מסוימים על הדף?"},
+{t:"בדיקת שמיעה: איך עושים ומה אומרות התוצאות? (כללית)",u:"https://www.clalit.co.il/he/medical/medical_checkups/Pages/audiometry.aspx",p:"d2",k:"רקע",lang:"HE",s:"הסבר על בדיקת השמיעה בקופת החולים, שלב אחרי שלב.",use:"להבין את חוויית המשתמש בבדיקה, ולשאול עליה בראיון."},
+{t:"נזק בלתי הפיך: האוזניות עלולות להרוס לכם את השמיעה (ישראל היום)",u:"https://www.israelhayom.co.il/tech/research/article/18559503",p:"d1",k:"כתבה",lang:"HE",s:"יותר ממיליארד צעירים בעולם נחשפים לרעש מסוכן ומפתחים סימנים מוקדמים לאובדן שמיעה.",use:"קשר לעולם שלכן: האם גם בני נוער הם קהל יעד?"},
+{t:"מה גורם לטנטון? (מכון דוידסון)",u:"https://davidson.org.il/read-experience/sciencenews/%D7%9E%D7%94-%D7%92%D7%95%D7%A8%D7%9D-%D7%9C%D7%98%D7%A0%D7%98%D7%95%D7%9F/",p:"d2",k:"STEM",lang:"HE",s:"הסבר על צפצופים באוזניים שאין להם מקור חיצוני, תופעה שמלווה לעיתים ירידה בשמיעה.",use:"תופעה נלווית שאפשר לחקור ולשאול עליה בראיון."}
 ],
 intel:{app:"באיזה רגע ביום הצליל הנעלם חשוב באמת? מה המשתמש עושה באותו רגע?",cog:"האם המשתמש יודע שהוא מפספס משהו? איך מעבירים מידע על צליל בלי ״לצעוק״?",soc:"האם הבעיה מוסתרת מתוך בושה? מה המוצר מספר עליו לאנשים אחרים?",cre:"מה אם במקום להגביר את הצליל, משנים את מה שמשמיע אותו? מה אם רואים את מה שלא שומעים?",emo:"עייפות מהמאמץ להקשיב, בדידות בתוך שיחה. איזו תחושה תבוא במקומן?"}},
 
@@ -394,7 +486,13 @@ links:[
 {t:"Vestibular system",u:"https://en.wikipedia.org/wiki/Vestibular_system",p:"d2",k:"STEM",lang:"EN",s:"מערכת שיווי המשקל באוזן הפנימית. אצל חלק מהחרשים היא נפגעת, וזה משפיע על הגלישה.",use:"תובנה פיזיולוגית לפרסונה."},
 {t:"IP Code",u:"https://en.wikipedia.org/wiki/IP_code",p:"d2",k:"תקנים",lang:"EN",s:"התקן שמגדיר עמידות של מכשירים למים ולאבק (למשל IP68). מה כל ספרה אומרת.",use:"אילוץ טכני לגבולות הגזרה."},
 {t:"Neoprene",u:"https://en.wikipedia.org/wiki/Neoprene",p:"d2",k:"חומר",lang:"EN",s:"החומר של חליפות הגלישה: בידוד, גמישות, ציפה. יתרונות וחסרונות.",use:"חקר חומרים (CMF)."},
-{t:"Rip current",u:"https://en.wikipedia.org/wiki/Rip_current",p:"d1",k:"בטיחות",lang:"EN",s:"זרם הסחיפה: הסכנה המרכזית בחופי ישראל, ואיך מזהים אותו בעין.",use:"הבנת הסיכון בשלב החריש."}
+{t:"Rip current",u:"https://en.wikipedia.org/wiki/Rip_current",p:"d1",k:"בטיחות",lang:"EN",s:"זרם הסחיפה: הסכנה המרכזית בחופי ישראל, ואיך מזהים אותו בעין.",use:"הבנת הסיכון בשלב החריש."},
+{t:"עידו דר-אל, אלוף העולם בגלישה לחירשים (ynet)",u:"https://www.ynet.co.il/articles/0,7340,L-4340329,00.html",p:"d1",k:"כתבה",lang:"HE",s:"גולש ישראלי חירש שזכה באליפות העולם לגולשים חירשים בהוואי.",use:"דמות ישראלית אמיתית: מה הוא מספר על הים בלי שמיעה?"},
+{t:"ווייב אביליטי: בים כולם שווים",u:"https://www.wave-ability.com/",p:"d1",k:"ארגון",lang:"HE",s:"עמותה ישראלית שמנגישה גלישת גלים לאנשים עם מוגבלות.",use:"מקור אפשרי לראיון ולתצפית בחוף."},
+{t:"שמירה על ביטחון בחוף: מהם זרמי סחף? (Frontiers for Young Minds)",u:"https://kids.frontiersin.org/he/articles/10.3389/frym.2019.00033-he",p:"d2",k:"STEM",lang:"HE",s:"מאמר מדעי בעברית לבני נוער על זרמי סחף ואיך מזהים אותם.",use:"איזה מידע בטיחותי עובר היום בשמיעה (שריקה, קריאה) ולא מגיע לגולש חירש?"},
+{t:"הקשר בין אוזניים לשיווי המשקל (מכון דוידסון)",u:"https://davidson.org.il/read-experience/sciencehistory/%D7%94%D7%99%D7%95%D7%9D-%D7%9C%D7%A4%D7%A0%D7%99-%D7%94%D7%A7%D7%A9%D7%A8-%D7%91%D7%99%D7%9F-%D7%90%D7%96%D7%A0%D7%99%D7%99%D7%9D-%D7%9C%D7%A9%D7%99%D7%95%D7%95%D7%99-%D7%94%D7%9E%D7%A9%D7%A7%D7%9C/",p:"d2",k:"STEM",lang:"HE",s:"סיפור הגילוי שהאוזן הפנימית אחראית גם על שיווי המשקל.",use:"לבדוק: האם לחירשות יש השפעה על שיווי המשקל על הגלשן?"},
+{t:"למה נוצרים גלים בים? (מכון דוידסון)",u:"https://davidson.org.il/read-experience/askexpert/%D7%9C%D7%9E%D7%94-%D7%A0%D7%95%D7%A6%D7%A8%D7%99%D7%9D-%D7%92%D7%9C%D7%99%D7%9D-%D7%91%D7%99%D7%9D-%D7%90%D7%91%D7%99%D7%A9%D7%99/",p:"d2",k:"STEM",lang:"HE",s:"תשובה של מומחה בעברית: איך רוח הופכת לגל.",use:"פרק ה-STEM: איזה סימנים חזותיים מעידים על גל שמתקרב?"},
+{t:"ארגון הספורט של החירשים בישראל (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%90%D7%A8%D7%92%D7%95%D7%9F_%D7%94%D7%A1%D7%A4%D7%95%D7%A8%D7%98_%D7%A9%D7%9C_%D7%94%D7%97%D7%99%D7%A8%D7%A9%D7%99%D7%9D_%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C",p:"d1",k:"ארגון",lang:"HE",s:"הארגון שמפעיל מסגרות ספורט לקהילת החירשים בישראל מאז 1953.",use:"דרך ליצור קשר עם ספורטאים חירשים לראיון."}
 ],
 intel:{app:"מה הגולש עושה עם הידיים, הראש והגוף בכל שלב: חתירה, המתנה, עמידה, נפילה? איפה אין מקום לשום דבר?",cog:"איזה מידע הוא צריך לקבל, וכמה מהר: אזהרה, תור, קריאה לצאת? מה הוא צריך לשדר לאחרים?",soc:"איך הגולשים השומעים בליינאפ יבינו? האם זה מבודד אותו או מחבר?",cre:"מה אם השפה במים היא שוויונית, כמו אצל צוללים, וכולם ״חרשים״?",emo:"חופש, אדרנלין, וגם פחד. מה ייתן לו ביטחון בלי לקחת ממנו את החופש?"}},
 
@@ -424,7 +522,10 @@ links:[
 {t:"Deaf infants more attuned to parents’ visual cues (University of Washington)",u:"https://www.washington.edu/news/2019/10/15/deaf-infants-more-attuned-to-parents-visual-cues-study-shows/",p:"d2",k:"מחקר",lang:"EN",s:"מחקר (2019) שמצא שתינוקות חרשים להורים חרשים עוקבים אחרי המבט של המבוגר טוב יותר מתינוקות שומעים. משפחות חרשות מפתחות תקשורת חזותית חזקה מאוד.",use:"תובנה: מה המשפחה כבר יודעת לעשות מצוין, ואיך לא לקלקל את זה?"},
 {t:"Joint attention",u:"https://en.wikipedia.org/wiki/Joint_attention",p:"d2",k:"מחקר",lang:"EN",s:"״קשב משותף״: כששני אנשים מסתכלים יחד על אותו דבר. יכולת שמתפתחת בגיל הרך ושחשובה לשפה ולקשר.",use:"פרק המחקר: למה קשר עין ומגע חשובים כל כך בגילאי 1–3?"},
 {t:"DeafSpace – Gallaudet University",u:"https://gallaudet.edu/campus-design-facilities/deafspace/",p:"d2",k:"עקרונות עיצוב",lang:"EN",s:"עקרונות תכנון של אוניברסיטה לחרשים: שדה ראייה פתוח, אור רך, מראות, ומניעת הפתעות מאחור.",use:"אילו עקרונות מתאימים לחדר ילדים או לרהיט?"},
-{t:"Universal design",u:"https://en.wikipedia.org/wiki/Universal_design",p:"d2",k:"עקרונות עיצוב",lang:"EN",s:"עיצוב אוניברסלי (רונלד מייס): מוצר שמתאים לכולם, נראה טבעי ונחשק, ולא מתייג את מי שמשתמש בו.",use:"שאלה לשפה העיצובית: איך מוצר נגישות נראה כמו פריט עיצוב ביתי?"}
+{t:"Universal design",u:"https://en.wikipedia.org/wiki/Universal_design",p:"d2",k:"עקרונות עיצוב",lang:"EN",s:"עיצוב אוניברסלי (רונלד מייס): מוצר שמתאים לכולם, נראה טבעי ונחשק, ולא מתייג את מי שמשתמש בו.",use:"שאלה לשפה העיצובית: איך מוצר נגישות נראה כמו פריט עיצוב ביתי?"},
+{t:"בקשה להחזר כספי עבור גלאי בכי להורים חירשים וכבדי שמיעה (gov.il)",u:"https://www.gov.il/he/service/reimbursement-for-crying-detectors-for-parents-with-deafness",p:"d2",k:"מוצר קיים",lang:"HE",s:"המדינה משתתפת במימון גלאי בכי להורים חירשים. סימן שהצורך מוכר, ויש כבר מוצר בשוק.",use:"מחקר שוק: מה גלאי בכי עושה היום, ומה הוא לא מספר להורה?"},
+{t:"ילדים להורים חירשים: ״זו חוויה אחרת לפגוש ילד שגדל כמוך״ (מעריב)",u:"https://www.maariv.co.il/news/israel/article-838129",p:"d1",k:"כתבה",lang:"HE",s:"ילדים שומעים של הורים חירשים מספרים על הבית, על הקהילה ועל החברה הישראלית.",use:"מבט מהצד של הילד: מה ההורים צריכים, ומה הילד נושא על כתפיו?"},
+{t:"הורים חירשים: ילדים לא צריכים לשמש כמתורגמנים (שווים)",u:"https://shavvim.co.il/2025/06/08/%D7%99%D7%9C%D7%93%D7%99%D7%9D-%D7%A9%D7%95%D7%9E%D7%A2%D7%99%D7%9D-%D7%9C%D7%94%D7%95%D7%A8%D7%99%D7%9D-%D7%97%D7%99%D7%A8%D7%A9%D7%99%D7%9D-%D7%9C%D7%90-%D7%A6%D7%A8%D7%99%D7%9B%D7%99%D7%9D-%D7%9C/",p:"d1",k:"כתבה",lang:"HE",s:"טור על ילדים קטנים שנדרשים לתרגם בשביל הוריהם החירשים, ולמה זה בעייתי.",use:"להגדיר גבול לפרויקט: לעזור להורה, בלי להעמיס על הילד."}
 ],
 intel:{app:"איפה ההורה ואיפה הפעוט בסיטואציה שבחרתן? מה ההורה עושה עם הידיים והעיניים באותו רגע (מבשל, נוהג, ישן)?",cog:"איזה מידע הכי חשוב להעביר: שיש קול, מה עוצמת המצוקה, או דווקא איפה הפעוט כשהוא שקט? איך ההורה יבדיל בין ״בוא עכשיו״ לבין ״הכול בסדר״?",soc:"איך המוצר נראה בעיני אורחים, בני משפחה או המטפלת? האם הוא מספר שבבית יש ״בעיה״, או שהוא נראה כמו כל מוצר הורות אחר?",cre:"מה אם הפעוט עצמו הוא חלק מהמערכת? מה אם המשפחה החרשה כבר יודעת משהו שמשפחות שומעות לא יודעות?",emo:"מה מרגיש הורה שמגלה שהפעוט בכה רבע שעה ולא ידע? ומה ירגיש כשיוכל לישון בשקט? ביטחון, עצמאות, גאווה?"}},
 
@@ -449,7 +550,11 @@ links:[
 {t:"Wayfinding",u:"https://en.wikipedia.org/wiki/Wayfinding",p:"d2",k:"עקרונות עיצוב",lang:"EN",s:"התחום שעוסק באיך אנשים מוצאים את דרכם: נקודות ציון, מסלולים, צמתים (קווין לינץ׳).",use:"מסגרת לניתוח מפת הקניון."},
 {t:"Human echolocation",u:"https://en.wikipedia.org/wiki/Human_echolocation",p:"d2",k:"STEM",lang:"EN",s:"המדע של אקולוקציה אצל בני אדם: איך הד מקירות וחפצים מספר על המרחב.",use:"פרק STEM: אקוסטיקה של חללים."},
 {t:"Ultrasonic Sensor HC-SR04 and Arduino",u:"https://howtomechatronics.com/tutorials/arduino/ultrasonic-sensor-hc-sr04/",p:"d2",k:"STEM",lang:"EN",s:"מדריך בסיסי לחיישן מרחק אולטרסוני: איך הוא מודד, מה הטווח ומה הוא לא רואה.",use:"מחקר טכנולוגי: היתכנות וגבולות."},
-{t:"Microsoft Inclusive Design",u:"https://inclusive.microsoft.design/",p:"d1",k:"שיטה",lang:"EN",s:"ערכת עיצוב מכליל. ״ספקטרום הפרסונות״: מוגבלות קבועה, זמנית ומצבית.",use:"להרחיב את קהל היעד (למשל אם עם עגלה בעומס)."}
+{t:"Microsoft Inclusive Design",u:"https://inclusive.microsoft.design/",p:"d1",k:"שיטה",lang:"EN",s:"ערכת עיצוב מכליל. ״ספקטרום הפרסונות״: מוגבלות קבועה, זמנית ומצבית.",use:"להרחיב את קהל היעד (למשל אם עם עגלה בעומס)."},
+{t:"הכירו את האפליקציה שמנגישה מבני ציבור לעיוורים (שווים)",u:"https://shavvim.co.il/2024/06/06/%D7%94%D7%9B%D7%99%D7%A8%D7%95-%D7%90%D7%AA-%D7%94%D7%90%D7%A4%D7%9C%D7%99%D7%A7%D7%A6%D7%99%D7%94-%D7%A9%D7%9E%D7%A0%D7%92%D7%99%D7%A9%D7%94-%D7%9E%D7%91%D7%A0%D7%99-%D7%A6%D7%99%D7%91%D7%95%D7%A8/",p:"d2",k:"מוצר קיים",lang:"HE",s:"RightHear, פיתוח ישראלי שמתאר בקול את הסביבה ומנווט בתוך מבנים ציבוריים.",use:"מחקר שוק: מה עובד בפתרון קולי, ומה קורה בקניון רועש?"},
+{t:"מקל נחייה לניידות עצמאית (מגדל אור)",u:"https://www.migdalor.org.il/info/%D7%9E%D7%A7%D7%9C-%D7%A0%D7%97%D7%99%D7%99%D7%94-%D7%9C%D7%90%D7%93%D7%9D-%D7%A2%D7%9D-%D7%A2%D7%99%D7%95%D7%95%D7%A8%D7%95%D7%9F/",p:"d2",k:"מדריך",lang:"HE",s:"מרכז מגדל אור מסביר למה משמש המקל הלבן, ובמה הוא שונה ממקל תמיכה.",use:"להבין את הכלי הבסיסי לפני שמעצבים משהו חדש."},
+{t:"כל זכות: כלבי נחייה לעיוורים",u:"https://www.kolzchut.org.il/he/%D7%9B%D7%9C%D7%91%D7%99_%D7%A0%D7%97%D7%99%D7%99%D7%94_%D7%9C%D7%A2%D7%99%D7%95%D7%95%D7%A8%D7%99%D7%9D",p:"d1",k:"רקע",lang:"HE",s:"מי זכאי לכלב נחייה בישראל ואיך מקבלים אותו.",use:"לחשוב גם על משתמשים עם כלב: מה משתנה בקניון?"},
+{t:"בקשה לייצוגית: ״קניוני עופר אינם נגישים לנכים״ (ynet)",u:"https://www.ynet.co.il/articles/0,7340,L-5245472,00.html",p:"d1",k:"כתבה",lang:"HE",s:"עמותה ואנשים עם מוגבלות טענו בבית המשפט שקניונים בישראל לא נגישים מספיק.",use:"הוכחה שהבעיה אמיתית ומוכרת, גם בישראל."}
 ],
 intel:{app:"מה המשתמש כבר מחזיק ביד (מקל, רצועת כלב, שקיות)? מה סדר הפעולות מהכניסה ועד היעד?",cog:"מה הוא צריך לדעת בכל צומת: איפה אני, לאן אני פונה, מה מסביבי? כמה מידע זה יותר מדי?",soc:"איך העובדים והקונים מסביב מבינים את המצב? האם המשתמש בולט, ורוצה לבלוט?",cre:"מה אם המרחב עצמו ״מדבר״? מה אם הרואים הם אלה שהולכים לאיבוד?",emo:"חרדה בכניסה, ביטחון ביציאה. מה נותן תחושת שליטה ועצמאות?"}},
 
@@ -472,7 +577,12 @@ links:[
 {t:"Art Materials for students with visual impairments",u:"https://teachingvisuallyimpaired.com/art-materials.html",p:"d2",k:"מאגר",lang:"EN",s:"רשימת חומרי אמנות מותאמים, ממורה לבעלי לקויות ראייה.",use:"מחקר שוק + רעיונות לחקר חומרים."},
 {t:"Tactile graphic",u:"https://en.wikipedia.org/wiki/Tactile_graphic",p:"d2",k:"STEM",lang:"EN",s:"איך מייצרים תמונות למישוש: נייר מתנפח בחום, הדפסה בולטת, תלת-ממד. ומה המגבלות.",use:"מחקר טכנולוגי-חומרי."},
 {t:"Haptic perception",u:"https://en.wikipedia.org/wiki/Haptic_perception",p:"d2",k:"STEM",lang:"EN",s:"איך אנחנו מזהים צורה בתנועה של היד: חקירה אקטיבית מול מגע פסיבי.",use:"פרק STEM: מה היד יודעת."},
-{t:"EyeMusic (National Geographic)",u:"https://www.nationalgeographic.com/culture/article/140403-eyemusic-ssd-visual-impairment-software-science",p:"d2",k:"מחקר",lang:"EN",s:"האפליקציה של פרופ׳ אמיר אמדי מהאוניברסיטה העברית שמתרגמת צורות וצבעים לצלילים.",use:"מחקר ישראלי על החלפה חושית."}
+{t:"EyeMusic (National Geographic)",u:"https://www.nationalgeographic.com/culture/article/140403-eyemusic-ssd-visual-impairment-software-science",p:"d2",k:"מחקר",lang:"EN",s:"האפליקציה של פרופ׳ אמיר אמדי מהאוניברסיטה העברית שמתרגמת צורות וצבעים לצלילים.",use:"מחקר ישראלי על החלפה חושית."},
+{t:"מעורר השראה: צייר שהמיר את הראייה במגע (ynet)",u:"https://www.ynet.co.il/articles/0,7340,L-4259389,00.html",p:"d1",k:"אמן",lang:"HE",s:"כתבה על ג׳ון ברמבליט, צייר עיוור שמצייר בעזרת מגע וקווי מתאר מובלטים.",use:"השראה: איזה כלים הוא בנה לעצמו?"},
+{t:"נער עיוור ואוטיסט בתערוכת ציורים חדשה (ynet)",u:"https://www.ynet.co.il/articles/0,7340,L-4889669,00.html",p:"d1",k:"אמן",lang:"HE",s:"תערוכה של נבו אפק, נער עם לקות ראייה קשה, שמבקש לסדר לו את הצבעים לפי הסדר שהוא קובע.",use:"תצפית על תהליך עבודה: איך הוא ״יודע״ איפה כל צבע?"},
+{t:"אמנות ויזואלית נגישה לאנשים עם מוגבלות בראייה (נגישות ישראל)",u:"https://aisrael.org/%D7%90%D7%9E%D7%A0%D7%95%D7%AA-%D7%95%D7%99%D7%96%D7%95%D7%90%D7%9C%D7%99%D7%AA-%D7%A0%D7%92%D7%99%D7%A9%D7%94-%D7%9C%D7%90%D7%A0%D7%A9%D7%99%D7%9D-%D7%A2%D7%9D-%D7%9E%D7%95%D7%92%D7%91%D7%9C%D7%95/",p:"d2",k:"רקע",lang:"HE",s:"סקירה בעברית של אמנים עם לקות ראייה ושל דרכים להנגיש אמנות חזותית.",use:"רשימת השראה ומושגים לשקופיות המחקר."},
+{t:"לראות מעבר לעיניים: התערוכה שמציגה אמנות מזווית אחרת (מעריב)",u:"https://www.maariv.co.il/culture/theater-art/article-1388595",p:"d1",k:"תערוכה",lang:"HE",s:"לציון 75 שנה לספרייה לעיוורים נפתחה בתל אביב תערוכה עם ציור ופיסול של חמישה אמנים עיוורים ולקויי ראייה.",use:"אולי אפשר לבקר, לראות את העבודות ולראיין אמן."},
+{t:"המרכז לתרבות מונגשת",u:"https://center.clfb.org.il/",p:"d2",k:"ארגון",lang:"HE",s:"מרכז ישראלי שמנגיש תרבות לעיוורים ולקויי ראייה: סדנאות, סיורים ותיאור קולי.",use:"מקור לראיון ולסדנאות שאפשר לצפות בהן."}
 ],
 intel:{app:"איך היד יודעת איפה היא על הדף? מה סדר הפעולות: לבחור, לסמן, לבדוק, לתקן?",cog:"איך היוצר יודע מה כבר צויר? איך הוא ״קורא״ את היצירה שלו?",soc:"האם היצירה מדברת גם אל רואים? איך ציור כזה יוצג בתערוכה משותפת?",cre:"מה אם הציור לא נועד לעין בכלל? מה אם צבע הוא טמפרטורה, צליל, או מרקם?",emo:"גאווה, חופש ביטוי, שליטה. מה מרגיש יוצר שיכול לגעת בעבודה שסיים?"}},
 
@@ -495,7 +605,11 @@ links:[
 {t:"Refreshable braille display",u:"https://en.wikipedia.org/wiki/Refreshable_braille_display",p:"d2",k:"STEM",lang:"EN",s:"איך עובד צג שבו פינים קטנים עולים ויורדים (בדרך כלל במנגנון פיזואלקטרי). למה הוא יקר כל כך.",use:"מחקר מנגנונים."},
 {t:"Dot Inc.",u:"https://www.dotincorp.com/",p:"d2",k:"מוצר קיים",lang:"EN",s:"חברה שפיתחה שעון ומכשירים עם ברייל דינמי בעלות נמוכה יותר.",use:"מחקר שוק."},
 {t:"Moon type",u:"https://en.wikipedia.org/wiki/Moon_type",p:"d2",k:"השראה",lang:"EN",s:"כתב מישוש חלופי שמבוסס על צורות פשוטות של אותיות. קל יותר למי שהתעוור בגיל מבוגר.",use:"השוואה: עוד דרך לקרוא במגע."},
-{t:"NLS – National Library Service for the Blind (Library of Congress)",u:"https://www.loc.gov/nls/",p:"d2",k:"ארגון",lang:"EN",s:"שירות הספרייה הלאומית האמריקאית לספרי שמע וברייל, כולל מכשירי השמעה ייעודיים.",use:"מחקר שוק של ספרי שמע."}
+{t:"NLS – National Library Service for the Blind (Library of Congress)",u:"https://www.loc.gov/nls/",p:"d2",k:"ארגון",lang:"EN",s:"שירות הספרייה הלאומית האמריקאית לספרי שמע וברייל, כולל מכשירי השמעה ייעודיים.",use:"מחקר שוק של ספרי שמע."},
+{t:"כתב ברייל עברי (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%9B%D7%AA%D7%91_%D7%91%D7%A8%D7%99%D7%99%D7%9C_%D7%A2%D7%91%D7%A8%D7%99",p:"d2",k:"רקע",lang:"HE",s:"איך בנוי הברייל בעברית, מתי נוצר, ובמה הוא שונה מהברייל באנגלית.",use:"פרק ה-STEM: מה גודל התא, ואיך קוראים אותו באצבע?"},
+{t:"לואי ברייל (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%9C%D7%95%D7%90%D7%99_%D7%91%D7%A8%D7%99%D7%99%D7%9C",p:"d1",k:"היסטוריה",lang:"HE",s:"סיפורו של הנער העיוור שהמציא את כתב הברייל.",use:"סיפור מעצב: פתרון שהמשתמש עצמו המציא."},
+{t:"75 שנה לספרייה לעיוורים: התערוכה שמספרת את סיפור הנגישות בישראל (שווים)",u:"https://shavvim.co.il/2026/11/19/75-%D7%A9%D7%A0%D7%94-%D7%9C%D7%A1%D7%A4%D7%A8%D7%99%D7%99%D7%94-%D7%9C%D7%A2%D7%99%D7%95%D7%95%D7%A8%D7%99%D7%9D-%D7%94%D7%AA%D7%A2%D7%A8%D7%95%D7%9B%D7%94-%D7%A9%D7%9E%D7%A1%D7%A4%D7%A8%D7%AA/",p:"d1",k:"כתבה",lang:"HE",s:"איך השתנתה הקריאה לעיוורים בישראל: מספרי ברייל ספורים ועד ספרים מוקלטים ותיאור קולי.",use:"ציר זמן לשקופית החריש: מה השתנה, ומה עדיין חסר?"},
+{t:"ספרים מוקלטים (הספרייה המרכזית לעיוורים)",u:"https://www.clfb.org.il/heb/making_art_accessible/literature_and_press/audio_books/",p:"d2",k:"מוצר קיים",lang:"HE",s:"שירות הספרים המוקלטים של הספרייה המרכזית לעיוורים.",use:"מחקר שוק: מה ההבדל בין להאזין לסיפור לבין לקרוא אותו באצבעות?"}
 ],
 intel:{app:"איך מחזיקים את הספר, איפה האצבעות, איך מדפדפים ואיך מוצאים את המקום שבו עצרו?",cog:"איך הקורא יודע מה קורה בתמונה? כמה מידע אפשר להעביר באצבע לפני שזה מבלבל?",soc:"האם רואה ועיוור יכולים לחוות את אותו ספר יחד? ספר כזה יעמוד במדף רגיל בספרייה?",cre:"מה אם הסיפור לא ״מתורגם״ לברייל אלא נולד במגע? מה אם הרואים יקראו בעיניים עצומות?",emo:"סקרנות, הנאה, עצמאות. מה מרגיש ילד שמגלה בעצמו את סוף הסיפור?"}},
 
@@ -527,7 +641,11 @@ links:[
 {t:"Be My Eyes",u:"https://www.bemyeyes.com/",p:"d2",k:"מוצר קיים",lang:"EN",s:"אפליקציה שמחברת אנשים עיוורים ולקויי ראייה למתנדבים רואים בשיחת וידאו, וגם לבינה מלאכותית שמתארת תמונה.",use:"שאלה לראיון: האם המרואיינת משתמשת בה כדי לבדוק איפור? מה היא מרגישה כשהיא צריכה ״לשאול מישהו״?"},
 {t:"Thermal effusivity",u:"https://en.wikipedia.org/wiki/Thermal_effusivity",p:"d2",k:"STEM",lang:"EN",s:"התכונה הפיזיקלית שמסבירה למה מתכת וזכוכית מרגישות קרות ועץ וסיליקון מרגישים חמים, גם כשכולם באותה טמפרטורה.",use:"לפרק ה-STEM: בסיס מדעי לבדיקה שלכן של חומרים קרים מול חמים."},
 {t:"Snap-fit",u:"https://en.wikipedia.org/wiki/Snap-fit",p:"d2",k:"STEM",lang:"EN",s:"חיבור ״קליק״ בין חלקי פלסטיק גמישים, כמו במכסים. החיבור נותן תחושה וצליל כשהוא ננעל.",use:"לפרק ה-STEM: איזה משוב (קליק, רטט, התנגדות) כבר קיים במוצרים שאתן מכירות?"},
-{t:"Universal design",u:"https://en.wikipedia.org/wiki/Universal_design",p:"d2",k:"עקרונות עיצוב",lang:"EN",s:"עיצוב אוניברסלי (רונלד מייס): מוצר שמתאים לכולם, נראה טבעי ונחשק, ולא מתייג את מי שמשתמש בו.",use:"שאלה לשפה העיצובית: איך מוצר טיפוח נגיש נראה כמו מוצר שכל אחת הייתה רוצה על המדף?"}
+{t:"Universal design",u:"https://en.wikipedia.org/wiki/Universal_design",p:"d2",k:"עקרונות עיצוב",lang:"EN",s:"עיצוב אוניברסלי (רונלד מייס): מוצר שמתאים לכולם, נראה טבעי ונחשק, ולא מתייג את מי שמשתמש בו.",use:"שאלה לשפה העיצובית: איך מוצר טיפוח נגיש נראה כמו מוצר שכל אחת הייתה רוצה על המדף?"},
+{t:"מקל, כלב נחייה וליפסטיק אדום (ynet)",u:"https://www.ynet.co.il/articles/0,7340,L-5586039,00.html",p:"d1",k:"כתבה",lang:"HE",s:"הזמרת העיוורת עדן טהרני ואמה פתחו סדנת איפור לנשים עיוורות. ״גם בחורה כמוני רוצה להיראות יפה״.",use:"ציטוטים אותנטיים למפת האמפתיה."},
+{t:"סדנת איפור לנשים לקויות ראייה ברחובות (BE106)",u:"https://www.be106.net/233/35282",p:"d1",k:"כתבה",lang:"HE",s:"מאפרת מקצועית מלמדת נשים עיוורות ולקויות ראייה להתאפר לבד. הכתבה מתארת איך התחיל הרעיון ומה הקושי.",use:"תצפית: אילו שיטות מגע היא מלמדת?"},
+{t:"קוסמטיקה חבקין הטביעה כתב ברייל על אריזות המוצרים (גלובס)",u:"https://www.globes.co.il/news/article.aspx?did=1000025923",p:"d2",k:"מוצר קיים",lang:"HE",s:"חברת קוסמטיקה ישראלית שהשקיעה בהטבעת ברייל על האריזות.",use:"מחקר שוק: האם ברייל על האריזה מספיק? מה עוד צריך כדי לזהות מוצר וגוון?"},
+{t:"הדרכה שיקומית ללקויי ראייה: אימון לעצמאות (מגדל אור)",u:"https://www.migdalor.org.il/%D7%AA%D7%97%D7%95%D7%9D-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/%D7%94%D7%93%D7%A8%D7%9B%D7%94-%D7%A9%D7%99%D7%A7%D7%95%D7%9E%D7%99%D7%AA-%D7%9C%D7%9C%D7%A7%D7%95%D7%99%D7%99-%D7%A8%D7%90%D7%99%D7%99%D7%94/",p:"d2",k:"ארגון",lang:"HE",s:"השירות שמלמד מיומנויות יומיום לאנשים עם לקות ראייה, כולל טיפול עצמי.",use:"מקור לראיון עם מדריכה שיקומית: אילו טכניקות כבר מלמדים?"}
 ],
 intel:{app:"איפה המשתמשת עומדת, מה היא מחזיקה ביד השנייה, והאם הידיים רטובות או שמנוניות ברגע שבחרתן? איך היא מוצאת את המוצר, פותחת אותו וסוגרת אותו?",cog:"איזה מידע הכי חשוב לה באותו רגע: איזה מוצר זה, כמה חומר יצא, או איך נראית התוצאה? איך היא תדע שטעתה לפני שמישהו אחר יגיד לה?",soc:"איך המוצר נראה על המדף, בתיק האיפור או בעיני חברה? האם הוא מספר ״זה בשביל עיוורת״, או שהוא מוצר שכל אחת הייתה רוצה?",cre:"מה אם המגע הוא לא תחליף לראייה אלא חוויה בפני עצמה? מה אם דווקא הניגוד בין חומרים, צורות או צלילים הוא השפה של המוצר?",emo:"מה מרגישה מי שיוצאת מהבית ולא בטוחה איך היא נראית? ומה תרגיש כשתוכל לבחור ולבדוק לבד? ביטחון, עצמאות, ביטוי אישי?"}},
 {id:"trail",sense:"see",title:"כשהשביל נעלם",who:"מטיילים בטבע בחושך, בערפל, באובך או בסופת חול",
@@ -563,6 +681,31 @@ links:[
 {t:"כיוון כן, מרחק לא: המחקר המפתיע על ניווט הנמלים (ynet)",u:"https://www.ynet.co.il/environment-science/article/rkn11a11zwc",p:"d2",k:"מחקר",lang:"HE",s:"כתבה על מחקר (שנעשה בחו״ל) על נמלי מדבר שמוצאות את הדרך חזרה לקן בלי ציוני דרך, בעזרת מיקום השמש וספירת התנועה של עצמן.",use:"לפרק ה-STEM: נווטים בטבע משתמשים בכמה סוגי מידע יחד. אילו מהם זמינים גם למטייל בחושך או בערפל?"}
 ],
 intel:{app:"באיזה רגע בדיוק המשתמש צריך את המוצר: לפני היציאה, כשמתחיל להחשיך, או כשכבר הלך לאיבוד? מה הוא מחזיק בידיים באותו רגע, ומה כבר יש לו בתיק?",cog:"איזה מידע הכי חשוב לו כשהוא לא רואה: לאן ללכת, כמה דרך נשארה, או שהוא עדיין על השביל? איך הוא ידע שטעה לפני שהטעות גדלה?",soc:"איך המוצר משפיע על כל הקבוצה, ולא רק על מי שמחזיק אותו? ומה עם הטבע: האם הוא מוסיף אור, רעש או סימון שמפריעים לבעלי החיים בלילה?",cre:"מה אם לא מנסים להחזיר את הראייה, אלא נותנים לחושים אחרים להוביל: צליל, מגע של הרגל בקרקע, שיפוע, קול של חברה? מה הניגוד בין השביל ביום לשביל בלילה מלמד אתכן?",emo:"מה מרגיש מי שמבין שהחשיך והוא לא בטוח איפה הוא? ומה מרגישים בלילה שתוכנן היטב? איך מוצר יכול להפוך פחד לביטחון, בלי לקחת מהלילה את הקסם שלו?"}},
+{id:"dance",sense:"see",title:"לרקוד בלי לראות",who:"עיוורים ולקויי ראייה שרוצים לרקוד",
+contrast:["ריקוד שלומדים מהעין: מחקים את המורה ומסתכלים במראה","ריקוד שלומדים בגוף: מגע, קול, קצב ותחושת המרחב"],
+d1:{pain:["בשיעור ריקוד רגיל לומדים מחיקוי: המורה מדגימה, וכולן מסתכלות ועושות אותו דבר. איך לומדת צעד חדש מי שלא רואה את ההדגמה?","איך יודעים איפה נמצאים על הרחבה, לאן פונים אחרי סיבוב, ואיפה הרקדנים האחרים? מה קורה כשמתנגשים במישהו או יוצאים מהמעגל?","רוב הלהקות לעיוורים בנויות על מתנדב רואה שצמוד לכל רקדן. מה טוב בזה, ומה זה אומר על העצמאות של הרקדן?"],
+legs:["עיוורת מלידה שמעולם לא ראתה ריקוד / מי שאיבדה את הראייה בבגרות ורקדה קודם / כבד ראייה שעוד רואה צללים / נערה עיוורת בשיעור מחול בבית ספר רגיל.","פחד ליפול או להתנגש, מבוכה מול רואים, תלות במתנדב, ויתור על חוג או על רחבה במסיבה, ומנגד: שמחה, קהילה ותחושת גוף חזקה.","חוג ריקודי עם במתנ״ס / רחבת ריקודים בחתונה או במסיבה / שיעור מחול בבית הספר / במה בהופעה / ריקוד לבד בחדר."],
+bound:"ריקוד זה עולם רחב: ריקודי עם במעגל, ריקוד זוגי, מחול עכשווי על במה, או ריקוד חופשי במסיבה. אחרי המחקר בחרו סוג ריקוד אחד ורגע אחד (ללמוד צעד חדש, להתמצא במרחב, לשמור על קשר עם בן הזוג או עם הקבוצה) והתמקדו בו."},
+d2:{persona:["ראיון עם רקדנית עיוורת או לקוית ראייה, או עם מדריך שמלמד עיוורים לרקוד: איך את לומדת צעד חדש? מה הרגע שהכי מלחיץ אותך על הרחבה? (את השאלות ואת המרואיינים בוחרות אתן.)","ניסוי עצמי, באישור ובזהירות ועם חברה שמשגיחה: נסו ללמוד ריקוד קצר בכיסוי עיניים, פעם רק מהסבר בקול ופעם עם מגע ביד או בכתף. מה עבד יותר טוב? זו לא חוויה של עיוורת אמיתית, ולכן חשוב להשוות לראיון.","תצפית: צפו בסרטון של להקה משולבת או של חוג לעיוורים ורשמו כל רגע שבו רקדן ״מחפש״ את הכיוון, את בן הזוג או את הקצב."],
+bench:["חוג ריקודי עם עם מתנדב רואה צמוד (להקת ״מעגלי אורה״)","קונטקט אימפרוביזציה משולב (ורטיגו כח האיזון)","ריקוד זוגי עם הובלה במגע","תיאור קולי למופעי מחול","חליפות ורצועות עם רטט (הפטיקה)","להקות מחול משולבות בעולם (Candoco)"],
+stem:["פרופריוספציה: איך הגוף יודע איפה נמצאת כל יד ורגל בלי להסתכל","מערכת שיווי המשקל באוזן הפנימית: למה מסתחררים בסיבוב","קול וכיוון: איך האוזן מזהה מאיפה מגיע צליל","רטט ומשוב מישושי: אילו אותות הגוף מבין הכי מהר","תיעוד תנועה במילים ובסימנים (שיטת לאבאן)"]},
+links:[
+{t:"איך מלמדים עיוורים לרקוד? הלהקה של המרקיד מנתניה (mynet נתניה)",u:"https://netanya.mynet.co.il/local_news/article/m_407152",p:"d1",k:"כתבה",lang:"HE",s:"כתבה (2019) על ״מעגלי אורה״, להקה של כ-20 רקדנים עיוורים ולקויי ראייה ועשרה מתנדבים רואים שרוקדים יחד ריקודי עם ומופיעים בפסטיבל כרמיאל. רקדנית שאיבדה את הראייה מספרת איך התחילה לרקוד.",use:"מקור לנקודת המבט של המשתמשת. סמנו משפט אחד שלה שמתאר קושי או רגש, והשתמשו בו בשאלות לראיון שלכן."},
+{t:"לרקוד, למרות הכל: להקת ״מעגלי אורה״ מהרצליה (צומת השרון)",u:"https://www.tzomet-hrz.co.il/news/5508",p:"d1",k:"כתבה",lang:"HE",s:"כתבה ארוכה על אותה להקה, ובה המדריך מסביר את השיטה שלו: הוא מזיז לרקדן את הרגל בידיים, ולכל עיוור צמוד מתנדב שמחזיק אותו. יש גם סיפור על רקדנית שהלכה בטעות לכיוון המשרדים בזמן סיבוב.",use:"רשמו את כל שלבי הלימוד שהוא מתאר. איפה יש תלות באדם אחר, ואיפה אפשר אולי לתת לרקדן יותר עצמאות?"},
+{t:"ורטיגו כח האיזון: המרכז למחול משולב",u:"https://vertigo.org.il/%d7%9b%d7%97-%d7%94%d7%90%d7%99%d7%96%d7%95%d7%9f/%d7%90%d7%95%d7%93%d7%95%d7%aa/",p:"d1",k:"ארגון",lang:"HE",s:"מרכז ישראלי שמפגיש מאז 2000 רקדנים עם וללא מוגבלות בתנועה, מגע ואלתור (קונטקט אימפרוביזציה משולב), עם סדנאות, תוכניות שנתיות ומופעים.",use:"דרך אפשרית למצוא מרואיינת או סדנה לצפייה. אל תשכחו לבקש אישור לשימוש במידע ובתמונות."},
+{t:"ורטיגו כח האיזון: כנס למחול ומוגבלות (הבמה)",u:"https://www.habama.co.il/Pages/Description.aspx?Subj=2&Area=1&ArticleId=35382",p:"d1",k:"כנס",lang:"HE",s:"ידיעה על הכנס השלישי למחול ומוגבלות (2024) במרכז סוזן דלל, ששואל: האם יש ייצוג ״נכון״ של הגוף הרוקד?",use:"שאלה טובה לפתיחת הפרויקט: מה בעצם ״ריקוד טוב״, ומי קבע? כתבו את התשובה שלכן לפני המחקר ואחריו."},
+{t:"ריקוד לעיוורים ולקויי ראייה: הובלה באמצעות הגוף (udansa)",u:"https://udansa.com/he/dance-guide/looking-for-a-dance-partner-the-complete-guide/specific-groups/dancing-for-the-blind-and-visually-impaired-find-a-partner",p:"d2",k:"מדריך",lang:"HE",s:"מדריך (מתורגם לעברית, מאתר שמחבר בין רקדנים) על ריקוד זוגי עם בן זוג עיוור: הובלה במגע, תפקיד הרואה כ״מנווט״ על הרחבה, וטיפים של עשה ואל תעשה.",use:"זה אתר מסחרי, לכן בדקו את הטענות שלו מול הראיון שלכן. אילו מהטיפים המרואיינת מאשרת, ואילו לא?"},
+{t:"תיאור קולי (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%AA%D7%99%D7%90%D7%95%D7%A8_%D7%A7%D7%95%D7%9C%D7%99",p:"d2",k:"השראה",lang:"HE",s:"רצועת קול שמתארת במילים את מה שקורה על הבמה או המסך, לעיוורים ולקויי ראייה. משמשת גם במופעי מחול.",use:"השראה: איך מתרגמים תנועה למילים? נסו לתאר לחברה תנועה קצרה רק בקול, ובדקו מה הלך לאיבוד."},
+{t:"פרופריוספציה (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%95%D7%A4%D7%A8%D7%99%D7%95%D7%A1%D7%A4%D7%A6%D7%99%D7%94",p:"d2",k:"STEM",lang:"HE",s:"תחושת המנח: החוש שאומר לנו איפה נמצא כל חלק בגוף ואיך הוא זז, בלי להשתמש בראייה. הקולטנים נמצאים בשרירים, בגידים ובמפרקים.",use:"מושג מפתח לניגוד בין ראייה לתחושת גוף. מה הגוף כבר יודע לבד, ובמה הוא צריך עזרה?"},
+{t:"פרופריוספציה: החוש שימנע מאיתנו ליפול (ynet)",u:"https://www.ynet.co.il/articles/0,7340,L-5256261,00.html",p:"d2",k:"STEM",lang:"HE",s:"כתבה שמסבירה בשפה פשוטה איך המערכת יודעת את המיקום של הגוף ביחס לסביבה, ומה קורה כשהיא לא עובדת טוב. כוללת סרטון תרגילים.",use:"לפרק ה-STEM: נסו תרגיל אחד בעיניים פתוחות ואחר כך עצומות, ותעדו את ההבדל."},
+{t:"Contact improvisation",u:"https://en.wikipedia.org/wiki/Contact_improvisation",p:"d2",k:"שיטה",lang:"EN",s:"צורת מחול שנולדה ב-1972 וחוקרת תנועה דרך מגע, העברת משקל ותשומת לב לגוף של השותף, בלי צורך לראות.",use:"מה אפשר ללמוד משיטה שבה המגע הוא הבסיס, ולא תחליף לראייה?"},
+{t:"Candoco Dance Company",u:"https://en.wikipedia.org/wiki/Candoco_Dance_Company",p:"d2",k:"להקה",lang:"EN",s:"להקת מחול עכשווי בריטית (נוסדה ב-1991) שבה רוקדים יחד רקדנים עם וללא מוגבלות. אחד המייסדים, אדם בנג׳מין, יצר גם את המופע ״כח האיזון״ של ורטיגו.",use:"מחקר שוק: איך להקה מקצועית בונה ריקוד שכל הגופים שותפים בו באמת?"},
+{t:"Wheelchair dancesport",u:"https://en.wikipedia.org/wiki/Wheelchair_dancesport",p:"d2",k:"השראה",lang:"EN",s:"ענף תחרותי של ריקוד זוגי שבו לפחות אחד הרקדנים בכיסא גלגלים, עם חוקים של איגוד הריקוד העולמי.",use:"השוואה: אילו התאמות נעשו כאן לריקוד זוגי, ואיזה מהן אפשר לדמיין גם לרקדן עיוור?"},
+{t:"Haptic suit",u:"https://en.wikipedia.org/wiki/Haptic_suit",p:"d2",k:"מוצר קיים",lang:"EN",s:"חליפה לבישה שנותנת משוב מישושי (רטט, לחץ) בנקודות שונות בגוף.",use:"מחקר טכנולוגי: האם רטט יכול להגיד לרקדן ״פנה ימינה״ או ״עכשיו״? מה היתרונות והחסרונות לעומת מגע של אדם?"},
+{t:"Vestibular system",u:"https://en.wikipedia.org/wiki/Vestibular_system",p:"d2",k:"STEM",lang:"EN",s:"מערכת שיווי המשקל באוזן הפנימית, שאחראית על תחושת האיזון והכיוון במרחב.",use:"לפרק ה-STEM: למה סיבוב מבלבל כל כך, ולמה בלי ראייה קשה עוד יותר לדעת לאן פונים אחריו?"},
+{t:"Laban movement analysis",u:"https://en.wikipedia.org/wiki/Laban_movement_analysis",p:"d2",k:"שיטה",lang:"EN",s:"שיטה ושפה לתיאור ולתיעוד של תנועת הגוף: כיוון, מהירות, משקל ומרחב.",use:"השראה: אם אפשר לכתוב ריקוד בסימנים, אפשר אולי גם להעביר אותו בצליל או במגע?"}
+],
+intel:{app:"באיזה רגע בדיוק הרקדן צריך עזרה: כשהוא לומד צעד חדש, בסיבוב, כשהקבוצה זזה, או כשהוא מחפש את בן הזוג? מה הוא לובש ומחזיק, ומה לא יפריע לו לזוז בחופשיות?",cog:"איזה מידע הכי חשוב לו באותה שנייה: כיוון, קצב, מרחק מאחרים או התנועה הבאה? איך הוא יקבל אותו בלי שזה יעמיס או יבלבל באמצע הריקוד?",soc:"איך זה נראה בעיני הרואים ברחבה או על הבמה? האם הפתרון מבליט ״זה עיוור״, או שהוא חלק טבעי מהריקוד? מה הוא עושה לקשר בין הרקדן למתנדב או לבן הזוג?",cre:"מה אם דווקא הרואים ירקדו בעיניים עצומות? מה אם המגע, הצליל או הרטט הם חלק מהכוריאוגרפיה ולא רק עזר?",emo:"פחד ליפול, מבוכה, ומנגד חופש, שמחה ושייכות. מה ירגיש רקדן שיכול להצטרף למעגל בחתונה בלי לחכות שמישהו יחזיק לו את היד?"}},
 {id:"color",sense:"see",title:"העולם בלי אדום",who:"אנשים עם עיוורון צבעים לאדום (פרוטנופיה)",
 contrast:["אדום שמסמן סכנה, אהבה ובשלות","חום-אפור שנראה כמו כל השאר"],
 d1:{pain:["איפה העולם ״מדבר באדום״: רמזור, נורת אזהרה, בשר לא מבושל, גרף בשיעור, ציון באדום?","מה קורה לילד בגן כשמבקשים ממנו ״להביא את הכדור האדום״?","רבים לא יודעים שהם עיוורי צבעים. מתי מגלים?"],
@@ -583,7 +726,12 @@ links:[
 {t:"EnChroma",u:"https://enchroma.com/",p:"d2",k:"מוצר קיים",lang:"EN",s:"משקפיים שמגבירים את ההבדל בין צבעים לחלק מהאנשים. כדאי לחפש גם ביקורות מדעיות עליהם.",use:"מחקר שוק ביקורתי: מה מבטיחים ומה באמת."},
 {t:"WCAG: Use of Color",u:"https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html",p:"d2",k:"תקנים",lang:"EN",s:"התקן הבינלאומי לנגישות: אסור שצבע יהיה הדרך היחידה להעביר מידע.",use:"עיקרון מנחה לגבולות הגזרה."},
 {t:"Viz Palette",u:"https://projects.susielu.com/viz-palette",p:"d2",k:"כלי ניסוי",lang:"EN",s:"כלי לבדיקה אם פלטת צבעים מובחנת גם לעיוורי צבעים.",use:"בדיקת פלטת ה-CMF בהמשך."},
-{t:"Traffic light",u:"https://en.wikipedia.org/wiki/Traffic_light",p:"d2",k:"רקע",lang:"EN",s:"היסטוריה ותקנים של רמזורים, כולל סידור קבוע של האורות ופתרונות שננקטו לעיוורי צבעים.",use:"מקרה בוחן למחקר שוק."}
+{t:"Traffic light",u:"https://en.wikipedia.org/wiki/Traffic_light",p:"d2",k:"רקע",lang:"EN",s:"היסטוריה ותקנים של רמזורים, כולל סידור קבוע של האורות ופתרונות שננקטו לעיוורי צבעים.",use:"מקרה בוחן למחקר שוק."},
+{t:"עיוורון צבעים (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%A2%D7%99%D7%95%D7%95%D7%A8%D7%95%D7%9F_%D7%A6%D7%91%D7%A2%D7%99%D7%9D",p:"d1",k:"רקע",lang:"HE",s:"ערך מקיף על סוגי עיוורון הצבעים, הסיבות והשכיחות.",use:"להגדיר במדויק: מה רואה אדם עם פרוטנופיה?"},
+{t:"הגנים מאחורי ראיית הצבעים (מכון דוידסון)",u:"https://davidson.org.il/read-experience/askexpert/%D7%94%D7%92%D7%A0%D7%99%D7%9D-%D7%9E%D7%90%D7%97%D7%95%D7%A8%D7%99-%D7%A8%D7%90%D7%99%D7%99%D7%AA-%D7%94%D7%A6%D7%91%D7%A2%D7%99%D7%9D/",p:"d2",k:"STEM",lang:"HE",s:"הסבר על המדוכים ברשתית ועל הגנים שקובעים איך אנחנו רואים צבע.",use:"פרק ה-STEM: למה זה נפוץ יותר אצל בנים?"},
+{t:"מבחן אישיהרה (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%9E%D7%91%D7%97%D7%9F_%D7%90%D7%99%D7%A9%D7%99%D7%94%D7%A8%D7%94",p:"d2",k:"כלי ניסוי",lang:"HE",s:"המבחן המוכר עם עיגולי הנקודות הצבעוניות.",use:"כלי ניסוי: איך בנוי המבחן, ומה אפשר ללמוד ממנו על עיצוב?"},
+{t:"עיוורון צבעים: הסיבות, הסוגים והמבחנים (כללית)",u:"https://www.clalit.co.il/he/your_health/family/eyes/Pages/colourblindness.aspx",p:"d1",k:"רקע",lang:"HE",s:"מידע רפואי בעברית על סוגי עיוורון הצבעים ועל איך מאבחנים אותו.",use:"רקע לשקופית החריש ולשאלות לראיון."},
+{t:"חדש: משקפיים המתקנים עיוורון צבעים (ynet)",u:"https://www.ynet.co.il/articles/0,7340,L-4604056,00.html",p:"d2",k:"מוצר קיים",lang:"HE",s:"כתבה על משקפיים שמבטיחים להבדיל בין יותר גוונים.",use:"מחקר שוק: מה המשקפיים פותרים, ומה לא?"}
 ],
 intel:{app:"באיזה רגע המשתמש צריך להבחין באדום? כמה זמן יש לו? מה הוא עושה בידיים באותו רגע?",cog:"איזה מידע האדום נושא: סכנה, מצב, דירוג? איך עוד אפשר לקודד את המידע הזה?",soc:"האם הפתרון עוזר רק לו, או משנה את המערכת לכולם? האם הוא בולט כ״מיוחד״?",cre:"מה אם הרואים-הכל הם אלה שמפספסים משהו? מה אם צבע הוא לא הדרך היחידה לראות?",emo:"מבוכה מטעות, חשש מסכנה. מה ייתן ביטחון בלי להזכיר כל הזמן את החיסרון?"}},
 
@@ -609,12 +757,29 @@ links:[
 {t:"Thermochromic materials – D&T A-level notes",u:"https://design-and-technology-a-level.readthedocs.io/en/latest/Materials/Smart%20and%20Modern%20Materials/thermochromicmaterials/",p:"d2",k:"חומר",lang:"EN",s:"סיכום לימודי על חומרים ״חכמים״ תרמוכרומיים בעיצוב מוצר: תכונות, יתרונות ומגבלות.",use:"טבלת חומרים."},
 {t:"US6865815B1 – Safety utensils for infants (Google Patents)",u:"https://patents.google.com/patent/US6865815",p:"d2",k:"פטנט",lang:"EN",s:"פטנט על כלי אוכל לתינוקות שמחווים טמפרטורה. דוגמה לקריאת פטנט.",use:"הביבליוגרפיה דורשת פטנטים. זה המקום להתחיל."},
 {t:"Thermography",u:"https://en.wikipedia.org/wiki/Thermography",p:"d2",k:"STEM",lang:"EN",s:"צילום תרמי: איך מצלמה ״רואה״ חום בקרינת אינפרא-אדום.",use:"מחקר טכנולוגי: חישה מרחוק."},
-{t:"Thermoelectric effect (Peltier)",u:"https://en.wikipedia.org/wiki/Thermoelectric_effect",p:"d2",k:"STEM",lang:"EN",s:"רכיבים שמייצרים חשמל מהפרש טמפרטורות, או מחממים ומקררים בעזרת חשמל.",use:"מחקר מנגנונים."}
+{t:"Thermoelectric effect (Peltier)",u:"https://en.wikipedia.org/wiki/Thermoelectric_effect",p:"d2",k:"STEM",lang:"EN",s:"רכיבים שמייצרים חשמל מהפרש טמפרטורות, או מחממים ומקררים בעזרת חשמל.",use:"מחקר מנגנונים."},
+{t:"תסמונת חוסר מולד של תחושת הכאב (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%AA%D7%A1%D7%9E%D7%95%D7%A0%D7%AA_%D7%97%D7%95%D7%A1%D7%A8_%D7%9E%D7%95%D7%9C%D7%93_%D7%A9%D7%9C_%D7%AA%D7%97%D7%95%D7%A9%D7%AA_%D7%94%D7%9B%D7%90%D7%91",p:"d1",k:"רקע",lang:"HE",s:"ערך על מחלה נדירה שבה אדם לא מרגיש כאב, ומה זה אומר בחיי היומיום.",use:"להבין את הסכנות: כוויות ופציעות שלא מרגישים."},
+{t:"CIPA: היבטים קליניים וגנטיים (הרפואה, ההסתדרות הרפואית)",u:"https://www.ima.org.il/medicinesite/Article.aspx?NewspaperArticleId=1032",p:"d2",k:"מחקר ישראלי",lang:"HE",s:"מאמר של רופאים מסורוקה ומאוניברסיטת בן-גוריון על ילדים עם CIPA בדרום הארץ.",use:"מחקר ישראלי: אילו פציעות נפוצות, ובאיזה גיל?"},
+{t:"פרס נובל לרפואה 2021 למגלי קולטנים לטמפרטורה ומגע (ynet)",u:"https://www.ynet.co.il/health/article/bk8ml11uvy",p:"d2",k:"STEM",lang:"HE",s:"הגילוי של הקולטנים שמאפשרים לנו להרגיש חום, קור, מגע וכאב.",use:"פרק ה-STEM: מה קורה כשהקולטן לא עובד?"},
+{t:"כף רגל סוכרתית: מידע למניעה (הדסה)",u:"https://he.hadassah.org.il/patient-information/prevent-development-of-the-is-ease-new-heb-patient-info/",p:"d1",k:"מדריך",lang:"HE",s:"דף הסבר למטופלים על פגיעה בתחושה ברגליים אצל חולי סוכרת, ואיך נמנעים מפצעים.",use:"קהל יעד נוסף ושכיח: אנשים עם נוירופתיה סוכרתית."},
+{t:"החוש השישי. והשביעי. והשמיני. (מכון דוידסון)",u:"https://davidson.org.il/read-experience/askexpert/%D7%94%D7%97%D7%95%D7%A9-%D7%94%D7%A9%D7%99%D7%A9%D7%99-%D7%95%D7%94%D7%A9%D7%91%D7%99%D7%A2%D7%99-%D7%95%D7%94%D7%A9%D7%9E%D7%99%D7%A0%D7%99/",p:"d2",k:"STEM",lang:"HE",s:"מדעני מוח מסבירים שיש לנו הרבה יותר מחמישה חושים, ביניהם חוש החום וחוש הכאב.",use:"מושג מפתח: חום וכאב הם חושים נפרדים מהמגע."}
 ],
 intel:{app:"מתי בדיוק נוגעים בדבר החם? באיזו יד, באיזו תנוחה, כמה מהר? מה קורה שנייה לפני?",cog:"איך המשתמש יידע שמשהו חם, כמה חם, ומתי זה כבר בטוח? מה קורה כשהוא עייף או ממהר?",soc:"האם זה נראה כמו ציוד רפואי? מה ההורים, המטפלים והחברים מבינים מזה?",cre:"מה אם במקום הגוף, החפצים הם שמרגישים? מה אם החום הוא מקור של משחק ולא של פחד?",emo:"חרדת ההורים מול רצון הילד לעצמאות. איזו תחושה צריכה להחליף את הפחד?"}}
 ];
 
+// Six Thinking Hats (Edward de Bono) for choosing a direction in D4. Each hat keeps its real colour (the one place on the site with red, by the teacher's choice).
+const HATS=[
+ {t:"הכובע הלבן: עובדות",c:"#ffffff",q:"מה אנחנו יודעות בוודאות על כל כיוון, מהמחקר ומהמשתמשים שלנו? ומה עוד חסר לנו לבדוק?"},
+ {t:"הכובע האדום: רגש",c:"#d7261e",q:"מה המשתמש ירגיש בפעם הראשונה שיפגוש את המוצר? ומה התחושה שלכן כלפי כל כיוון, בלי לנמק?"},
+ {t:"הכובע השחור: זהירות",c:"#111111",q:"מה יכול להשתבש? איפה המוצר עלול להיכשל, להציק, להביך או לסכן את המשתמש?"},
+ {t:"הכובע הצהוב: תועלת",c:"#f6c90e",q:"מה הדבר הכי טוב שכל כיוון נותן למשתמש? למה זה ישנה לו משהו ביום-יום?"},
+ {t:"הכובע הירוק: יצירתיות",c:"#2e9b4e",q:"איך אפשר לשפר את הכיוון, לחבר בין שני כיוונים, או לפתור את מה שעלה בכובע הזהירות?"},
+ {t:"הכובע הכחול: ניהול",c:"#1f5fbf",q:"מה למדנו מכל הכובעים? איזה כיוון בוחרות, ומה הבדיקה הבאה עם משתמש?"}];
+const hatIcon=c=>`<svg viewBox="0 0 44 36" aria-hidden="true"><ellipse cx="22" cy="29" rx="20" ry="5" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 29V9q0-5 11-5t11 5v20" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 22h22" stroke="var(--fg)" stroke-width="1.5" opacity=".55"/></svg>`;
+const WAND = '<svg class="wand" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5 27 L19 13" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M23 3 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z" fill="#f6ad0c"/><path d="M12 5 l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#4bc3c0"/><path d="M27 17 l.8 2 2 .8 -2 .8 -.8 2 -.8 -2 -2 -.8 2 -.8z" fill="#f18215"/></svg>';
 const SENSES = {hear:{name:"שמיעה",color:"var(--orange)"},see:{name:"ראייה",color:"var(--teal)"},touch:{name:"מגע וטמפרטורה",color:"var(--red)"}};
+const SENSE_ICON = {"see":"<path d=\"M9 25.5 Q24 12 39 25.5 Q24 39 9 25.5Z\" fill=\"#fff\"/><circle cx=\"24\" cy=\"25.5\" r=\"6.2\" fill=\"C\"/><circle cx=\"24\" cy=\"25.5\" r=\"2.4\" fill=\"#fff\"/><path d=\"M11 17.5 Q24 7.5 37 17.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>","hear":"<path d=\"M24.5 9.5 C33 9.5 37 16 35.5 22.5 C34.6 26.6 31 28 30 32 C29 36.8 26 39.5 21.8 38.5 C16.5 37.2 13.5 31.5 13.5 24 C13.5 15 18 9.5 24.5 9.5Z\" fill=\"#fff\"/><path d=\"M19.5 22 C19.5 16.5 23 14.5 26.5 15 C30.5 15.6 31.5 20 29.4 22.7 C27.8 24.7 25.4 24.6 24.6 27.4 C24 29.6 25.4 31 26.6 31.2\" fill=\"none\" stroke=\"C\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>","touch":"<g fill=\"#fff\"><rect x=\"15.5\" y=\"22\" width=\"16\" height=\"16.5\" rx=\"6\"/><rect x=\"15.5\" y=\"12.5\" width=\"3.8\" height=\"15\" rx=\"1.9\"/><rect x=\"20\" y=\"9.5\" width=\"3.8\" height=\"17\" rx=\"1.9\"/><rect x=\"24.5\" y=\"10.5\" width=\"3.8\" height=\"16\" rx=\"1.9\"/><rect x=\"29\" y=\"13.5\" width=\"3.6\" height=\"14\" rx=\"1.8\"/><rect x=\"31\" y=\"21\" width=\"3.8\" height=\"12\" rx=\"1.9\" transform=\"rotate(38 33 27)\"/></g>"};
+const sicon = (k,px=34) => SENSE_ICON[k]?`<svg class="sicon" viewBox="0 0 48 48" width="${px}" height="${px}" aria-hidden="true" focusable="false"><rect width="48" height="48" fill="${SENSES[k].color}"/>${SENSE_ICON[k].replace(/"C"/g,`"${SENSES[k].color}"`)}</svg>`:"";
 
 const GENERAL = [
 {t:"עזרי טרזי (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%A2%D7%96%D7%A8%D7%99_%D7%98%D7%A8%D7%96%D7%99",p:"d1",k:"שיטה",lang:"HE",s:"מי הוא פרופ׳ עזרי טרזי, מעצב ישראלי ופיתח את שיטת ה-7D."},
@@ -728,11 +893,12 @@ const store = {
   get(k,d){try{const v=localStorage.getItem("hachush:"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("hachush:"+k,JSON.stringify(v))}catch(e){}}
 };
+const BOT = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 26" aria-hidden="true" focusable="false" xmlns:c2pa="http://c2pa.org/manifest"><path transform="translate(15 17) rotate(-62)" d="M0 0 C -1 -5.6 -7 -9.8 -3.5 -14 C 1.4 -16.5 7 -11.9 3.9 -7.7 C 2.1 -4.2 1 -1.7 0 0Z" fill="#ef8d00"/><path transform="translate(45 17) rotate(62) scale(-1 1)" d="M0 0 C -1 -5.6 -7 -9.8 -3.5 -14 C 1.4 -16.5 7 -11.9 3.9 -7.7 C 2.1 -4.2 1 -1.7 0 0Z" fill="#f3a4a6"/><rect x="13.0" y="0.0" width="34" height="26" rx="11.8" fill="#1cbec1"/><rect x="17.0" y="4.0" width="26" height="18" rx="9.0" fill="#085269"/><ellipse cx="24" cy="13" rx="2.9" ry="3.6" fill="#baebec"/><ellipse cx="36" cy="13" rx="2.9" ry="3.6" fill="#baebec"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozODFmMTJiNS01YTFkLTRhZDUtYjA4Ni1lMWJmYTMyMWM3NjIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHWPyD6ID7EpY3prAhJYu3QAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMjg2N2ZkYi04ZWRjLTRjMDctYjJhNy1iZjY5Nzc0NTk0ZmVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo+aM6y1QF8La1InJBsO2gggAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggQtclWz4Q/d1KxytuPU5+BIIQbNcHNuBL/3MNDOfgoTCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaClVJ5CLTmuIS5VueE5mNPMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFY2DP96yAEPW515K6RdSv3AX/AWbAh35xjbTJL+7aFuZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQLeZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM4MWYxMmI1LTVhMWQtNGFkNS1iMDg2LWUxYmZhMzIxYzc2Mi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIzZWFlMGYwLWVlYjgtNGZlYy1hNmU4LWU3ZDhhNDM1OWVjYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBC1yVbPhD93UrHK249Tn4EghBs1wc24Ev/cw0M5+ChMKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+cHwJgLc4yt+zH0bJFU1UKWzNd4lnFlvePXzuzHzw1qiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggE32IDS6MuNJWYpD8wopj7OXUEEVTte4tvWrITlZRiqJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQC/LGjR2S9j3bkiBV9dp1dsKULH7jfp7lZzoETXnAActbKbw5vUQcnmkG260aNHeJpNyflkkSj486dqMAbUplRA=</c2pa:manifest></metadata></svg>';
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function nav(active){
   const n=document.getElementById("nav");
-  n.innerHTML = `<a href="#home" ${active==="home"?'aria-current="page"':""}>כל הנושאים</a><a href="#gallery" ${active==="gallery"?'aria-current="page"':""} style="background:var(--yellow);color:#1d3a4b;border-color:var(--yellow)">גלריית השראה</a><a href="#tik" ${active==="tik"?'aria-current="page"':""} style="background:var(--navy);color:#fff;border-color:var(--navy)">מלווה לתיק</a><a href="#habits" ${active==="habits"?'aria-current="page"':""} style="background:var(--soft)">שבעה הרגלים</a>` +
+  n.innerHTML = `<a href="#home" ${active==="home"?'aria-current="page"':""}>כל הנושאים</a><a href="#gallery" ${active==="gallery"?'aria-current="page"':""} style="background:var(--yellow);color:#1d3a4b;border-color:var(--yellow)">גלריית השראה</a><a href="#tik" ${active==="tik"?'aria-current="page"':""} style="background:var(--navy);color:#fff;border-color:var(--navy)">הדרכה</a>` +
     PROJECTS.map(p=>`<a href="#${p.id}" ${active===p.id?'aria-current="page"':""} style="border-bottom-color:${SENSES[p.sense].color}">${esc(p.title)}</a>`).join("");
 }
 
@@ -744,8 +910,8 @@ function linkList(links, id){
     <button type="button" data-f="d2" aria-pressed="false">זריעה D2</button>
   </div></div>
   <ol class="links" id="links-${id}">` + links.map(l=>`<li data-p="${l.p}"><div>
-    <a class="t" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>
-    <div class="tags"><span class="tag ${l.p}">${l.p==="d1"?"חריש":"זריעה"}</span><span class="tag kind">${esc(l.k)}</span><span class="tag kind">${l.lang}</span></div>
+    <span class="lng ${l.lang==="HE"?"he":"en"}" title="${l.lang==="HE"?"מקור בעברית":"מקור באנגלית"}" aria-label="${l.lang==="HE"?"בעברית":"באנגלית"}">${l.lang==="HE"?"א":"A"}</span><a class="t" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>
+    <div class="tags"><span class="tag ${l.p}">${l.p==="d1"?"חריש":"זריעה"}</span><span class="tag kind">${esc(l.k)}</span></div>
     <p>${esc(l.s)}</p>${l.use?`<p class="use"><b>איך להשתמש:</b> ${esc(l.use)}</p>`:""}
   </div></li>`).join("") + `</ol>`;
 }
@@ -754,28 +920,15 @@ function home(){
   nav("home");
   const groups = Object.keys(SENSES).map(s=>{
     const ps = PROJECTS.filter(p=>p.sense===s);
-    return `<div class="sense"><h3><span class="sw" style="background:${SENSES[s].color}"></span>${SENSES[s].name} <span class="note">· ${ps.length} פרויקטים</span></h3>
+    return `<div class="sense"><h3>${sicon(s)}${SENSES[s].name} <span class="note">· ${ps.length} פרויקטים</span></h3>
     <div class="cards">${ps.map(p=>`<a class="card" href="#${p.id}" style="border-top:6px solid ${SENSES[s].color}">
       <span class="k">${esc(p.who)}</span><span class="h">${esc(p.title)}</span>
       <span class="c">${esc(p.contrast[0])} ⟷ ${esc(p.contrast[1])}</span></a>`).join("")}</div></div>`;
   }).join("");
-  return `<section class="hero">
-    <div><h2>מה קורה כשחוש אחד <mark>חסר</mark>?</h2>
-    <p class="lead">לכל אחד משלושה-עשר הנושאים יש כאן עמוד משלו: שאלות לשלב החריש, משימות מחקר לשלב הזריעה, ולפחות 10 מקורות עם תקציר והסבר איך להשתמש בכל אחד. בשלבי הנביטה וההנצה תמצאו רק שאלות. את התשובות תמצאו בעצמכן.</p></div>
-    <div class="qbox"><h3>לפני שפותחות תוכנות עיצוב או דפי סקיצות</h3><p>התעמקו במקורות השונים כאן ואספו השראה רלוונטית לקובץ המחקר האישי שלכן.</p></div>
-  </section>
-  <div class="phases" aria-label="שלבי 7D בתיק">
-    <div class="ph d1"><div class="n">D1</div><div class="t">חריש</div><small>מפת חשיבה, תיאור הבעיה והגדרתה</small></div>
-    <div class="ph d2"><div class="n">D2</div><div class="t">זריעה</div><small>מחקר משתמשים, שוק ו-STEM</small></div>
-    <div class="ph d3"><div class="n">D3</div><div class="t">נביטה</div><small>כאן: רק שאלות דרך 5 האינטליגנציות</small></div>
-    <div class="ph d4"><div class="n">D4</div><div class="t">הנצה</div><small>כאן: רק שאלות. הקונספט שלכן.</small></div>
-    <div class="ph d5"><div class="n">D5</div><div class="t">פריחה</div><small>CMF, שרטוטים, מיתוג</small></div>
-  </div>
-  <a class="tikcta" href="#tik"><b>מלווה לתיק התהליך</b><span>מה חייב להופיע במצגת בכל פרק, משימות שמחברות בין האתר, כלי הבינה והמצגת, ובדיקת מוכנות לייצוא PDF ←</span></a>
-  <a class="tikcta" href="#habits" style="background:var(--soft);color:var(--fg);border:2px solid var(--fg)"><b style="color:var(--fg)">שבעה הרגלים לתיק</b><span>לא רק מה עשיתן, איך החלטתן: יומן הכרעות, שני מרואיינים, אישור לשימוש במידע, קרדיטים ושאלות הכנות ←</span></a>
-  <h2 class="sec">הנושאים, לפי החוש החסר</h2>
+  return `<h2 class="sec" style="margin-top:8px">הנושאים, לפי החוש החסר</h2>
   <p class="sec-sub">בחרו את הנושא שלכן. כדאי להציץ גם בנושאים של הקבוצות האחרות באותו חוש; הרבה מקורות משותפים.</p>
   <div class="senses">${groups}</div>
+  <a class="tikcta" href="#tik" style="margin-top:36px"><b>הדרכה: מלווה לתיק התהליך</b><span>חמשת השלבים, מה חייב להופיע במצגת בכל פרק, שבעה הרגלים לתיק, הכוכב שלי ובדיקת מוכנות לייצוא PDF ←</span></a>
   <h2 class="sec">חמש האינטליגנציות של עזרי טרזי</h2>
   <p class="sec-sub">בכל עמוד נושא תמצאו שאלה אחת לכל אינטליגנציה, לשלבי הנביטה וההנצה. השתמשו בהן כדי לבדוק כל אחד מהרעיונות שלכן (לפחות 10).</p>
   <p style="margin-top:28px"><a class="btn" href="#gallery" style="text-decoration:none;display:inline-block">לגלריית ההשראה: ${GALLERY.length} מוצרים שמחליפים חוש ←</a></p>
@@ -791,6 +944,12 @@ function project(p){
   const cq = store.get("cq-"+p.id,{v:"",x:"",w:"",c:""});
   const done = store.get("tools-"+p.id,{});
   const legsNames=["קהל יעד","נושא וכאב","אילוץ סביבתי / זמני"];
+  const taskBlock=id=>{const c=TIK.find(x=>x.id===id); if(!c||!c.task) return ""; const pr=c.prompt.split("[הנושא]").join(p.title);
+    return `<div class="mix"><span class="k">משימה משולבת: אתר · בינה · מצגת</span><h3>${esc(c.task.h)}</h3><ol>${c.task.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+      <p class="trace"><b>מה רואים בתיק:</b> ${esc(c.task.trace)}</p></div>
+    <div class="prm"><h4>פרומפט רשות לכלי הבינה</h4><p class="note">רשות. אם את רוצה עזרה מכלי הבינה, העתיקי את זה, והוא ישאל אותך שאלות במקום לענות. את מה שבסוגריים המרובעים משלימות בעצמכן.</p><blockquote id="pr-${c.id}">${esc(pr)}</blockquote>
+      <div class="row"><button class="btn" type="button" data-copy="pr-${c.id}">העתקה</button><span class="note" data-msg="pr-${c.id}"></span></div></div>`;};
+  const toTik=id=>`<p><a class="totik" href="#tik/${id}">מה נכנס לתיק בשלב הזה ←</a></p>`;
   return `<div class="crumb"><a href="#home">כל הנושאים</a> · ${SENSES[p.sense].name}</div>
   <h2 class="ptitle">${esc(p.title)}</h2>
   <div class="pmeta"><span class="chip">${esc(p.who)}</span><span class="chip">${p.links.length} מקורות</span></div>
@@ -798,7 +957,7 @@ function project(p){
 
   <section class="stage d1" id="d1-${p.id}"><aside><div class="n">D1</div><div class="t">חריש</div><small>תשתית ומכוון עיצוב · 1–2 עמודים</small></aside><div>
     <div><h3>מה לא עובד כרגע?</h3><ul class="q">${p.d1.pain.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>
-    <div><h3>בסיס שלוש הרגליים</h3><p class="note" style="margin-bottom:8px">אפשרויות לבחירה. בחרו אחת מכל רגל, ודייקו.</p>
+    <div><h3>בסיס שלוש הרגליים</h3><div class="sug">${BOT}<p class="note">אפשרויות לבחירה. בחרו אחת מכל רגל, ודייקו.</p></div>
       <div class="legs">${p.d1.legs.map((l,i)=>`<div class="leg"><b>${legsNames[i]}</b><p>${esc(l)}</p></div>`).join("")}</div></div>
     <div class="builder"><h3>בונה שאלת המחקר</h3><p class="note">התבנית של שקף 7 במצגת. מה שתכתבו נשמר רק בדפדפן שלכן.</p>
       <div class="grid">
@@ -812,29 +971,51 @@ function project(p){
       <p class="note" style="margin-top:8px">שמרו גם את הגרסה הראשונה. בתיק היא תעמוד ליד הסופית.</p>
     </div>
     <div><h3>גבולות גזרה</h3><p>${esc(p.d1.bound)}</p></div>
+    ${taskBlock("t1")}
+    ${toTik("t1")}
   </div></section>
 
   <section class="stage d2" id="d2-${p.id}"><aside><div class="n">D2</div><div class="t">זריעה</div><small>מחקר עיצוב מבוסס STEM · 4–6 עמודים</small></aside><div>
-    <div><h3>שלושת כלי המחקר</h3><p class="note" style="margin-bottom:8px">אלה הצעות שלי, נקודת פתיחה לחשיבה בלבד. המחקר שלכן יכול להיראות אחרת לגמרי: אנשים אחרים, מוצרים אחרים, שאלות אחרות. מה שמחייב הוא מה שמופיע במצגת. סמנו מה מתאים לכן.</p>
+    <div><h3>שלושת כלי המחקר</h3><div class="sug">${BOT}<p class="note">אלה הצעות שלי, נקודת פתיחה לחשיבה בלבד. המחקר שלכן יכול להיראות אחרת לגמרי: אנשים אחרים, מוצרים אחרים, שאלות אחרות. מה שמחייב הוא מה שמופיע במצגת. סמנו מה מתאים לכן.</p></div>
     <div class="tools">
       ${[["persona","מחקר משתמשים משתף",p.d2.persona],["bench","מחקר שוק: מה למפות",p.d2.bench],["stem","מחקר טכנולוגי-חומרי (STEM)",p.d2.stem]].map(([k,n,arr])=>`
-      <div class="tool"><h4><input type="checkbox" id="tool-${p.id}-${k}" data-tool="${k}" ${done[k]?"checked":""}><label for="tool-${p.id}-${k}">${n}</label></h4><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}${k==="persona"?"<li><b>לפחות שני אנשים, מסוגים שונים.</b></li>":""}</ul></div>`).join("")}
+      <div class="tool"><h4><input type="checkbox" id="tool-${p.id}-${k}" data-tool="${k}" ${done[k]?"checked":""}><label for="tool-${p.id}-${k}">${n}</label></h4><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join("")}${k==="persona"?"<li><b>קודם ראיון דמה מול כלי הבינה, ואז לפחות שני ראיונות אמיתיים, עם אנשים מסוגים שונים.</b></li>":""}</ul></div>`).join("")}
     </div></div>
     <div><h3>עמוד התובנות (חובה)</h3><p>לכל מקור שבחרתן: <b>מה בדקנו ← מה גילינו ← מה המסקנה העיצובית?</b> ובסוף, 2–3 ״הזדמנויות לפעולה״.</p></div>
     <div>${linkList(p.links,p.id)}</div>
+    ${taskBlock("t2")}
+    ${toTik("t2")}
   </div></section>
 
-  <section class="stage d34" id="d34-${p.id}"><aside><div class="n">D3·D4</div><div class="t">נביטה והנצה</div><small>רעיונאות, סינון ומודלים</small></aside><div>
-    <div class="nosol"><b>כאן אין פתרונות.</b>רק שאלות. כל אחד מהרעיונות שלכן (לפחות 10) צריך לעבור דרך חמש השאלות האלה.</div>
+  <section class="stage d3" id="d3-${p.id}"><aside><div class="n">D3</div><div class="t">נביטה</div><small>רעיונאות: לפחות 10 רעיונות</small></aside><div>
+    <div class="nosol"><b>עכשיו לרעיונות</b>לפחות 10 רעיונות משלכן. חמש השאלות כאן כדי לעזור לפתוח כיוונים, ולא כל רעיון חייב לענות על כולן.</div>
     <div class="iq">${INTEL.map((i,n)=>`<details ${n===0?"open":""}><summary>${i.n}</summary><div><p class="def">${i.d}</p><p>${esc(p.intel[i.k])}</p></div></details>`).join("")}</div>
+    ${taskBlock("t3")}
+    ${toTik("t3")}
+  </div></section>
+
+  <section class="stage d4" id="d4-${p.id}"><aside><div class="n">D4</div><div class="t">הנצה</div><small>סינון, בחירת כיוון ומודלים</small></aside><div>
     <div><h4>שאלות לסינון (מטריצת ההחלטה)</h4><ul class="q">
       <li>איזה רעיון עונה הכי מדויק על הכאב שהגדרתן בחריש, ולא על כאב אחר?</li>
       <li>מה תלמדו ממודל מקרטון בקנה מידה 1:1 שלא תלמדו מסקיצה?</li>
       <li>מה אמר המשתמש כשנגע במודל? מה הפתיע אותו?</li>
       <li>האם הוא הבין מה לעשות בשלוש השניות הראשונות?</li></ul></div>
+    <details class="hats"><summary>כלי אפשרי לבחירת כיוון: ששת הכובעים</summary><div>
+      <p class="def">שיטת ״ששת כובעי החשיבה״ של אדוארד דה בונו. זו הצעה, לא חובה. בחרו 2–3 רעיונות מובילים מהנביטה, ו״חבשו״ עליהם כל כובע בתורו. מה שעולה יעזור לכן לנמק את בחירת הכיוון בשקף 22.</p>
+      <div class="hatgrid">${HATS.map(h=>`<div class="hat">${hatIcon(h.c)}<div><h5>${h.t}</h5><p>${h.q}</p></div></div>`).join("")}</div>
+      <div class="hatdoc"><h5>איך מתעדים בתיק</h5><ol><li>בשקף 22, טבלה קטנה: הרעיונות בעמודות, הכובעים בשורות, ובכל תא משפט אחד שלכן.</li><li>מתחת לטבלה: איזה כובע הכי השפיע על הבחירה, ולמה.</li><li>אם כובע שינה החלטה, רושמות שורה ביומן ההכרעות, לפי האש״ף.</li><li>אם נעזרתן בכלי הבינה כדי ״לחבוש״ כובע, מסמנות את התשובות שלו בכתום.</li></ol></div>
+    </div></details>
+    ${taskBlock("t4")}
+    ${toTik("t4")}
   </div></section>
 
-  <a class="tikcta" href="#tik" style="margin-top:40px"><b>מה מכל זה נכנס לתיק?</b><span>למלווה לתיק התהליך: רשימת בדיקה, משימות משולבות ופרומפטים לכל פרק ←</span></a>
+  <section class="stage d5" id="d5-${p.id}"><aside><div class="n">D5</div><div class="t">פריחה וסיכום</div><small>פרזנטציה, רפלקציה ויומן</small></aside><div>
+    ${taskBlock("t5")}
+    ${taskBlock("t6")}
+    ${toTik("t5")}
+  </div></section>
+
+  <a class="tikcta" href="#tik" style="margin-top:40px"><b>הדרכה: מה נכנס לתיק</b><span>רשימת בדיקה לכל שקף, כללים, שבעה הרגלים, הכוכב שלי וייצוא ל-PDF ←</span></a>
   <div class="pager"><a href="#${prev.id}">→ ${esc(prev.title)}</a><a href="#${next.id}">${esc(next.title)} ←</a></div>`;
 }
 
@@ -860,6 +1041,10 @@ function wire(p){
     const msg=document.getElementById("cq-msg");
     navigator.clipboard.writeText(txt).then(()=>msg.textContent="הועתק").catch(()=>{const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="מסומן. אפשר להעתיק ידנית.";});
   });
+  document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+    const el=document.getElementById(b.dataset.copy), msg=document.querySelector(`[data-msg="${b.dataset.copy}"]`);
+    navigator.clipboard.writeText(el.textContent).then(()=>msg.textContent="הועתק").catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="מסומן. אפשר להעתיק ידנית.";});
+  }));
   document.querySelectorAll("[data-tool]").forEach(c=>c.addEventListener("change",()=>{
     const d=store.get("tools-"+p.id,{}); d[c.dataset.tool]=c.checked; store.set("tools-"+p.id,d);
   }));
@@ -876,20 +1061,20 @@ const TIK = [
  prompt:"אני בשלב החריש בפרויקט עיצוב מוצר בנושא [הנושא]. אלה התשובות שלי לשאלות ״מה מציק?״ ו״מה מלהיב?״: [התשובות]. אל תציע פתרונות ואל תשכתב את מה שכתבתי. שאל אותי שתי שאלות המשך שיעזרו לי להבין את הבעיה לעומק.",
  rub:[["מפת חשיבה עשירה וידנית",4],["תיאור הבעיה ושלושה מקורות עם מסקנות אישיות",6],["הגדרת בעיה מעמיקה",5]]},
 {id:"t2",n:"D2",t:"זריעה",bg:"var(--d2)",ink:"#0f3442",pages:"שקפים 7 עד 19",
- must:[["שקף 7","שאלת המחקר: כיצד נוכל ל… עבור… ובכך…? הגרסה הראשונה נשארת ליד הסופית, עם משפט: מה גרם לשינוי"],["שקף 8","פרסונה: שם, גיל, מאפיינים, מצב מצוי ורצוי, תמונה, ומטרות ושאלות לחקר המשתמשים"],["שקף 9","מסע לקוחה בשלוש סצנות: פתיחה, בעיה, פתרון"],["שקפים 10 עד 15","שיטת מחקר אחת: ראיון, סקר או תצפית, עם שני אנשים לפחות מקהל היעד, ועדיף מסוגים שונים: מי שמשתמש, ומי שנמצא סביבו ומושפע (הורה, מורה, חבר, מטפלת). בפרק רק מסקנות וציטוטים, והחומר המלא בנספחים"],["שקף 28","אישור המרואיינים לשימוש במידע, רשום בנספחים ליד הראיון"],["שקף 16","מחקר טרנדים: 6 שורות של קישור, מה יש בו, איך זה רלוונטי לי, ומכאן למדתי או החלטתי"],["שקף 17","דף השראה חזותי"],["שקף 18","סיכום לקראת עשייה: במה אתמקד, מסר, נימוק, מה ירגישו, אווירה"],["שקף 19","סיכום שפה עיצובית"]],
+ must:[["שקף 7","שאלת המחקר: כיצד נוכל ל… עבור… ובכך…? הגרסה הראשונה נשארת ליד הסופית, עם משפט: מה גרם לשינוי"],["שקף 8","פרסונה: שם, גיל, מאפיינים, מצב מצוי ורצוי, תמונה, ומטרות ושאלות לחקר המשתמשים"],["שקף 9","מסע לקוחה בשלוש סצנות: פתיחה, בעיה, פתרון"],["שקפים 10 עד 15","שיטת מחקר אחת: ראיון, סקר או תצפית. בראיון: קודם ראיון דמה מול כלי הבינה, ואז שני ראיונות אמיתיים לפחות עם אנשים מקהל היעד, ועדיף מסוגים שונים: מי שמשתמש, ומי שנמצא סביבו ומושפע (הורה, מורה, חבר, מטפלת). בפרק רק מסקנות וציטוטים, והחומר המלא בנספחים"],["שקף 28","אישור המרואיינים לשימוש במידע, רשום בנספחים ליד הראיון"],["שקף 16","מחקר טרנדים: 6 שורות של קישור, מה יש בו, איך זה רלוונטי לי, ומכאן למדתי או החלטתי"],["שקף 17","דף השראה חזותי"],["שקף 18","סיכום לקראת עשייה: במה אתמקד, מסר, נימוק, מה ירגישו, אווירה"],["שקף 19","סיכום שפה עיצובית"]],
  consent:{h:"אישור המרואיינים לשימוש במידע",p:"לפני כל ראיון או תצפית מבקשות אישור על שלושה דברים: להקליט, לצטט, ולצלם. רושמות את האישור בנספחים (שקף 28) ליד הראיון. לפני שמדביקות משהו לכלי בינה, מורידות שמות, כתובות ופרטים שאפשר לזהות מהם מישהו."},
  task:{h:"שש שורות: ארבע מהאתר ושתיים משלכן",steps:["לשקף 7: בנו את שאלת המחקר בבונה שבעמוד הנושא, ובקשו מכלי הבינה לבקר אותה בלי לשכתב. את הגרסה הסופית אתן מנסחות, והראשונה נשארת לידה.","לשקף 16: בחרו ארבעה מקורות מעמוד הנושא או מגלריית ההשראה, והוסיפו שניים שמצאתן בעצמכן. אלה לא מהאתר ולא מבינה.","בעמודה ״איך רלוונטי לי״, כתבו את שם הפרסונה משקף 8. ככה ברור שהמקור נבחר בשבילה.","לשקפים 10 עד 15: כתבו לבד את שאלות הראיון או הסקר, ובקשו מכלי הבינה לבדוק אותן (הפרומפט למטה)."],trace:"שש שורות בשקף 16, כל אחת עם ״מכאן למדתי״ במילים שלכן. שתי השורות שמצאתן לבד מסומנות ״מצאתי בעצמי״."},
  prompt:"אני מתכננת [ראיון / סקר / תצפית] עם [מי, בלי שמות ופרטים מזהים] לפרויקט עיצוב מוצר בנושא [הנושא]. אלה השאלות שכתבתי: [השאלות]. אל תכתוב שאלות חדשות במקומן. אמור אילו מהשאלות שלי מכוונות לתשובה מסוימת או סגורות מדי, ושאל אותי מה אני הכי רוצה לגלות.",
- warn:"הפרסונה, הציטוטים, תשובות הסקר והתצפית מגיעים רק מאנשים אמיתיים. פרסונה שבינה המציאה אינה מחקר.",
- rub:[["שאלת מחקר מדויקת בתבנית, עם הגרסה הראשונה",4],["פרסונה ומסע לקוחה שמבוססים על המחקר",7],["שיטת מחקר: מסקנות וציטוטים אמיתיים (שני אנשים לפחות)",8],["מחקר טרנדים: 6 שורות עם מסקנות",6],["השראה חזותית, סיכום לקראת עשייה ושפה עיצובית",5]]},
+ warn:"הציטוטים, תשובות הסקר והתצפית מגיעים רק מאנשים אמיתיים. הפרסונה נבנית מתוך המחקר. פרסונה בלי חקר היא סתם דמות.",
+ rub:[["שאלת מחקר מדויקת בתבנית, עם הגרסה הראשונה",4],["פרסונה ומסע לקוחה שמבוססים על המחקר",7],["שיטת מחקר: מסקנות וציטוטים אמיתיים (שני ראיונות אמיתיים לפחות)",8],["מחקר טרנדים: 6 שורות עם מסקנות",6],["השראה חזותית, סיכום לקראת עשייה ושפה עיצובית",5]]},
 {id:"t3",n:"D3",t:"נביטה",bg:"var(--d3)",ink:"#1d3a4b",pages:"שקפים 20 ו-21",nosol:true,
  must:[["שקף 20","לפחות 10 רעיונות וסקיצות מגוונים, כל אחד עם הסבר"],["שקף 20","לכל רעיון: יתרונות וחסרונות"],["שקף 20","התנסות בחומרים, מתועדת בצילום"],["שקף 20","כל הסקיצות מתועדות, גם אלה שנפסלו, עם הסיבה"],["שקף 21","בחינת הרעיונות דרך ארגז הכלים לנביטה: חמש האינטליגנציות ו-STEAM"]],
  task:{h:"הרעיונות שלכן, השאלות של הבינה",steps:["כבו מסכים. שימו טיימר ל-10 דקות ושרטטו ביד כמה שיותר רעיונות. אחר כך עוד סבב. רשמו את זה ביומן ההכרעות כבחירה בלי בינה, עם נימוק.","בחרו חמישה רעיונות. לכל אחד, בקשו מכלי הבינה שאלה אחת לפי אחת האינטליגנציות (הפרומפט למטה). בשלב הזה הבינה לא מציעה רעיונות.","מהתשובות שלכן כותבות את היתרונות והחסרונות בשקף 20.","אם השתמשתן בהדמיה שבינה יצרה, היא מסומנת ומונחת ליד הסקיצה שלכן."],trace:"עמודי הסקיצות מצולמים בשקף 20, ושאלות הבינה בגופן קטן לידם."},
  prompt:"אני בשלב רעיונאות בפרויקט עיצוב מוצר בנושא [הנושא]. אסור לך להציע רעיונות, פתרונות או דוגמאות למוצרים. זה הרעיון שלי במשפט: [הרעיון]. שאל אותי שאלה אחת בלבד מנקודת המבט של האינטליגנציה ה[יישומית / קוגניטיבית / חברתית / יצירתית / רגשית] של עזרי טרזי, וחכה לתשובה שלי.",
  rub:[["לפחות 10 רעיונות שונים באמת",6],["יתרונות, חסרונות וחמש האינטליגנציות",5],["התנסות בחומרים",4]]},
 {id:"t4",n:"D4",t:"הנצה",bg:"var(--red)",ink:"#fff",pages:"שקפים 22 עד 24",nosol:true,
- must:[["שקף 22","בחירת כיוון אחד מהנביטה ופיתוחו, עם נימוק"],["שקף 22","מודל מהיר שנבדק בידיים של משתמש אמיתי: המודל לפני המשוב ואחריו"],["שקף 23","תרחישי שימוש במוצר: לפני, תוך כדי, אחרי"],["שקף 24","אפיון סופי: חומרים, מידות, צבעים, מנגנון, והמשמעויות"],["שקף 24","שאלה אחת: מי עוד עלול להיות מושפע מהמוצר?"]],
- task:{h:"המודל מדבר",steps:["בנו מודל מקרטון או מנייר לפני כל הדמיה במחשב.","הניחו אותו בידיים של משתמש אמיתי. תעדו שלושה ציטוטים: מה היה לא נוח? מה הפתיע?","לשקף 22, השתמשו בכלי הבינה רק כדי לנסח קריטריונים לבחירה (הפרומפט למטה). את ההחלטה אתן מקבלות."],trace:"בשקף 22: צילום של המשתמש עם המודל (באישורו), שלושת הציטוטים, ומודל לפני ואחרי המשוב."},
+ must:[["שקף 22","בחירת כיוון אחד מהנביטה ופיתוחו, עם נימוק"],["שקף 22","מודל מהיר שנבדק בידיים של משתמש אמיתי: המודל לפני המשוב ואחריו"],["שקף 23","תרחישי שימוש במוצר: לפני, תוך כדי, אחרי"],["שקף 24","אפיון סופי: חומרים, מידות, צבעים, מנגנון, והמשמעויות"],["שקף 24","שאלה אחת: מי עוד עלול להיות מושפע מהמוצר?"],["שקף 24","הכוכב שלי: מדידה עצמית בחמשת הצירים בעמוד ״הכוכב שלי״ באתר, וצילום הכוכב בסוף ההנצה"]],
+ task:{h:"המודל מדבר",steps:["בנו מודל מקרטון או מנייר לפני כל הדמיה במחשב.","הניחו אותו בידיים של משתמש אמיתי. תעדו שלושה ציטוטים: מה היה לא נוח? מה הפתיע?","לשקף 22, השתמשו בכלי הבינה רק כדי לנסח קריטריונים לבחירה (הפרומפט למטה). את ההחלטה אתן מקבלות.","רשות: הפעילו את ששת הכובעים מעמוד הנושא על 2–3 הכיוונים המובילים, והשתמשו במה שעלה כדי לנמק את הבחירה בשקף 22."],trace:"בשקף 22: צילום של המשתמש עם המודל (באישורו), שלושת הציטוטים, ומודל לפני ואחרי המשוב."},
  prompt:"אני בוחרת בין כמה כיווני קונספט בפרויקט עיצוב מוצר בנושא [הנושא]. אל תדרג אותם, אל תמליץ ואל תציע כיוון חדש. עזור לי לנסח ארבעה קריטריונים לבחירה, ושאל אותי מה הכי חשוב למשתמש שלי.",
  rub:[["בחירה מנומקת ובדיקת מודל עם משתמש",5],["תרחישי שימוש",5],["אפיון סופי ומשמעויות",5]]},
 {id:"t5",n:"D5",t:"פריחה",bg:"#215068",ink:"#fff",pages:"שקפים 25 ו-26",
@@ -917,29 +1102,40 @@ function tik(){
   const total = TIK.reduce((a,c)=>a+c.must.length,0)+PDFCHECK.length;
   const box=(key,txt)=>{const [sl,tx]=Array.isArray(txt)?txt:["",txt];return `<li><label><input type="checkbox" data-ck="${key}" ${ck[key]?"checked":""}><span>${sl?`<b class="sl">${esc(sl)}</b> `:""}${esc(tx)}</span></label></li>`;};
   const sum = TIK.reduce((a,c)=>a+c.rub.reduce((x,r)=>x+r[1],0),0);
-  return `<div class="crumb"><a href="#home">כל הנושאים</a> · מלווה לתיק</div>
-  <h2 class="ptitle">מלווה לתיק התהליך</h2>
-  <p class="sec-sub" style="margin-top:10px">התיק הוא העותק שלכן של המצגת, ״החוש החסר | מיני־פרויקט בעיצוב מוצר״. הוא גדל לאורך הפרויקט, ובסוף יוצא כקובץ PDF אחד. כאן הכול לפי סדר השקפים: מה חייב להופיע בכל שקף, משימה שמחברת בין האתר, כלי הבינה והמצגת, וטיוטת מחוון. מספרי השקפים הם המספרים שרואים בצד שמאל של העורך ב-Google Slides. לא מוסיפים ולא מוחקים שקפים. סמנו מה כבר נמצא בתיק. הסימון נשמר רק בדפדפן שלכן.</p>
+  return `<div class="crumb"><a href="#home">כל הנושאים</a> · הדרכה</div>
+  <h2 class="ptitle">הדרכה</h2>
+  <p class="lead2">מלווה לתיק התהליך, שלב אחרי שלב.</p>
+  <p class="sec-sub" style="margin-top:10px">התיק הוא העותק שלכן של המצגת, ״החוש החסר | מיני־פרויקט בעיצוב מוצר״. הוא גדל לאורך הפרויקט, ובסוף יוצא כקובץ PDF אחד. כאן הכול לפי סדר השקפים: מה חייב להופיע בכל שקף, משימה שמחברת בין האתר, כלי הבינה והמצגת, וטיוטת מחוון. מספרי השקפים הם המספרים שרואים בצד שמאל של העורך ב-Google Slides. סמנו מה כבר נמצא בתיק. הסימון נשמר רק בדפדפן שלכן.</p>
+  <section class="stages" style="margin-top:24px" aria-labelledby="stages-h">
+    <h2 id="stages-h">חמשת השלבים של הפרויקט</h2>
+    <p>מהבעיה ועד התערוכה. כל שלב נשען על מה שגיליתן בשלב שלפניו.</p>
+    <ol class="stg-row">
+    <li class="stg d1"><header><span class="n">D1</span><h3>חריש</h3><span class="v">מגדירות את הבעיה</span><span class="axs">${miniStar(["ערך"])}${axTag("ערך")}</span></header><ul><li>מפת חשיבה ביד, בלי בינה, ובחירת תחום שמעניין אתכן</li><li>תיאור הבעיה וקהל היעד: מה קיים היום, ולמי זה מפריע</li><li>שלושה מקורות, ולכל אחד מסקנה במילים שלכן</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>שואל שאלות המשך על התשובות שלכן. לא כותב במקומכן.</p></li>
+    <li class="stg d2"><header><span class="n">D2</span><h3>זריעה</h3><span class="v">חוקרות לעומק</span><span class="axs">${miniStar(["שיפוט"])}${axTag("שיפוט")}</span></header><ul><li>שאלת מחקר: כיצד נוכל ל… עבור… ובכך…?</li><li>ראיונות: קודם ראיון דמה מול כלי הבינה, ואחר כך שני ראיונות אמיתיים עם אנשים מקהל היעד</li><li>פרסונה: לא אדם אמיתי, אלא ייצוג של קהל היעד שנבנה מתוך המחקר. ומסע לקוחה</li><li>טרנדים, STEM ודף השראה, ומהם מסקנות ושפה עיצובית</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>שותף לאימון: ראיון דמה לפני הראיון האמיתי. השאלות והמסקנות שלכן.</p></li>
+    <li class="stg d3"><header><span class="n">D3</span><h3>נביטה</h3><span class="v">מייצרות רעיונות</span><span class="axs">${miniStar(["מקוריות"])}${axTag("מקוריות")}</span></header><ul><li>לפחות 10 רעיונות שונים באמת, בסקיצות ביד</li><li>חידוש עם סיבה: כל רעיון נשען על המחקר ועונה על צורך אמיתי של האנשים שהקשבתן להם</li><li>יתרונות וחסרונות לכל רעיון. גם רעיון שנפסל נשאר בתיק, עם הסיבה</li><li>התנסות בחומרים, מתועדת בצילום</li><li>חמש האינטליגנציות ו-<bdi dir="ltr">STE(A)M</bdi>: ארגז כלים לבדיקת הרעיונות, לא רשימה שחייבים למלא</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>שואל שאלה אחת לפי אינטליגנציה. לא מציע רעיונות.</p></li>
+    <li class="stg d4"><header><span class="n">D4</span><h3>הנצה</h3><span class="v">בוחרות כיוון ומפתחות</span><span class="axs">${miniStar(["שיפוט","איכות התוצר"])}${axTag("שיפוט")}${axTag("איכות התוצר")}</span></header><ul><li>בחירת כיוון אחד מהנביטה, עם נימוק. ששת כובעי החשיבה יכולים לעזור, לפי בחירתכן</li><li>מודל מהיר בידיים של משתמשת אמיתית: לפני המשוב ואחריו</li><li>תרחישי שימוש: לפני, תוך כדי, אחרי</li><li>אפיון סופי: חומרים, מידות, צבעים, מנגנון ומשמעויות</li><li><a href="#kochav"><b>בסוף ההנצה: הכוכב שלי</b></a>, מדידה עצמית בחמשת הצירים של בוגרת המגמה</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>עוזר לנסח קריטריונים לבחירה. ההחלטה שלכן.</p></li>
+    <li class="stg d5"><header><span class="n">D5</span><h3>פריחה</h3><span class="v">מציגות ומסכמות</span><span class="axs">${miniStar(["איכות התוצר","בעלות"])}${axTag("איכות התוצר")}${axTag("בעלות")}</span></header><ul><li>תוצר סופי: דגם, הדפסה וצילומים טובים</li><li>דף הכנה לפרזנטציה, טקסט לתערוכה ומעמד הגשה</li><li>רפלקציה, דף קרדיטים ויומן ההכרעות המלא</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>בוחן קשוח שמוצא חולשות בטקסט. הדמיה מבינה מסומנת ומונחת ליד הסקיצה שלכן.</p></li>
+    </ol>
+    <p class="own">★ <b>בעלות</b>, הציר החמישי בכוכב, מתחזקת לאורך כל הדרך, בכל שורה ביומן ההכרעות (אימצתי, שיניתי או פסלתי, ולמה), ומוצגת בפריחה, כשאתן מציגות ומגינות על ההחלטות שלכן. בסוף ההנצה ממלאות את <a href="#kochav">הכוכב שלי</a>.</p>
+  </section>
   <div class="tprog" aria-live="polite"><div class="bar"><span id="tik-bar"></span></div><b id="tik-count"></b></div>
   <div class="airules"><h3>ארבעה כללים לעבודה עם בינה בתיק</h3><ol>
     <li><b>משתמשות רק בכלי שהמורה אישרה לכן בבית הספר.</b></li>
-    <li><b>הבינה שואלת, אתן עונות.</b> בנביטה ובהנצה היא לא מציעה רעיונות או פתרונות.</li>
-    <li><b>כל טקסט או תמונה מבינה מסומנים.</b> תווית ״בינה״ או צבע כתום, ולידם משפט שלכן: מה שיניתן ולמה.</li>
+    <li><b>הבינה שואלת, אתן עונות.</b></li>
+    <li><b>מה שהגיע מבינה מסומן, וכל הכרעה נרשמת.</b> טקסט או תמונה מבינה מקבלים תווית ״בינה״ או צבע כתום. כל הצעה שהזיזה החלטה, מבינה, מאדם או מחיפוש, נכנסת ליומן ההכרעות בנספחים (שקף 28), לפי <span class="ashf">${WAND}<b>האש״ף: אימצתי, שיניתי, פסלתי, ולמה.</b></span> <a href="#tik" data-jump="habits-sec" style="color:var(--yellow);font-weight:700">איך מנהלים את היומן ←</a></li>
     <li><b>המשתמשים אמיתיים.</b> ציטוטים, ראיונות, תצפיות וצילומים מגיעים רק מהעולם.</li></ol>
-    <p style="margin-top:10px">כל הצעה שהזיזה החלטה, מאדם, מבינה או מחיפוש, נרשמת ב״יומן הכרעות״ בנספחים (שקף 28): אימצתי, שיניתי או פסלתי, ולמה. <a href="#habits" style="color:var(--yellow);font-weight:700">לשבעה הרגלים לתיק ←</a></p></div>
-  <nav class="tjump" aria-label="פרקי התיק">${TIK.map(c=>`<a href="#tik" data-jump="${c.id}" style="background:${c.bg};color:${c.ink}">${c.n==="פתיחה"||c.n==="סיכום"?esc(c.n):c.n+" "+esc(c.t)}</a>`).join("")}<a href="#tik" data-jump="pdf" style="border:2px solid var(--fg)">ייצוא PDF</a></nav>
+</div>
+  <nav class="tjump" aria-label="פרקי התיק">${TIK.map(c=>`<a href="#tik" data-jump="${c.id}" style="background:${c.bg};color:${c.ink}">${c.n==="פתיחה"||c.n==="סיכום"?esc(c.n):c.n+" "+esc(c.t)}</a>`).join("")}<a href="#tik" data-jump="habits-sec" style="border:2px solid var(--fg)">שבעה הרגלים</a><a href="#tik" data-jump="pdf" style="border:2px solid var(--fg)">ייצוא PDF</a></nav>
   ${TIK.map(c=>`<section class="stage tk" id="${c.id}"><aside style="background:${c.bg};color:${c.ink}"><div class="n">${c.n.length<4?c.n:""}</div><div class="t">${esc(c.t)}</div><small>${esc(c.pages)}</small></aside><div>
     ${c.nosol?`<div class="nosol"><b>כאן אין פתרונות.</b>לא מהאתר ולא מכלי הבינה. הרעיונות שלכן בלבד.</div>`:""}
     <div><h3>מה חייב להופיע בתיק</h3><ul class="chk">${c.must.map((m,i)=>box(c.id+"-"+i,m)).join("")}</ul></div>
     ${c.warn?`<p class="warnl">${esc(c.warn)}</p>`:""}
     ${c.consent?`<div class="consent"><h3>${esc(c.consent.h)}</h3><p>${esc(c.consent.p)}</p></div>`:""}
     ${c.extra?`<div class="xq"><h3>${esc(c.extra.h)}</h3><ol>${c.extra.q.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>${c.extra.note?`<p class="okn">${esc(c.extra.note)}</p>`:""}</div>`:""}
-    ${c.task?`<div class="mix"><span class="k">משימה משולבת: אתר · בינה · מצגת</span><h3>${esc(c.task.h)}</h3><ol>${c.task.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
-      <p class="trace"><b>מה רואים בתיק:</b> ${esc(c.task.trace)}</p></div>
-    <div class="prm"><h4>פרומפט לכלי הבינה</h4><p class="note">החליפו את מה שבסוגריים המרובעים. הפרומפט מבקש שאלות, לא תשובות.</p><blockquote id="pr-${c.id}">${esc(c.prompt)}</blockquote>
-      <div class="row"><button class="btn" type="button" data-copy="pr-${c.id}">העתקה</button><span class="note" data-msg="pr-${c.id}"></span></div></div>`:""}
+    ${c.task?`<p class="note">המשימה והפרומפט לשלב הזה נמצאים בעמוד הנושא שלכן.</p>`:""}
     <details class="rub"><summary>טיוטת מחוון לפרק · ${c.rub.reduce((x,r)=>x+r[1],0)} נק׳</summary><table><tbody>${c.rub.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></details>
   </div></section>`).join("")}
+  ${habits()}
   <section class="stage tk" id="pdf"><aside style="background:var(--soft);color:var(--fg);border:2px solid var(--fg)"><div class="t">ייצוא ל-PDF</div><small>הגשה: 26.1.2027</small></aside><div>
     <div><h3>בדיקת מוכנות</h3><ul class="chk">${PDFCHECK.map((m,i)=>box("pdf-"+i,m)).join("")}</ul></div>
     <div><h3>מחוון התיק: ${sum} נק׳</h3><p class="note">טיוטה לפי סדר השקפים במצגת, על בסיס דרישות המפמ״ר (המחוון נכתב בידי המורה). המיני-פרויקט הוא 20% מהציון.</p>
@@ -963,17 +1159,15 @@ function wireTik(){
 const SRC = {p:{n:"אדם",c:"#2f6fb5"},ai:{n:"בינה מלאכותית",c:"var(--orange)"},s:{n:"חיפוש ומקורות",c:"#8a9aa3"},no:{n:"בחרתי בלי בינה",c:"#c9a227"}};
 const dot = k => `<span class="dot" style="background:${SRC[k].c}" aria-hidden="true"></span>`;
 function habits(){
-  nav("habits");
   const H=(n,id,t,sub,where,body)=>`<section class="hb" id="${id}"><div class="hn">0${n}</div><div><h3>${t}</h3><p class="hsub">${sub}</p><p class="where">${where}</p>${body}</div></section>`;
   const row=(st,k,src,what,did,why)=>`<tr><td>${st}</td><td>${dot(k)} ${src}</td>${what===null?"":`<td>${what}</td>`}<td><b>${did}</b></td><td>${why}</td></tr>`;
-  return `<div class="crumb"><a href="#home">כל הנושאים</a> · שבעה הרגלים</div>
-  <h2 class="ptitle">שבעה הרגלים לתיק</h2>
+  return `<section id="habits-sec" class="hsec"><h2 class="sec">איך מחליטות: שבעה הרגלים לאורך הדרך</h2>
   <p class="lead2">לא רק מה עשיתן. <mark>איך החלטתן.</mark></p>
-  <p class="sec-sub" style="margin-top:10px">שבעה הרגלים קטנים שהופכים תיק תהליך טוב לתיק של מעצבת. כל אחד לוקח כמה דקות. הכול נכנס לשקפים שכבר יש במצגת שלכן, בעיקר לנספחים (שקף 28) ולרפלקציה (שקף 27). לא מוסיפים שקפים.</p>
+  <p class="sec-sub" style="margin-top:10px">שבעה הרגלים קטנים שהופכים תיק תהליך טוב לתיק של מעצבת. כל אחד לוקח כמה דקות, ונכנס לתיק שלכן, בעיקר לנספחים (שקף 28) ולרפלקציה (שקף 27).</p>
   <div class="legend">${Object.keys(SRC).map(k=>`<span>${dot(k)} ${SRC[k].n}</span>`).join("")}</div>
   <div class="why"><h3>למה זה חשוב?</h3><p>כל אחת יכולה היום לקבל מבינה מלאכותית עשרה רעיונות בשנייה. מה שהופך אתכן למעצבות זה לא כמות הרעיונות, אלא ההחלטות: מה לקחתן, מה שיניתן, מה זרקתן, ולמה. ההרגלים כאן עוזרים להראות את ההחלטות האלה בתיק, בלי עבודה כפולה.</p>
   <p style="margin-top:8px"><b>משתמשות רק בכלי הבינה שהמורה אישרה לכן בבית הספר.</b></p></div>
-  <nav class="tjump" aria-label="ההרגלים">${["יומן הכרעות","גם ״בלי בינה״ זו החלטה","מה השתנה","שני אנשים","אישור לשימוש במידע","דף קרדיטים","שאלות הכנות","מה מוסיפים בכל שלב"].map((t,i)=>`<a href="#habits" data-jump="h${i+1}" style="border:2px solid var(--line)">${i<7?(i+1)+". ":""}${t}</a>`).join("")}</nav>
+  <nav class="tjump" aria-label="ההרגלים">${["יומן הכרעות","גם ״בלי בינה״ זו החלטה","מה השתנה","שני אנשים","אישור לשימוש במידע","דף קרדיטים","שאלות הכנות"].map((t,i)=>`<a href="#tik" data-jump="h${i+1}" style="border:2px solid var(--line)">${i+1}. ${t}</a>`).join("")}</nav>
 
   ${H(1,"h1","יומן הכרעות","לא יומן של כל מה שעשיתן. רק הרגעים שבהם משהו הזיז החלטה.","בנספחים (שקף 28), מהיום הראשון ועד הפריחה",
   `<p>הצעה יכולה להגיע מכל מקום: ממרואיינת, מהמורה, מחברה, מאמא, מחיפוש בגוגל או מבינה מלאכותית. בכל פעם שהצעה כזו שינתה משהו בפרויקט, רושמות שורה אחת, ומצבעות את המקור.</p>
@@ -1003,7 +1197,7 @@ function habits(){
   ${H(4,"h4","שני אנשים, שתי זוויות","אדם אחד נותן סיפור. שניים כבר נותנים תמונה.","בזריעה: בחקר המשתמשים (שקפים 10 עד 15) ובפרסונה (שקף 8)",
   `<p>הקשיבו לפחות לשני אנשים אמיתיים מקהל היעד, ועדיף מסוגים שונים. כשמה ששמעתן מהם לא מסתדר, זה בדיוק המקום שבו מתחילה תובנה.</p>
   <div class="two"><div><b>מי שמשתמש</b><p>מי שחווה את החוש החסר בעצמו. מה הוא עושה היום, מה מתסכל אותו, מה הוא כבר המציא לעצמו.</p></div><div><b>מי שנמצא סביבו</b><p>הורה, מורה, חבר, מטפלת, מוכר בחנות. מה הוא רואה מבחוץ, ואיך המצב משפיע גם עליו.</p></div></div>
-  <p class="warnl">הפרסונה נשענת על אנשים אמיתיים. פרסונה שבינה מלאכותית המציאה אינה מחקר. מותר להיעזר בבינה כדי לבדוק את השאלות שכתבתן, לא כדי לענות עליהן.</p>`)}
+  <p class="warnl">הפרסונה היא לא אדם אמיתי. היא ייצוג של קהל היעד, שנבנה מתוך המחקר. פרסונה בלי חקר היא סתם דמות. ראיון הדמה מול כלי הבינה הוא אימון לשאלות, והמסקנות מגיעות מהראיונות האמיתיים.</p>`)}
 
   ${H(5,"h5","אישור לשימוש במידע","מי שסיפר לכן משהו אישי צריך לדעת איפה זה יופיע.","בתחילת כל ראיון או תצפית, ובנספחים (שקף 28)",
   `<p>לפני שמתחילות, מבקשות אישור על שלושה דברים: להקליט, לצטט, ולצלם. אם מישהו מסכים לחלק, מכבדות את החלק. רושמות את האישור בנספחים, ליד הראיון.</p>
@@ -1018,26 +1212,105 @@ function habits(){
   `<ol class="honest"><li>מה עשיתי בעצמי, מה קיבלתי מאחרים ומכלי בינה, ומאיפה הגיע כל מקור?</li><li>איפה בינה הייתה יכולה לעזור לי, ולמה בחרתי שלא?</li><li>איזו החלטה אחת ביומן הכי שינתה את הפרויקט?</li><li>מי עוד עלול להיות מושפע מהמוצר שלי, גם כשהוא עובד מצוין?</li></ol>
   <p class="okay"><b>שימוש מדווח בבינה לא מוריד ציון.</b> מה שחשוב הוא שרואים את השיקול שלכן. דיווח כנה הוא חלק מעבודה מקצועית.</p>`)}
 
-  <section class="hb" id="h8"><div class="hn">✓</div><div><h3>מה מוסיפים בכל שלב</h3><p class="hsub">רוב הדברים כבר נמצאים בתיק שלכן. צריך רק להוסיף להם שורה.</p>
-  <div class="stagelist">
-  <div style="border-color:var(--d1)"><b>חריש</b><small>שקפים 4 עד 6</small><ul><li>פותחות את יומן ההכרעות. השורה הראשונה: מפת החשיבה נעשתה ביד, ולמה.</li><li>לכל מקור: קישור, ומה הוא שינה אצלכן.</li></ul></div>
-  <div style="border-color:var(--d2)"><b>זריעה</b><small>שקפים 7 עד 19</small><ul><li>שני אנשים לפחות מקהל היעד, מסוגים שונים.</li><li>אישור להקליט, לצטט ולצלם, רשום בנספחים.</li><li>שאלת המחקר: גרסה ראשונה ליד הגרסה הסופית.</li></ul></div>
-  <div style="border-color:var(--d3)"><b>נביטה</b><small>שקפים 20 ו-21</small><ul><li>גם רעיונות שנפסלו נשארים בתיק, עם סיבה.</li><li>כל הדמיה מבינה מסומנת בכתום, ליד הסקיצה שלכן.</li></ul></div>
-  <div style="border-color:var(--red)"><b>הנצה</b><small>שקפים 22 עד 24</small><ul><li>המודל לפני ואחרי המשוב של המשתמש.</li><li>שאלה אחת: מי עוד עלול להיות מושפע מהמוצר?</li></ul></div>
-  <div style="border-color:var(--navy)"><b>פריחה וסיכום</b><small>שקפים 25 עד 28</small><ul><li>דף קרדיטים בראש הנספחים.</li><li>היומן המלא בנספחים.</li><li>ארבע שאלות הכנות ברפלקציה.</li></ul></div>
-  </div>
-  <p style="margin-top:16px"><a class="btn" href="#tik" style="text-decoration:none;display:inline-block">למלווה לתיק, שקף אחרי שקף ←</a></p></div></section>`;
+</section>`;
 }
-function wireHabits(){
-  document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView();}));
+
+/* ---------- הכוכב שלי: מדידה עצמית בסוף ההנצה ---------- */
+const STAR=[
+{n:"ערך",q:"עד כמה הבעיה שלי אמיתית וחשובה לאנשים?",c:"var(--d1)",L:[
+ "ניסחתי את הנושא כמשימה (״לעצב…״), והערך לאנשים עדיין כללי.",
+ "ניסחתי בעיה אחת ברורה וקהל יעד מוגדר, אחרי שהקשבתי לאנשים אמיתיים.",
+ "המחקר שינה את ניסוח הבעיה שלי. אני יודעת מי עוד מושפע ומה עלול להשתבש.",
+ "מצאתי הזדמנות שאחרים לא ראו, ואני יודעת להגן על הניסוח שלי מול ביקורת."]},
+{n:"מקוריות",q:"עד כמה הרעיון שלי סוטה מהממוצע, ולא סתם?",c:"var(--d3)",L:[
+ "יש לי רעיונות ראשונים, וחלקם דומים למה שכבר קיים.",
+ "יש לי בנק רעיונות רחב, ואני מזהה כשרעיון ״נשמע כמו כולם״.",
+ "בדקתי מה התשובה הצפויה, גם מול כלי הבינה, ובחרתי לסטות ממנה עם נימוק.",
+ "חיברתי בין תחומים רחוקים, והסטייה שלי משרתת את הצורך. היא לא גימיק."]},
+{n:"איכות התוצר",q:"עד כמה המודל שלי עובד, מתאים ועשוי היטב?",c:"var(--d2)",L:[
+ "את המוצר שלי רואים בעיקר בסקיצה או בהדמיה.",
+ "יש לי מודל שעובד בתרחיש הבסיסי ומתאים לקהל.",
+ "בדקתי את המודל בתנאים אמיתיים, עם משתמשת, ושיניתי אותו בעקבות הבדיקה.",
+ "הבדיקה בחומר גילתה לי משהו ששינה את הקונספט, ואני שולטת בפרטים."]},
+{n:"שיפוט",q:"על סמך מה בחרתי את הכיוון?",c:"var(--d4)",L:[
+ "אני מזהה מתי אין לסמוך על תשובה של כלי הבינה. את הכיוון בחרתי בעיקר לפי תחושה.",
+ "בחרתי כיוון לפי קריטריונים שקבעתי מראש, ורשמתי ביומן הכרעה אחת לפחות עם חלופה שנפסלה.",
+ "כל הצעה חשובה, מבינה, מאדם או ממני, בדקתי מול ראיות. ביומן רשום: אימצתי, שיניתי או פסלתי.",
+ "בניתי לעצמי דרך לבדוק את הפתרון, ושמתי לב גם כשהכלי עצמו טעה."]},
+{n:"בעלות",q:"מי הוביל את התהליך: אני או הכלים?",c:"var(--d5)",L:[
+ "עבדתי לפי ההנחיות, ואני יודעת לומר מה נעשה בעזרת כלי הבינה.",
+ "תכננתי את השלבים ועמדתי בהם. בחרתי מתי להשתמש בבינה, ולמה.",
+ "שיניתי את דרך העבודה כשהיא לא עבדה, ואני יודעת מה לא כדאי למסור לכלי.",
+ "יזמתי משהו שלא ביקשו ממני: פניתי למומחית, בניתי כלי או שיתוף פעולה."]}];
+const LVN=["משתמשת","מיישמת","משלבת","יוצרת"];
+let STV=[0,0,0,0,0], STE=["","","","",""];
+try{const j=JSON.parse(localStorage.getItem("kochav")||"null"); if(j&&Array.isArray(j.v)&&j.v.length===5){STV=j.v;STE=j.e||STE;}}catch(e){}
+function saveStar(){try{localStorage.setItem("kochav",JSON.stringify({v:STV,e:STE}));}catch(e){}}
+const AXI={
+ "ערך":'<circle cx="20" cy="13" r="7"/><path d="M17.5 23 H22.5 M18.5 26.5 H21.5"/><path d="M30 19 Q30 9 40 9 Q40 19 30 19 Z"/><path d="M30 19 L35.5 13.5"/><path d="M4 31 H11 C14 31 16 29 19 29 H27 a2.5 2.5 0 0 1 0 5 H20 M27 34 L37 28.5 a2.5 2.5 0 0 1 3 4 L29 40 C27 41.3 25 42 22 42 H4"/>',
+ "מקוריות":'<rect x="8" y="8" width="12" height="12" rx="2"/><rect x="28" y="8" width="12" height="12" rx="2"/><rect x="8" y="28" width="12" height="12" rx="2"/><path d="M34 25.5 L42.5 34 L34 42.5 L25.5 34 Z"/>',
+ "איכות התוצר":'<rect x="5" y="28" width="38" height="12" rx="2"/><path d="M11 28 V33 M17 28 V31 M24 28 V35 M31 28 V31 M37 28 V33"/><path d="M15 15 L21 21 L33 9"/>',
+ "שיפוט":'<path d="M24 11 V39"/><path d="M17 39 H31"/><path d="M10 15 H38"/><path d="M10 15 L6 26 M10 15 L14 26 M5 26 Q10 32 15 26 Z"/><path d="M38 15 L34 26 M38 15 L42 26 M33 26 Q38 32 43 26 Z"/>',
+ "בעלות":'<circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="4"/><path d="M24 20 L24 11 M27.5 26 L35.3 30.5 M20.5 26 L12.7 30.5 M24 11 L24 5 M35.3 17.5 L40.5 14.5 M35.3 30.5 L40.5 33.5 M24 37 L24 43 M12.7 30.5 L7.5 33.5 M12.7 17.5 L7.5 14.5"/>'};
+const axTag=n=>`<span class="ax"><svg class="axi" viewBox="0 0 48 48" aria-hidden="true">${AXI[n]}</svg>${n}</span>`;
+function miniStar(names){
+  const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [+(Math.cos(a)*r).toFixed(1),+(Math.sin(a)*r).toFixed(1)];};
+  const P=(i,r)=>pt(i,r).join(","), IN=9.5, OUT=23;
+  const kite=i=>`0,0 ${P(i-.5,IN)} ${P(i,OUT)} ${P(i+.5,IN)}`;
+  const on=STAR.map((a,i)=>names.includes(a.n)?i:-1).filter(i=>i>=0);
+  const full=[0,1,2,3,4].map(i=>P(i-.5,IN)+" "+P(i,OUT)).join(" ");
+  const seams=on.filter(i=>on.includes((i+1)%5)).map(i=>pt(i+.5,IN));
+  return `<svg class="mstar" viewBox="-26 -26 52 50" width="34" height="33" aria-hidden="true">${on.map(i=>`<polygon points="${kite(i)}" fill="currentColor"/>`).join("")}<polygon points="${full}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>${seams.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4.2" fill="var(--c)" stroke="currentColor" stroke-width="1.8"/>`).join("")}</svg>`;
+}
+function starSvg(v){
+  const R=160, pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [(Math.cos(a)*R*r/4).toFixed(1),(Math.sin(a)*R*r/4).toFixed(1)];};
+  const star=vals=>{const P=[];vals.forEach((x,i)=>{const a=Math.max(x,.35),b=Math.max(vals[(i+1)%5],.35);P.push(pt(i,a));P.push(pt(i+.5,Math.min(a,b)*.5));});return P.map(p=>p.join(",")).join(" ");};
+  let g="";
+  for(let r=1;r<=4;r++) g+=`<polygon class="ring" points="${[0,1,2,3,4].map(i=>pt(i,r).join(",")).join(" ")}"/>`;
+  STAR.forEach((a,i)=>{const p=pt(i,4),q=pt(i,4.75);g+=`<line class="spoke" x1="0" y1="0" x2="${p[0]}" y2="${p[1]}"/><text class="al" x="${q[0]}" y="${(+q[1]+5).toFixed(1)}" text-anchor="${Math.abs(q[0])<10?"middle":(q[0]>0?"start":"end")}">${a.n}</text>`;});
+  g+=`<polygon class="goal" points="${star([3,3,3,3,3])}"/><polygon class="me" points="${star(v)}"/>`;
+  v.forEach((x,i)=>{if(x){const p=pt(i,x);g+=`<circle class="tip" cx="${p[0]}" cy="${p[1]}" r="7" fill="${STAR[i].c}"/>`;}});
+  return `<svg viewBox="-235 -200 470 390" role="img" aria-label="הכוכב שלי: ${STAR.map((a,i)=>a.n+" "+(v[i]||"-")).join(", ")}">${g}</svg>`;
+}
+function starSummary(){
+  const done=STV.filter(Boolean).length;
+  if(done<5) return `<h3>הכוכב שלך מתמלא</h3><p>סימנת ${done} מתוך 5 צירים. כל ציר שתסמני ימתח קצה אחד של הכוכב.</p>`;
+  const mx=Math.max(...STV), mn=Math.min(...STV);
+  const strong=STAR.filter((a,i)=>STV[i]===mx).map(a=>a.n).join(", "), weak=STAR.filter((a,i)=>STV[i]===mn).map(a=>a.n).join(", ");
+  return `<h3>זה הכוכב שלך</h3>
+  <p><b>הציר החזק:</b> ${strong}.</p>
+  ${mx===mn?"":`<p><b>הציר לחיזוק בפריחה:</b> ${weak}. מה דבר אחד שתעשי בפריחה כדי למתוח אותו?</p>`}
+  <p class="k">הקו הצהוב המקווקו הוא רמה 3, היעד של בוגרת המגמה בסוף י״ב. בי״א זה בסדר לגמרי להיות בדרך.</p>
+  <p class="k"><b>לתיק:</b> צלמי את הכוכב והדביקי אותו בסוף ההנצה (שקף 24), עם מה שכתבת בשדה ״איפה רואים את זה בתיק״.</p>`;
+}
+function kochav(){
+  nav("kochav");
+  return `<div class="crumb"><a href="#home">כל הנושאים</a> · הכוכב שלי</div>
+  <h2 class="ptitle">הכוכב שלי</h2>
+  <p class="lead2">מדידה עצמית בסוף ההנצה. <mark>לא ציון, מראה.</mark></p>
+  <p class="sec-sub" style="margin-top:10px">חמשת הצירים של בוגרת המגמה. בכל ציר בחרי את המשפט שהכי מתאר את מה שעשית עד עכשיו, ולא את מה שהיית רוצה. וכתבי איפה רואים את זה בתיק. ככל שתסמני, הכוכב שלך יתמלא.</p>
+  <div class="kq">${STAR.map((a,i)=>`<section class="kax" style="--c:${a.c}"><h3>${i+1}. ${a.n} <small>${a.q}</small></h3>
+    <div class="kopts" role="group" aria-label="${a.n}">${a.L.map((t,j)=>`<button type="button" class="kopt" data-a="${i}" data-v="${j+1}" aria-pressed="${STV[i]===j+1}"><b>${j+1} · ${LVN[j]}</b>${t}</button>`).join("")}</div>
+    <label>איפה רואים את זה בתיק? (שקף, צילום או שורה ביומן)<input type="text" data-e="${i}" value="${esc(STE[i]||"")}"></label></section>`).join("")}</div>
+  <div class="kres" id="kres"><div id="kstar">${starSvg(STV)}</div><div class="ksum" id="ksum" aria-live="polite">${starSummary()}</div></div>
+  <p style="margin-top:16px"><button type="button" class="btn" id="kreset">לנקות ולהתחיל מחדש</button></p>`;
+}
+function wireKochav(){
+  const upd=()=>{document.getElementById("kstar").innerHTML=starSvg(STV);document.getElementById("ksum").innerHTML=starSummary();saveStar();};
+  document.querySelectorAll(".kopt").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.a;STV[i]=+b.dataset.v;
+    document.querySelectorAll(`.kopt[data-a="${i}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));upd();}));
+  document.querySelectorAll("[data-e]").forEach(t=>t.addEventListener("input",()=>{STE[+t.dataset.e]=t.value;saveStar();}));
+  document.getElementById("kreset").addEventListener("click",()=>{STV=[0,0,0,0,0];STE=["","","","",""];saveStar();route();});
 }
 
 function route(){
   const id=(location.hash||"#home").slice(1);
   const p=PROJECTS.find(x=>x.id===id);
   const app=document.getElementById("app");
-  if(id==="habits"){app.innerHTML=habits();wireHabits();document.title="שבעה הרגלים לתיק · החוש החסר";window.scrollTo(0,0);return;}
-  if(id==="tik"){app.innerHTML=tik();wireTik();document.title="מלווה לתיק · החוש החסר";window.scrollTo(0,0);return;}
+  if(id==="kochav"){app.innerHTML=kochav();wireKochav();document.title="הכוכב שלי · החוש החסר";window.scrollTo(0,0);return;}
+  if(id==="habits"){app.innerHTML=tik();wireTik();document.title="הדרכה · החוש החסר";document.getElementById("habits-sec").scrollIntoView();return;}
+  if(id.startsWith("tik/")){app.innerHTML=tik();wireTik();document.title="הדרכה · החוש החסר";const t=document.getElementById(id.slice(4));if(t)t.scrollIntoView();else window.scrollTo(0,0);return;}
+  if(id==="tik"){app.innerHTML=tik();wireTik();document.title="הדרכה · החוש החסר";window.scrollTo(0,0);return;}
   if(id==="gallery"){app.innerHTML=gallery();wireGallery();document.title="גלריית השראה · החוש החסר";window.scrollTo(0,0);return;}
   app.innerHTML = p ? project(p) : home();
   wire(p);
