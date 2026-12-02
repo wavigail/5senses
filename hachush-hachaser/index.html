@@ -172,6 +172,18 @@ ol.links .use b{color:var(--fg)}
 .iq details[open] summary::after{content:"–"}
 .iq details>div{padding:0 14px 14px}
 .iq .def{font-size:14px;color:var(--muted);margin-bottom:6px}
+.hats{border:2px solid var(--line)}
+.hats>summary{cursor:pointer;padding:12px 14px;font-family:var(--display);font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.hats>summary::-webkit-details-marker{display:none}
+.hats>summary::after{content:"+";color:var(--red)}
+.hats[open]>summary::after{content:"–"}
+.hats>div{padding:0 14px 14px}
+.hats .def{font-size:15px;color:var(--muted);margin:0 0 12px}
+.hatgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.hat{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;background:var(--soft);padding:10px 12px}
+.hat svg{width:44px;height:36px}
+.hat h5{font-family:var(--display);font-weight:400;font-size:17px;margin:0 0 2px}
+.hat p{margin:0;font-size:15px;line-height:1.45}
 
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:20px}
 .gi{border:2px solid var(--line);display:flex;flex-direction:column;min-width:0}
@@ -615,6 +627,15 @@ links:[
 intel:{app:"מתי בדיוק נוגעים בדבר החם? באיזו יד, באיזו תנוחה, כמה מהר? מה קורה שנייה לפני?",cog:"איך המשתמש יידע שמשהו חם, כמה חם, ומתי זה כבר בטוח? מה קורה כשהוא עייף או ממהר?",soc:"האם זה נראה כמו ציוד רפואי? מה ההורים, המטפלים והחברים מבינים מזה?",cre:"מה אם במקום הגוף, החפצים הם שמרגישים? מה אם החום הוא מקור של משחק ולא של פחד?",emo:"חרדת ההורים מול רצון הילד לעצמאות. איזו תחושה צריכה להחליף את הפחד?"}}
 ];
 
+// Six Thinking Hats (Edward de Bono) for choosing a direction in D4. Each hat keeps its real colour (the one place on the site with red, by the teacher's choice).
+const HATS=[
+ {t:"הכובע הלבן: עובדות",c:"#ffffff",q:"מה אנחנו יודעות בוודאות על כל כיוון, מהמחקר ומהמשתמשים שלנו? ומה עוד חסר לנו לבדוק?"},
+ {t:"הכובע האדום: רגש",c:"#d7261e",q:"מה המשתמש ירגיש בפעם הראשונה שיפגוש את המוצר? ומה התחושה שלכן כלפי כל כיוון, בלי לנמק?"},
+ {t:"הכובע השחור: זהירות",c:"#111111",q:"מה יכול להשתבש? איפה המוצר עלול להיכשל, להציק, להביך או לסכן את המשתמש?"},
+ {t:"הכובע הצהוב: תועלת",c:"#f6c90e",q:"מה הדבר הכי טוב שכל כיוון נותן למשתמש? למה זה ישנה לו משהו ביום-יום?"},
+ {t:"הכובע הירוק: יצירתיות",c:"#2e9b4e",q:"איך אפשר לשפר את הכיוון, לחבר בין שני כיוונים, או לפתור את מה שעלה בכובע הזהירות?"},
+ {t:"הכובע הכחול: ניהול",c:"#1f5fbf",q:"מה למדנו מכל הכובעים? איזה כיוון בוחרות, ומה הבדיקה הבאה עם משתמש?"}];
+const hatIcon=c=>`<svg viewBox="0 0 44 36" aria-hidden="true"><ellipse cx="22" cy="29" rx="20" ry="5" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 29V9q0-5 11-5t11 5v20" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 22h22" stroke="var(--fg)" stroke-width="1.5" opacity=".55"/></svg>`;
 const SENSES = {hear:{name:"שמיעה",color:"var(--orange)"},see:{name:"ראייה",color:"var(--teal)"},touch:{name:"מגע וטמפרטורה",color:"var(--red)"}};
 
 const GENERAL = [
@@ -836,6 +857,10 @@ function project(p){
       <li>מה תלמדו ממודל מקרטון בקנה מידה 1:1 שלא תלמדו מסקיצה?</li>
       <li>מה אמר המשתמש כשנגע במודל? מה הפתיע אותו?</li>
       <li>האם הוא הבין מה לעשות בשלוש השניות הראשונות?</li></ul></div>
+    <details class="hats"><summary>כלי אפשרי לבחירת כיוון: ששת הכובעים</summary><div>
+      <p class="def">שיטת ״ששת כובעי החשיבה״ של אדוארד דה בונו. זו הצעה, לא חובה. בחרו 2–3 רעיונות מובילים מהנביטה, ו״חבשו״ עליהם כל כובע בתורו. מה שעולה יעזור לכן לנמק את בחירת הכיוון בשקף 22.</p>
+      <div class="hatgrid">${HATS.map(h=>`<div class="hat">${hatIcon(h.c)}<div><h5>${h.t}</h5><p>${h.q}</p></div></div>`).join("")}</div>
+    </div></details>
   </div></section>
 
   <a class="tikcta" href="#tik" style="margin-top:40px"><b>מה מכל זה נכנס לתיק?</b><span>למלווה לתיק התהליך: רשימת בדיקה, משימות משולבות ופרומפטים לכל פרק ←</span></a>
@@ -893,7 +918,7 @@ const TIK = [
  rub:[["לפחות 10 רעיונות שונים באמת",6],["יתרונות, חסרונות וחמש האינטליגנציות",5],["התנסות בחומרים",4]]},
 {id:"t4",n:"D4",t:"הנצה",bg:"var(--red)",ink:"#fff",pages:"שקפים 22 עד 24",nosol:true,
  must:[["שקף 22","בחירת כיוון אחד מהנביטה ופיתוחו, עם נימוק"],["שקף 22","מודל מהיר שנבדק בידיים של משתמש אמיתי: המודל לפני המשוב ואחריו"],["שקף 23","תרחישי שימוש במוצר: לפני, תוך כדי, אחרי"],["שקף 24","אפיון סופי: חומרים, מידות, צבעים, מנגנון, והמשמעויות"],["שקף 24","שאלה אחת: מי עוד עלול להיות מושפע מהמוצר?"]],
- task:{h:"המודל מדבר",steps:["בנו מודל מקרטון או מנייר לפני כל הדמיה במחשב.","הניחו אותו בידיים של משתמש אמיתי. תעדו שלושה ציטוטים: מה היה לא נוח? מה הפתיע?","לשקף 22, השתמשו בכלי הבינה רק כדי לנסח קריטריונים לבחירה (הפרומפט למטה). את ההחלטה אתן מקבלות."],trace:"בשקף 22: צילום של המשתמש עם המודל (באישורו), שלושת הציטוטים, ומודל לפני ואחרי המשוב."},
+ task:{h:"המודל מדבר",steps:["בנו מודל מקרטון או מנייר לפני כל הדמיה במחשב.","הניחו אותו בידיים של משתמש אמיתי. תעדו שלושה ציטוטים: מה היה לא נוח? מה הפתיע?","לשקף 22, השתמשו בכלי הבינה רק כדי לנסח קריטריונים לבחירה (הפרומפט למטה). את ההחלטה אתן מקבלות.","רשות: הפעילו את ששת הכובעים מעמוד הנושא על 2–3 הכיוונים המובילים, והשתמשו במה שעלה כדי לנמק את הבחירה בשקף 22."],trace:"בשקף 22: צילום של המשתמש עם המודל (באישורו), שלושת הציטוטים, ומודל לפני ואחרי המשוב."},
  prompt:"אני בוחרת בין כמה כיווני קונספט בפרויקט עיצוב מוצר בנושא [הנושא]. אל תדרג אותם, אל תמליץ ואל תציע כיוון חדש. עזור לי לנסח ארבעה קריטריונים לבחירה, ושאל אותי מה הכי חשוב למשתמש שלי.",
  rub:[["בחירה מנומקת ובדיקת מודל עם משתמש",5],["תרחישי שימוש",5],["אפיון סופי ומשמעויות",5]]},
 {id:"t5",n:"D5",t:"פריחה",bg:"#215068",ink:"#fff",pages:"שקפים 25 ו-26",
