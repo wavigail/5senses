@@ -64,6 +64,14 @@ section{scroll-margin-top:16px}
 .qbox{background:var(--navy);color:#fff;padding:22px}
 .qbox h3{font-size:22px;margin-bottom:8px;color:var(--yellow)}
 
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:34px}
+@media (max-width:820px){.phases{grid-template-columns:repeat(2,1fr)}}
+.ph{padding:14px;color:var(--ink-on-color);min-width:0}
+.ph .n{font-family:var(--display);font-size:26px;line-height:1}
+.ph .t{font-weight:700;font-size:19px}
+.ph small{display:block;font-size:14px;opacity:.95;line-height:1.4;margin-top:4px}
+.ph.d1{background:var(--d1);color:var(--ink-on-yellow)}.ph.d2{background:var(--d2);color:#0f3442}.ph.d3{background:var(--d3);color:#1d3a4b}.ph.d4{background:var(--red)}.ph.d5{background:#215068}
+.ph.dim{opacity:.55}
 .stages{margin-top:40px}
 .stages>h2{font-size:30px}
 .stages>p{color:var(--muted);margin:4px 0 16px;max-width:70ch}
@@ -74,10 +82,13 @@ section{scroll-margin-top:16px}
 .stg .n{font-family:var(--display);font-size:15px;opacity:.85}
 .stg h3{font-size:30px;line-height:1.1}
 .stg .v{display:block;font-weight:700;font-size:16px;margin-top:2px}
+.stg .axs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:8px;font-size:13px;font-weight:700}
+.stg .ax{padding:0 7px;border:1.5px solid currentColor;white-space:nowrap}
+.stages .own{margin-top:10px;font-size:15px;color:var(--fg)}
 .stg ul{margin:0;padding:14px 16px 6px;padding-inline-start:30px;font-size:15.5px;line-height:1.45;display:grid;gap:6px;flex:1}
 .stg li::marker{color:var(--c)}
 .stg .ai{margin:6px 12px 14px;padding:10px 12px;background:var(--bg);border-inline-start:4px solid var(--c);font-size:14.5px;line-height:1.4}
-.stg .ai b{display:block;font-size:13px;color:var(--muted)}
+.stg .ai b{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:2px}.stg .ai b svg{height:1.6em;width:auto;flex:none}
 .stg.d1{--c:var(--d1);--k:#1d3a4b}.stg.d2{--c:var(--d2);--k:#0f3442}.stg.d3{--c:var(--d3);--k:#1d3a4b}.stg.d4{--c:var(--red);--k:#fff}.stg.d5{--c:#215068;--k:#fff}
 @media (max-width:1000px){.stg-row{grid-template-columns:1fr;gap:10px}.stg header{clip-path:none;padding:12px 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.stg h3{font-size:26px}}
 
@@ -239,6 +250,33 @@ ul.chk input:checked+span{color:var(--muted);text-decoration:line-through;text-d
 .rub table,.rubt{border-collapse:collapse;width:100%;margin-top:8px;font-size:15px}
 .rub td,.rubt td{border-top:1px solid var(--line);padding:6px 4px}
 .rub td:last-child,.rubt td:last-child{width:60px;text-align:center;font-family:var(--display);font-variant-numeric:tabular-nums}
+/* my star: self-assessment at the end of הנצה */
+.kq{display:grid;gap:14px;margin-top:22px}
+.kax{border:2px solid var(--line);border-inline-start:8px solid var(--c);padding:16px 18px;display:grid;gap:10px;min-width:0}
+.kax h3{font-size:24px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.kax h3 small{font-family:var(--body);font-size:15px;font-weight:400;color:var(--muted)}
+.kopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:820px){.kopts{grid-template-columns:1fr}}
+.kopt{font:inherit;text-align:start;cursor:pointer;border:2px solid var(--line);background:var(--bg);color:var(--fg);padding:10px 12px;display:grid;gap:4px;align-content:start;font-size:15px;line-height:1.45}
+.kopt b{font-family:var(--display);font-weight:400;font-size:17px;color:var(--muted)}
+.kopt:hover{border-color:var(--c)}
+.kopt[aria-pressed="true"]{border-color:var(--c);background:var(--soft);box-shadow:inset 0 -5px 0 var(--c)}
+.kopt[aria-pressed="true"] b{color:var(--fg)}
+.kopt:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.kax label{font-size:14px;color:var(--muted);display:grid;gap:4px}
+.kax input{font:inherit;font-size:15px;border:2px solid var(--line);background:var(--bg);color:var(--fg);padding:7px 10px;width:100%}
+.kres{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--soft);padding:20px}
+@media (max-width:760px){.kres{grid-template-columns:1fr}}
+.kres svg{width:100%;max-width:520px;height:auto;justify-self:center}
+.kres .ring{fill:none;stroke:var(--line);stroke-width:1.5}
+.kres .spoke{stroke:var(--line);stroke-width:1.5}
+.kres .al{font-family:var(--display);font-size:19px;fill:var(--fg)}
+.kres .goal{fill:none;stroke:var(--yellow);stroke-width:3;stroke-dasharray:8 6}
+.kres .me{fill:var(--teal);fill-opacity:.85;stroke:var(--navy);stroke-width:2.5;stroke-linejoin:round}
+.kres .tip{stroke:var(--bg);stroke-width:2}
+.ksum{display:grid;gap:10px;min-width:0}
+.ksum h3{font-size:26px}
+.ksum .k{font-size:15px}
 /* seven habits */
 .lead2{font-family:var(--display);font-size:clamp(24px,3.6vw,34px);margin-top:10px;line-height:1.25}
 .lead2 mark{background:var(--yellow);color:#1d3a4b;padding:0 .2em}
@@ -848,7 +886,7 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 
 function nav(active){
   const n=document.getElementById("nav");
-  n.innerHTML = `<a href="#home" ${active==="home"?'aria-current="page"':""}>כל הנושאים</a><a href="#gallery" ${active==="gallery"?'aria-current="page"':""} style="background:var(--yellow);color:#1d3a4b;border-color:var(--yellow)">גלריית השראה</a><a href="#tik" ${active==="tik"?'aria-current="page"':""} style="background:var(--navy);color:#fff;border-color:var(--navy)">מלווה לתיק</a><a href="#habits" ${active==="habits"?'aria-current="page"':""} style="background:var(--soft)">שבעה הרגלים</a>` +
+  n.innerHTML = `<a href="#home" ${active==="home"?'aria-current="page"':""}>כל הנושאים</a><a href="#gallery" ${active==="gallery"?'aria-current="page"':""} style="background:var(--yellow);color:#1d3a4b;border-color:var(--yellow)">גלריית השראה</a><a href="#tik" ${active==="tik"?'aria-current="page"':""} style="background:var(--navy);color:#fff;border-color:var(--navy)">מלווה לתיק</a>` +
     PROJECTS.map(p=>`<a href="#${p.id}" ${active===p.id?'aria-current="page"':""} style="border-bottom-color:${SENSES[p.sense].color}">${esc(p.title)}</a>`).join("");
 }
 
@@ -880,19 +918,14 @@ function home(){
     <p class="lead">לכל אחד מארבעה-עשר הנושאים יש כאן עמוד משלו: שאלות לשלב החריש, משימות מחקר לשלב הזריעה, ולפחות 10 מקורות עם תקציר והסבר איך להשתמש בכל אחד. בשלבי הנביטה וההנצה תמצאו רק שאלות. את התשובות תמצאו בעצמכן.</p></div>
     <div class="qbox"><h3>לפני שפותחות תוכנות עיצוב או דפי סקיצות</h3><p>התעמקו במקורות השונים כאן ואספו השראה רלוונטית לקובץ המחקר האישי שלכן.</p></div>
   </section>
-  <section class="stages" aria-labelledby="stages-h">
-    <h2 id="stages-h">חמשת השלבים של הפרויקט</h2>
-    <p>מהבעיה ועד התערוכה. כל שלב נשען על מה שגיליתן בשלב שלפניו.</p>
-    <ol class="stg-row">
-    <li class="stg d1"><header><span class="n">D1</span><h3>חריש</h3><span class="v">מגדירות את הבעיה</span></header><ul><li>מפת חשיבה ביד, בלי בינה, ובחירת תחום שמעניין אתכן</li><li>תיאור הבעיה וקהל היעד: מה קיים היום, ולמי זה מפריע</li><li>שלושה מקורות, ולכל אחד מסקנה במילים שלכן</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>שואל שאלות המשך על התשובות שלכן. לא כותב במקומכן.</p></li>
-    <li class="stg d2"><header><span class="n">D2</span><h3>זריעה</h3><span class="v">חוקרות לעומק</span></header><ul><li>שאלת מחקר: כיצד נוכל ל… עבור… ובכך…?</li><li>ראיון: קודם ראיון דמה מול כלי הבינה, ואחר כך ראיון אמיתי עם מישהי מקהל היעד</li><li>פרסונה שמייצגת את קהל היעד, ומסע לקוחה</li><li>טרנדים, STEM ודף השראה, ומהם מסקנות ושפה עיצובית</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>שותף לאימון: ראיון דמה לפני הראיון האמיתי. השאלות והמסקנות שלכן.</p></li>
-    <li class="stg d3"><header><span class="n">D3</span><h3>נביטה</h3><span class="v">מייצרות רעיונות</span></header><ul><li>לפחות 10 רעיונות שונים באמת, בסקיצות ביד, שנשענים על מה שגיליתן בזריעה</li><li>יתרונות וחסרונות לכל רעיון. גם רעיון שנפסל נשאר בתיק, עם הסיבה</li><li>התנסות בחומרים, מתועדת בצילום</li><li>חמש האינטליגנציות ו-STEAM: ארגז כלים לבדיקת הרעיונות, לא רשימה שחייבים למלא</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>שואל שאלה אחת לפי אינטליגנציה. לא מציע רעיונות.</p></li>
-    <li class="stg d4"><header><span class="n">D4</span><h3>הנצה</h3><span class="v">בוחרות כיוון ומפתחות</span></header><ul><li>בחירת כיוון אחד מהנביטה, עם נימוק. ששת כובעי החשיבה יכולים לעזור, לפי בחירתכן</li><li>מודל מהיר בידיים של משתמשת אמיתית: לפני המשוב ואחריו</li><li>תרחישי שימוש: לפני, תוך כדי, אחרי</li><li>אפיון סופי: חומרים, מידות, צבעים, מנגנון ומשמעויות</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>עוזר לנסח קריטריונים לבחירה. ההחלטה שלכן.</p></li>
-    <li class="stg d5"><header><span class="n">D5</span><h3>פריחה</h3><span class="v">מציגות ומסכמות</span></header><ul><li>תוצר סופי: דגם, הדפסה וצילומים טובים</li><li>דף הכנה לפרזנטציה, טקסט לתערוכה ומעמד הגשה</li><li>רפלקציה, דף קרדיטים ויומן ההכרעות המלא</li></ul><p class="ai"><b>כלי הבינה בשלב הזה</b>בוחן קשוח שמוצא חולשות בטקסט. הדמיה מבינה מסומנת ומונחת ליד הסקיצה שלכן.</p></li>
-    </ol>
-  </section>
-  <a class="tikcta" href="#tik"><b>מלווה לתיק התהליך</b><span>מה חייב להופיע במצגת בכל פרק, משימות שמחברות בין האתר, כלי הבינה והמצגת, ובדיקת מוכנות לייצוא PDF ←</span></a>
-  <a class="tikcta" href="#habits" style="background:var(--soft);color:var(--fg);border:2px solid var(--fg)"><b style="color:var(--fg)">שבעה הרגלים לתיק</b><span>לא רק מה עשיתן, איך החלטתן: יומן הכרעות, שני מרואיינים, אישור לשימוש במידע, קרדיטים ושאלות הכנות ←</span></a>
+  <div class="phases" aria-label="שלבי 7D בתיק">
+    <div class="ph d1"><div class="n">D1</div><div class="t">חריש</div><small>מפת חשיבה, תיאור הבעיה והגדרתה</small></div>
+    <div class="ph d2"><div class="n">D2</div><div class="t">זריעה</div><small>מחקר משתמשים, שוק ו-STEM</small></div>
+    <div class="ph d3"><div class="n">D3</div><div class="t">נביטה</div><small>כאן: רק שאלות דרך 5 האינטליגנציות</small></div>
+    <div class="ph d4"><div class="n">D4</div><div class="t">הנצה</div><small>כאן: רק שאלות. הקונספט שלכן.</small></div>
+    <div class="ph d5"><div class="n">D5</div><div class="t">פריחה</div><small>CMF, שרטוטים, מיתוג</small></div>
+  </div>
+  <a class="tikcta" href="#tik"><b>מלווה לתיק התהליך</b><span>חמשת השלבים, מה חייב להופיע במצגת בכל פרק, שבעה הרגלים לתיק (יומן הכרעות, אישור לשימוש במידע, קרדיטים ושאלות הכנות), ובדיקת מוכנות לייצוא PDF ←</span></a>
   <h2 class="sec">הנושאים, לפי החוש החסר</h2>
   <p class="sec-sub">בחרו את הנושא שלכן. כדאי להציץ גם בנושאים של הקבוצות האחרות באותו חוש; הרבה מקורות משותפים.</p>
   <div class="senses">${groups}</div>
@@ -1015,7 +1048,7 @@ const TIK = [
  prompt:"אני בשלב רעיונאות בפרויקט עיצוב מוצר בנושא [הנושא]. אסור לך להציע רעיונות, פתרונות או דוגמאות למוצרים. זה הרעיון שלי במשפט: [הרעיון]. שאל אותי שאלה אחת בלבד מנקודת המבט של האינטליגנציה ה[יישומית / קוגניטיבית / חברתית / יצירתית / רגשית] של עזרי טרזי, וחכה לתשובה שלי.",
  rub:[["לפחות 10 רעיונות שונים באמת",6],["יתרונות, חסרונות וחמש האינטליגנציות",5],["התנסות בחומרים",4]]},
 {id:"t4",n:"D4",t:"הנצה",bg:"var(--red)",ink:"#fff",pages:"שקפים 22 עד 24",nosol:true,
- must:[["שקף 22","בחירת כיוון אחד מהנביטה ופיתוחו, עם נימוק"],["שקף 22","מודל מהיר שנבדק בידיים של משתמש אמיתי: המודל לפני המשוב ואחריו"],["שקף 23","תרחישי שימוש במוצר: לפני, תוך כדי, אחרי"],["שקף 24","אפיון סופי: חומרים, מידות, צבעים, מנגנון, והמשמעויות"],["שקף 24","שאלה אחת: מי עוד עלול להיות מושפע מהמוצר?"]],
+ must:[["שקף 22","בחירת כיוון אחד מהנביטה ופיתוחו, עם נימוק"],["שקף 22","מודל מהיר שנבדק בידיים של משתמש אמיתי: המודל לפני המשוב ואחריו"],["שקף 23","תרחישי שימוש במוצר: לפני, תוך כדי, אחרי"],["שקף 24","אפיון סופי: חומרים, מידות, צבעים, מנגנון, והמשמעויות"],["שקף 24","שאלה אחת: מי עוד עלול להיות מושפע מהמוצר?"],["שקף 24","הכוכב שלי: מדידה עצמית בחמשת הצירים בעמוד ״הכוכב שלי״ באתר, וצילום הכוכב בסוף ההנצה"]],
  task:{h:"המודל מדבר",steps:["בנו מודל מקרטון או מנייר לפני כל הדמיה במחשב.","הניחו אותו בידיים של משתמש אמיתי. תעדו שלושה ציטוטים: מה היה לא נוח? מה הפתיע?","לשקף 22, השתמשו בכלי הבינה רק כדי לנסח קריטריונים לבחירה (הפרומפט למטה). את ההחלטה אתן מקבלות.","רשות: הפעילו את ששת הכובעים מעמוד הנושא על 2–3 הכיוונים המובילים, והשתמשו במה שעלה כדי לנמק את הבחירה בשקף 22."],trace:"בשקף 22: צילום של המשתמש עם המודל (באישורו), שלושת הציטוטים, ומודל לפני ואחרי המשוב."},
  prompt:"אני בוחרת בין כמה כיווני קונספט בפרויקט עיצוב מוצר בנושא [הנושא]. אל תדרג אותם, אל תמליץ ואל תציע כיוון חדש. עזור לי לנסח ארבעה קריטריונים לבחירה, ושאל אותי מה הכי חשוב למשתמש שלי.",
  rub:[["בחירה מנומקת ובדיקת מודל עם משתמש",5],["תרחישי שימוש",5],["אפיון סופי ומשמעויות",5]]},
@@ -1046,15 +1079,27 @@ function tik(){
   const sum = TIK.reduce((a,c)=>a+c.rub.reduce((x,r)=>x+r[1],0),0);
   return `<div class="crumb"><a href="#home">כל הנושאים</a> · מלווה לתיק</div>
   <h2 class="ptitle">מלווה לתיק התהליך</h2>
-  <p class="sec-sub" style="margin-top:10px">התיק הוא העותק שלכן של המצגת, ״החוש החסר | מיני־פרויקט בעיצוב מוצר״. הוא גדל לאורך הפרויקט, ובסוף יוצא כקובץ PDF אחד. כאן הכול לפי סדר השקפים: מה חייב להופיע בכל שקף, משימה שמחברת בין האתר, כלי הבינה והמצגת, וטיוטת מחוון. מספרי השקפים הם המספרים שרואים בצד שמאל של העורך ב-Google Slides. לא מוסיפים ולא מוחקים שקפים. סמנו מה כבר נמצא בתיק. הסימון נשמר רק בדפדפן שלכן.</p>
+  <p class="sec-sub" style="margin-top:10px">התיק הוא העותק שלכן של המצגת, ״החוש החסר | מיני־פרויקט בעיצוב מוצר״. הוא גדל לאורך הפרויקט, ובסוף יוצא כקובץ PDF אחד. כאן הכול לפי סדר השקפים: מה חייב להופיע בכל שקף, משימה שמחברת בין האתר, כלי הבינה והמצגת, וטיוטת מחוון. מספרי השקפים הם המספרים שרואים בצד שמאל של העורך ב-Google Slides. סמנו מה כבר נמצא בתיק. הסימון נשמר רק בדפדפן שלכן.</p>
+  <section class="stages" style="margin-top:24px" aria-labelledby="stages-h">
+    <h2 id="stages-h">חמשת השלבים של הפרויקט</h2>
+    <p>מהבעיה ועד התערוכה. כל שלב נשען על מה שגיליתן בשלב שלפניו.</p>
+    <ol class="stg-row">
+    <li class="stg d1"><header><span class="n">D1</span><h3>חריש</h3><span class="v">מגדירות את הבעיה</span><span class="axs"><span class="axl">★ בכוכב</span><span class="ax">ערך</span></span></header><ul><li>מפת חשיבה ביד, בלי בינה, ובחירת תחום שמעניין אתכן</li><li>תיאור הבעיה וקהל היעד: מה קיים היום, ולמי זה מפריע</li><li>שלושה מקורות, ולכל אחד מסקנה במילים שלכן</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>שואל שאלות המשך על התשובות שלכן. לא כותב במקומכן.</p></li>
+    <li class="stg d2"><header><span class="n">D2</span><h3>זריעה</h3><span class="v">חוקרות לעומק</span><span class="axs"><span class="axl">★ בכוכב</span><span class="ax">שיפוט</span></span></header><ul><li>שאלת מחקר: כיצד נוכל ל… עבור… ובכך…?</li><li>ראיון: קודם ראיון דמה מול כלי הבינה, ואחר כך ראיון אמיתי עם מישהי מקהל היעד</li><li>פרסונה שמייצגת את קהל היעד, ומסע לקוחה</li><li>טרנדים, STEM ודף השראה, ומהם מסקנות ושפה עיצובית</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>שותף לאימון: ראיון דמה לפני הראיון האמיתי. השאלות והמסקנות שלכן.</p></li>
+    <li class="stg d3"><header><span class="n">D3</span><h3>נביטה</h3><span class="v">מייצרות רעיונות</span><span class="axs"><span class="axl">★ בכוכב</span><span class="ax">מקוריות</span></span></header><ul><li>לפחות 10 רעיונות שונים באמת, בסקיצות ביד</li><li>חידוש עם סיבה: כל רעיון נשען על המחקר ועונה על צורך אמיתי של האנשים שהקשבתן להם</li><li>יתרונות וחסרונות לכל רעיון. גם רעיון שנפסל נשאר בתיק, עם הסיבה</li><li>התנסות בחומרים, מתועדת בצילום</li><li>חמש האינטליגנציות ו-<bdi dir="ltr">STE(A)M</bdi>: ארגז כלים לבדיקת הרעיונות, לא רשימה שחייבים למלא</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>שואל שאלה אחת לפי אינטליגנציה. לא מציע רעיונות.</p></li>
+    <li class="stg d4"><header><span class="n">D4</span><h3>הנצה</h3><span class="v">בוחרות כיוון ומפתחות</span><span class="axs"><span class="axl">★ בכוכב</span><span class="ax">שיפוט</span><span class="ax">איכות התוצר</span></span></header><ul><li>בחירת כיוון אחד מהנביטה, עם נימוק. ששת כובעי החשיבה יכולים לעזור, לפי בחירתכן</li><li>מודל מהיר בידיים של משתמשת אמיתית: לפני המשוב ואחריו</li><li>תרחישי שימוש: לפני, תוך כדי, אחרי</li><li>אפיון סופי: חומרים, מידות, צבעים, מנגנון ומשמעויות</li><li><a href="#kochav"><b>בסוף ההנצה: הכוכב שלי</b></a>, מדידה עצמית בחמשת הצירים של בוגרת המגמה</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>עוזר לנסח קריטריונים לבחירה. ההחלטה שלכן.</p></li>
+    <li class="stg d5"><header><span class="n">D5</span><h3>פריחה</h3><span class="v">מציגות ומסכמות</span><span class="axs"><span class="axl">★ בכוכב</span><span class="ax">איכות התוצר</span><span class="ax">בעלות</span></span></header><ul><li>תוצר סופי: דגם, הדפסה וצילומים טובים</li><li>דף הכנה לפרזנטציה, טקסט לתערוכה ומעמד הגשה</li><li>רפלקציה, דף קרדיטים ויומן ההכרעות המלא</li></ul><p class="ai"><b>${BOT}כלי הבינה בשלב הזה</b>בוחן קשוח שמוצא חולשות בטקסט. הדמיה מבינה מסומנת ומונחת ליד הסקיצה שלכן.</p></li>
+    </ol>
+    <p class="own">★ <b>בעלות</b>, הציר החמישי בכוכב, מתחזקת לאורך כל הדרך, בכל שורה ביומן ההכרעות (אימצתי, שיניתי או פסלתי, ולמה), ומוצגת בפריחה, כשאתן מציגות ומגינות על ההחלטות שלכן. בסוף ההנצה ממלאות את <a href="#kochav">הכוכב שלי</a>.</p>
+  </section>
   <div class="tprog" aria-live="polite"><div class="bar"><span id="tik-bar"></span></div><b id="tik-count"></b></div>
   <div class="airules"><h3>ארבעה כללים לעבודה עם בינה בתיק</h3><ol>
     <li><b>משתמשות רק בכלי שהמורה אישרה לכן בבית הספר.</b></li>
     <li><b>הבינה שואלת, אתן עונות.</b> בנביטה ובהנצה היא לא מציעה רעיונות או פתרונות.</li>
     <li><b>כל טקסט או תמונה מבינה מסומנים.</b> תווית ״בינה״ או צבע כתום, ולידם משפט שלכן: מה שיניתן ולמה.</li>
     <li><b>המשתמשים אמיתיים.</b> ציטוטים, ראיונות, תצפיות וצילומים מגיעים רק מהעולם.</li></ol>
-    <p style="margin-top:10px">כל הצעה שהזיזה החלטה, מאדם, מבינה או מחיפוש, נרשמת ב״יומן הכרעות״ בנספחים (שקף 28): אימצתי, שיניתי או פסלתי, ולמה. <a href="#habits" style="color:var(--yellow);font-weight:700">לשבעה הרגלים לתיק ←</a></p></div>
-  <nav class="tjump" aria-label="פרקי התיק">${TIK.map(c=>`<a href="#tik" data-jump="${c.id}" style="background:${c.bg};color:${c.ink}">${c.n==="פתיחה"||c.n==="סיכום"?esc(c.n):c.n+" "+esc(c.t)}</a>`).join("")}<a href="#tik" data-jump="pdf" style="border:2px solid var(--fg)">ייצוא PDF</a></nav>
+    <p style="margin-top:10px">כל הצעה שהזיזה החלטה, מאדם, מבינה או מחיפוש, נרשמת ב״יומן הכרעות״ בנספחים (שקף 28): אימצתי, שיניתי או פסלתי, ולמה. <a href="#tik" data-jump="habits-sec" style="color:var(--yellow);font-weight:700">לשבעה הרגלים לתיק ←</a></p></div>
+  <nav class="tjump" aria-label="פרקי התיק">${TIK.map(c=>`<a href="#tik" data-jump="${c.id}" style="background:${c.bg};color:${c.ink}">${c.n==="פתיחה"||c.n==="סיכום"?esc(c.n):c.n+" "+esc(c.t)}</a>`).join("")}<a href="#tik" data-jump="habits-sec" style="border:2px solid var(--fg)">שבעה הרגלים</a><a href="#tik" data-jump="pdf" style="border:2px solid var(--fg)">ייצוא PDF</a></nav>
   ${TIK.map(c=>`<section class="stage tk" id="${c.id}"><aside style="background:${c.bg};color:${c.ink}"><div class="n">${c.n.length<4?c.n:""}</div><div class="t">${esc(c.t)}</div><small>${esc(c.pages)}</small></aside><div>
     ${c.nosol?`<div class="nosol"><b>כאן אין פתרונות.</b>לא מהאתר ולא מכלי הבינה. הרעיונות שלכן בלבד.</div>`:""}
     <div><h3>מה חייב להופיע בתיק</h3><ul class="chk">${c.must.map((m,i)=>box(c.id+"-"+i,m)).join("")}</ul></div>
@@ -1067,6 +1112,7 @@ function tik(){
       <div class="row"><button class="btn" type="button" data-copy="pr-${c.id}">העתקה</button><span class="note" data-msg="pr-${c.id}"></span></div></div>`:""}
     <details class="rub"><summary>טיוטת מחוון לפרק · ${c.rub.reduce((x,r)=>x+r[1],0)} נק׳</summary><table><tbody>${c.rub.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table></details>
   </div></section>`).join("")}
+  ${habits()}
   <section class="stage tk" id="pdf"><aside style="background:var(--soft);color:var(--fg);border:2px solid var(--fg)"><div class="t">ייצוא ל-PDF</div><small>הגשה: 26.1.2027</small></aside><div>
     <div><h3>בדיקת מוכנות</h3><ul class="chk">${PDFCHECK.map((m,i)=>box("pdf-"+i,m)).join("")}</ul></div>
     <div><h3>מחוון התיק: ${sum} נק׳</h3><p class="note">טיוטה לפי סדר השקפים במצגת, על בסיס דרישות המפמ״ר (המחוון נכתב בידי המורה). המיני-פרויקט הוא 20% מהציון.</p>
@@ -1090,17 +1136,15 @@ function wireTik(){
 const SRC = {p:{n:"אדם",c:"#2f6fb5"},ai:{n:"בינה מלאכותית",c:"var(--orange)"},s:{n:"חיפוש ומקורות",c:"#8a9aa3"},no:{n:"בחרתי בלי בינה",c:"#c9a227"}};
 const dot = k => `<span class="dot" style="background:${SRC[k].c}" aria-hidden="true"></span>`;
 function habits(){
-  nav("habits");
   const H=(n,id,t,sub,where,body)=>`<section class="hb" id="${id}"><div class="hn">0${n}</div><div><h3>${t}</h3><p class="hsub">${sub}</p><p class="where">${where}</p>${body}</div></section>`;
   const row=(st,k,src,what,did,why)=>`<tr><td>${st}</td><td>${dot(k)} ${src}</td>${what===null?"":`<td>${what}</td>`}<td><b>${did}</b></td><td>${why}</td></tr>`;
-  return `<div class="crumb"><a href="#home">כל הנושאים</a> · שבעה הרגלים</div>
-  <h2 class="ptitle">שבעה הרגלים לתיק</h2>
+  return `<section id="habits-sec" class="hsec"><h2 class="sec">איך מחליטות: שבעה הרגלים לאורך הדרך</h2>
   <p class="lead2">לא רק מה עשיתן. <mark>איך החלטתן.</mark></p>
-  <p class="sec-sub" style="margin-top:10px">שבעה הרגלים קטנים שהופכים תיק תהליך טוב לתיק של מעצבת. כל אחד לוקח כמה דקות. הכול נכנס לשקפים שכבר יש במצגת שלכן, בעיקר לנספחים (שקף 28) ולרפלקציה (שקף 27). לא מוסיפים שקפים.</p>
+  <p class="sec-sub" style="margin-top:10px">שבעה הרגלים קטנים שהופכים תיק תהליך טוב לתיק של מעצבת. כל אחד לוקח כמה דקות, ונכנס לתיק שלכן, בעיקר לנספחים (שקף 28) ולרפלקציה (שקף 27).</p>
   <div class="legend">${Object.keys(SRC).map(k=>`<span>${dot(k)} ${SRC[k].n}</span>`).join("")}</div>
   <div class="why"><h3>למה זה חשוב?</h3><p>כל אחת יכולה היום לקבל מבינה מלאכותית עשרה רעיונות בשנייה. מה שהופך אתכן למעצבות זה לא כמות הרעיונות, אלא ההחלטות: מה לקחתן, מה שיניתן, מה זרקתן, ולמה. ההרגלים כאן עוזרים להראות את ההחלטות האלה בתיק, בלי עבודה כפולה.</p>
   <p style="margin-top:8px"><b>משתמשות רק בכלי הבינה שהמורה אישרה לכן בבית הספר.</b></p></div>
-  <nav class="tjump" aria-label="ההרגלים">${["יומן הכרעות","גם ״בלי בינה״ זו החלטה","מה השתנה","שני אנשים","אישור לשימוש במידע","דף קרדיטים","שאלות הכנות","מה מוסיפים בכל שלב"].map((t,i)=>`<a href="#habits" data-jump="h${i+1}" style="border:2px solid var(--line)">${i<7?(i+1)+". ":""}${t}</a>`).join("")}</nav>
+  <nav class="tjump" aria-label="ההרגלים">${["יומן הכרעות","גם ״בלי בינה״ זו החלטה","מה השתנה","שני אנשים","אישור לשימוש במידע","דף קרדיטים","שאלות הכנות"].map((t,i)=>`<a href="#tik" data-jump="h${i+1}" style="border:2px solid var(--line)">${i+1}. ${t}</a>`).join("")}</nav>
 
   ${H(1,"h1","יומן הכרעות","לא יומן של כל מה שעשיתן. רק הרגעים שבהם משהו הזיז החלטה.","בנספחים (שקף 28), מהיום הראשון ועד הפריחה",
   `<p>הצעה יכולה להגיע מכל מקום: ממרואיינת, מהמורה, מחברה, מאמא, מחיפוש בגוגל או מבינה מלאכותית. בכל פעם שהצעה כזו שינתה משהו בפרויקט, רושמות שורה אחת, ומצבעות את המקור.</p>
@@ -1145,25 +1189,87 @@ function habits(){
   `<ol class="honest"><li>מה עשיתי בעצמי, מה קיבלתי מאחרים ומכלי בינה, ומאיפה הגיע כל מקור?</li><li>איפה בינה הייתה יכולה לעזור לי, ולמה בחרתי שלא?</li><li>איזו החלטה אחת ביומן הכי שינתה את הפרויקט?</li><li>מי עוד עלול להיות מושפע מהמוצר שלי, גם כשהוא עובד מצוין?</li></ol>
   <p class="okay"><b>שימוש מדווח בבינה לא מוריד ציון.</b> מה שחשוב הוא שרואים את השיקול שלכן. דיווח כנה הוא חלק מעבודה מקצועית.</p>`)}
 
-  <section class="hb" id="h8"><div class="hn">✓</div><div><h3>מה מוסיפים בכל שלב</h3><p class="hsub">רוב הדברים כבר נמצאים בתיק שלכן. צריך רק להוסיף להם שורה.</p>
-  <div class="stagelist">
-  <div style="border-color:var(--d1)"><b>חריש</b><small>שקפים 4 עד 6</small><ul><li>פותחות את יומן ההכרעות. השורה הראשונה: מפת החשיבה נעשתה ביד, ולמה.</li><li>לכל מקור: קישור, ומה הוא שינה אצלכן.</li></ul></div>
-  <div style="border-color:var(--d2)"><b>זריעה</b><small>שקפים 7 עד 19</small><ul><li>שני אנשים לפחות מקהל היעד, מסוגים שונים.</li><li>אישור להקליט, לצטט ולצלם, רשום בנספחים.</li><li>שאלת המחקר: גרסה ראשונה ליד הגרסה הסופית.</li></ul></div>
-  <div style="border-color:var(--d3)"><b>נביטה</b><small>שקפים 20 ו-21</small><ul><li>גם רעיונות שנפסלו נשארים בתיק, עם סיבה.</li><li>כל הדמיה מבינה מסומנת בכתום, ליד הסקיצה שלכן.</li></ul></div>
-  <div style="border-color:var(--red)"><b>הנצה</b><small>שקפים 22 עד 24</small><ul><li>המודל לפני ואחרי המשוב של המשתמש.</li><li>שאלה אחת: מי עוד עלול להיות מושפע מהמוצר?</li></ul></div>
-  <div style="border-color:var(--navy)"><b>פריחה וסיכום</b><small>שקפים 25 עד 28</small><ul><li>דף קרדיטים בראש הנספחים.</li><li>היומן המלא בנספחים.</li><li>ארבע שאלות הכנות ברפלקציה.</li></ul></div>
-  </div>
-  <p style="margin-top:16px"><a class="btn" href="#tik" style="text-decoration:none;display:inline-block">למלווה לתיק, שקף אחרי שקף ←</a></p></div></section>`;
+</section>`;
 }
-function wireHabits(){
-  document.querySelectorAll("[data-jump]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView();}));
+
+/* ---------- הכוכב שלי: מדידה עצמית בסוף ההנצה ---------- */
+const STAR=[
+{n:"ערך",q:"עד כמה הבעיה שלי אמיתית וחשובה לאנשים?",c:"var(--d1)",L:[
+ "ניסחתי את הנושא כמשימה (״לעצב…״), והערך לאנשים עדיין כללי.",
+ "ניסחתי בעיה אחת ברורה וקהל יעד מוגדר, אחרי שהקשבתי לאנשים אמיתיים.",
+ "המחקר שינה את ניסוח הבעיה שלי. אני יודעת מי עוד מושפע ומה עלול להשתבש.",
+ "מצאתי הזדמנות שאחרים לא ראו, ואני יודעת להגן על הניסוח שלי מול ביקורת."]},
+{n:"מקוריות",q:"עד כמה הרעיון שלי סוטה מהממוצע, ולא סתם?",c:"var(--d3)",L:[
+ "יש לי רעיונות ראשונים, וחלקם דומים למה שכבר קיים.",
+ "יש לי בנק רעיונות רחב, ואני מזהה כשרעיון ״נשמע כמו כולם״.",
+ "בדקתי מה התשובה הצפויה, גם מול כלי הבינה, ובחרתי לסטות ממנה עם נימוק.",
+ "חיברתי בין תחומים רחוקים, והסטייה שלי משרתת את הצורך. היא לא גימיק."]},
+{n:"איכות התוצר",q:"עד כמה המודל שלי עובד, מתאים ועשוי היטב?",c:"var(--d2)",L:[
+ "את המוצר שלי רואים בעיקר בסקיצה או בהדמיה.",
+ "יש לי מודל שעובד בתרחיש הבסיסי ומתאים לקהל.",
+ "בדקתי את המודל בתנאים אמיתיים, עם משתמשת, ושיניתי אותו בעקבות הבדיקה.",
+ "הבדיקה בחומר גילתה לי משהו ששינה את הקונספט, ואני שולטת בפרטים."]},
+{n:"שיפוט",q:"על סמך מה בחרתי את הכיוון?",c:"var(--d4)",L:[
+ "אני מזהה מתי אין לסמוך על תשובה של כלי הבינה. את הכיוון בחרתי בעיקר לפי תחושה.",
+ "בחרתי כיוון לפי קריטריונים שקבעתי מראש, ורשמתי ביומן הכרעה אחת לפחות עם חלופה שנפסלה.",
+ "כל הצעה חשובה, מבינה, מאדם או ממני, בדקתי מול ראיות. ביומן רשום: אימצתי, שיניתי או פסלתי.",
+ "בניתי לעצמי דרך לבדוק את הפתרון, ושמתי לב גם כשהכלי עצמו טעה."]},
+{n:"בעלות",q:"מי הוביל את התהליך: אני או הכלים?",c:"var(--d5)",L:[
+ "עבדתי לפי ההנחיות, ואני יודעת לומר מה נעשה בעזרת כלי הבינה.",
+ "תכננתי את השלבים ועמדתי בהם. בחרתי מתי להשתמש בבינה, ולמה.",
+ "שיניתי את דרך העבודה כשהיא לא עבדה, ואני יודעת מה לא כדאי למסור לכלי.",
+ "יזמתי משהו שלא ביקשו ממני: פניתי למומחית, בניתי כלי או שיתוף פעולה."]}];
+const LVN=["משתמשת","מיישמת","משלבת","יוצרת"];
+let STV=[0,0,0,0,0], STE=["","","","",""];
+try{const j=JSON.parse(localStorage.getItem("kochav")||"null"); if(j&&Array.isArray(j.v)&&j.v.length===5){STV=j.v;STE=j.e||STE;}}catch(e){}
+function saveStar(){try{localStorage.setItem("kochav",JSON.stringify({v:STV,e:STE}));}catch(e){}}
+function starSvg(v){
+  const R=160, pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [(Math.cos(a)*R*r/4).toFixed(1),(Math.sin(a)*R*r/4).toFixed(1)];};
+  const star=vals=>{const P=[];vals.forEach((x,i)=>{const a=Math.max(x,.35),b=Math.max(vals[(i+1)%5],.35);P.push(pt(i,a));P.push(pt(i+.5,Math.min(a,b)*.5));});return P.map(p=>p.join(",")).join(" ");};
+  let g="";
+  for(let r=1;r<=4;r++) g+=`<polygon class="ring" points="${[0,1,2,3,4].map(i=>pt(i,r).join(",")).join(" ")}"/>`;
+  STAR.forEach((a,i)=>{const p=pt(i,4),q=pt(i,4.75);g+=`<line class="spoke" x1="0" y1="0" x2="${p[0]}" y2="${p[1]}"/><text class="al" x="${q[0]}" y="${(+q[1]+5).toFixed(1)}" text-anchor="${Math.abs(q[0])<10?"middle":(q[0]>0?"start":"end")}">${a.n}</text>`;});
+  g+=`<polygon class="goal" points="${star([3,3,3,3,3])}"/><polygon class="me" points="${star(v)}"/>`;
+  v.forEach((x,i)=>{if(x){const p=pt(i,x);g+=`<circle class="tip" cx="${p[0]}" cy="${p[1]}" r="7" fill="${STAR[i].c}"/>`;}});
+  return `<svg viewBox="-235 -200 470 390" role="img" aria-label="הכוכב שלי: ${STAR.map((a,i)=>a.n+" "+(v[i]||"-")).join(", ")}">${g}</svg>`;
+}
+function starSummary(){
+  const done=STV.filter(Boolean).length;
+  if(done<5) return `<h3>הכוכב שלך מתמלא</h3><p>סימנת ${done} מתוך 5 צירים. כל ציר שתסמני ימתח קצה אחד של הכוכב.</p>`;
+  const mx=Math.max(...STV), mn=Math.min(...STV);
+  const strong=STAR.filter((a,i)=>STV[i]===mx).map(a=>a.n).join(", "), weak=STAR.filter((a,i)=>STV[i]===mn).map(a=>a.n).join(", ");
+  return `<h3>זה הכוכב שלך</h3>
+  <p><b>הציר החזק:</b> ${strong}.</p>
+  ${mx===mn?"":`<p><b>הציר לחיזוק בפריחה:</b> ${weak}. מה דבר אחד שתעשי בפריחה כדי למתוח אותו?</p>`}
+  <p class="k">הקו הצהוב המקווקו הוא רמה 3, היעד של בוגרת המגמה בסוף י״ב. בי״א זה בסדר לגמרי להיות בדרך.</p>
+  <p class="k"><b>לתיק:</b> צלמי את הכוכב והדביקי אותו בסוף ההנצה (שקף 24), עם מה שכתבת בשדה ״איפה רואים את זה בתיק״.</p>`;
+}
+function kochav(){
+  nav("kochav");
+  return `<div class="crumb"><a href="#home">כל הנושאים</a> · הכוכב שלי</div>
+  <h2 class="ptitle">הכוכב שלי</h2>
+  <p class="lead2">מדידה עצמית בסוף ההנצה. <mark>לא ציון, מראה.</mark></p>
+  <p class="sec-sub" style="margin-top:10px">חמשת הצירים של בוגרת המגמה. בכל ציר בחרי את המשפט שהכי מתאר את מה שעשית עד עכשיו, ולא את מה שהיית רוצה. וכתבי איפה רואים את זה בתיק. ככל שתסמני, הכוכב שלך יתמלא.</p>
+  <div class="kq">${STAR.map((a,i)=>`<section class="kax" style="--c:${a.c}"><h3>${i+1}. ${a.n} <small>${a.q}</small></h3>
+    <div class="kopts" role="group" aria-label="${a.n}">${a.L.map((t,j)=>`<button type="button" class="kopt" data-a="${i}" data-v="${j+1}" aria-pressed="${STV[i]===j+1}"><b>${j+1} · ${LVN[j]}</b>${t}</button>`).join("")}</div>
+    <label>איפה רואים את זה בתיק? (שקף, צילום או שורה ביומן)<input type="text" data-e="${i}" value="${esc(STE[i]||"")}"></label></section>`).join("")}</div>
+  <div class="kres" id="kres"><div id="kstar">${starSvg(STV)}</div><div class="ksum" id="ksum" aria-live="polite">${starSummary()}</div></div>
+  <p style="margin-top:16px"><button type="button" class="btn" id="kreset">לנקות ולהתחיל מחדש</button></p>`;
+}
+function wireKochav(){
+  const upd=()=>{document.getElementById("kstar").innerHTML=starSvg(STV);document.getElementById("ksum").innerHTML=starSummary();saveStar();};
+  document.querySelectorAll(".kopt").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.a;STV[i]=+b.dataset.v;
+    document.querySelectorAll(`.kopt[data-a="${i}"]`).forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));upd();}));
+  document.querySelectorAll("[data-e]").forEach(t=>t.addEventListener("input",()=>{STE[+t.dataset.e]=t.value;saveStar();}));
+  document.getElementById("kreset").addEventListener("click",()=>{STV=[0,0,0,0,0];STE=["","","","",""];saveStar();route();});
 }
 
 function route(){
   const id=(location.hash||"#home").slice(1);
   const p=PROJECTS.find(x=>x.id===id);
   const app=document.getElementById("app");
-  if(id==="habits"){app.innerHTML=habits();wireHabits();document.title="שבעה הרגלים לתיק · החוש החסר";window.scrollTo(0,0);return;}
+  if(id==="kochav"){app.innerHTML=kochav();wireKochav();document.title="הכוכב שלי · החוש החסר";window.scrollTo(0,0);return;}
+  if(id==="habits"){app.innerHTML=tik();wireTik();document.title="מלווה לתיק · החוש החסר";document.getElementById("habits-sec").scrollIntoView();return;}
   if(id==="tik"){app.innerHTML=tik();wireTik();document.title="מלווה לתיק · החוש החסר";window.scrollTo(0,0);return;}
   if(id==="gallery"){app.innerHTML=gallery();wireGallery();document.title="גלריית השראה · החוש החסר";window.scrollTo(0,0);return;}
   app.innerHTML = p ? project(p) : home();
