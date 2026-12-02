@@ -98,6 +98,7 @@ h2.sec{font-size:30px;margin:48px 0 6px}
 .senses{display:grid;gap:26px}
 .sense h3{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .sense h3 .sw{width:18px;height:18px;display:inline-block}
+.sicon{flex:none;display:inline-block;vertical-align:middle}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .card{display:flex;flex-direction:column;gap:6px;padding:16px;border:2px solid var(--line);text-decoration:none;min-width:0;background:var(--bg);transition:border-color .15s, transform .15s}
 .card:hover{border-color:var(--fg);transform:translateY(-2px)}
@@ -768,6 +769,8 @@ const HATS=[
  {t:"הכובע הכחול: ניהול",c:"#1f5fbf",q:"מה למדנו מכל הכובעים? איזה כיוון בוחרות, ומה הבדיקה הבאה עם משתמש?"}];
 const hatIcon=c=>`<svg viewBox="0 0 44 36" aria-hidden="true"><ellipse cx="22" cy="29" rx="20" ry="5" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 29V9q0-5 11-5t11 5v20" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 22h22" stroke="var(--fg)" stroke-width="1.5" opacity=".55"/></svg>`;
 const SENSES = {hear:{name:"שמיעה",color:"var(--orange)"},see:{name:"ראייה",color:"var(--teal)"},touch:{name:"מגע וטמפרטורה",color:"var(--red)"}};
+const SENSE_ICON = {"see":"<path d=\"M9 25.5 Q24 12 39 25.5 Q24 39 9 25.5Z\" fill=\"#fff\"/><circle cx=\"24\" cy=\"25.5\" r=\"6.2\" fill=\"C\"/><circle cx=\"24\" cy=\"25.5\" r=\"2.4\" fill=\"#fff\"/><path d=\"M11 17.5 Q24 7.5 37 17.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>","hear":"<path d=\"M24.5 9.5 C33 9.5 37 16 35.5 22.5 C34.6 26.6 31 28 30 32 C29 36.8 26 39.5 21.8 38.5 C16.5 37.2 13.5 31.5 13.5 24 C13.5 15 18 9.5 24.5 9.5Z\" fill=\"#fff\"/><path d=\"M19.5 22 C19.5 16.5 23 14.5 26.5 15 C30.5 15.6 31.5 20 29.4 22.7 C27.8 24.7 25.4 24.6 24.6 27.4 C24 29.6 25.4 31 26.6 31.2\" fill=\"none\" stroke=\"C\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>","touch":"<g fill=\"#fff\"><rect x=\"15.5\" y=\"22\" width=\"16\" height=\"16.5\" rx=\"6\"/><rect x=\"15.5\" y=\"12.5\" width=\"3.8\" height=\"15\" rx=\"1.9\"/><rect x=\"20\" y=\"9.5\" width=\"3.8\" height=\"17\" rx=\"1.9\"/><rect x=\"24.5\" y=\"10.5\" width=\"3.8\" height=\"16\" rx=\"1.9\"/><rect x=\"29\" y=\"13.5\" width=\"3.6\" height=\"14\" rx=\"1.8\"/><rect x=\"31\" y=\"21\" width=\"3.8\" height=\"12\" rx=\"1.9\" transform=\"rotate(38 33 27)\"/></g>"};
+const sicon = (k,px=34) => SENSE_ICON[k]?`<svg class="sicon" viewBox="0 0 48 48" width="${px}" height="${px}" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="${SENSES[k].color}"/>${SENSE_ICON[k].replace(/"C"/g,`"${SENSES[k].color}"`)}</svg>`:"";
 
 const GENERAL = [
 {t:"עזרי טרזי (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%A2%D7%96%D7%A8%D7%99_%D7%98%D7%A8%D7%96%D7%99",p:"d1",k:"שיטה",lang:"HE",s:"מי הוא פרופ׳ עזרי טרזי, מעצב ישראלי ופיתח את שיטת ה-7D."},
@@ -886,7 +889,7 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 
 function nav(active){
   const n=document.getElementById("nav");
-  n.innerHTML = `<a href="#home" ${active==="home"?'aria-current="page"':""}>כל הנושאים</a><a href="#gallery" ${active==="gallery"?'aria-current="page"':""} style="background:var(--yellow);color:#1d3a4b;border-color:var(--yellow)">גלריית השראה</a><a href="#tik" ${active==="tik"?'aria-current="page"':""} style="background:var(--navy);color:#fff;border-color:var(--navy)">מלווה לתיק</a>` +
+  n.innerHTML = `<a href="#home" ${active==="home"?'aria-current="page"':""}>כל הנושאים</a><a href="#gallery" ${active==="gallery"?'aria-current="page"':""} style="background:var(--yellow);color:#1d3a4b;border-color:var(--yellow)">גלריית השראה</a><a href="#tik" ${active==="tik"?'aria-current="page"':""} style="background:var(--navy);color:#fff;border-color:var(--navy)">הדרכה</a>` +
     PROJECTS.map(p=>`<a href="#${p.id}" ${active===p.id?'aria-current="page"':""} style="border-bottom-color:${SENSES[p.sense].color}">${esc(p.title)}</a>`).join("");
 }
 
@@ -908,27 +911,15 @@ function home(){
   nav("home");
   const groups = Object.keys(SENSES).map(s=>{
     const ps = PROJECTS.filter(p=>p.sense===s);
-    return `<div class="sense"><h3><span class="sw" style="background:${SENSES[s].color}"></span>${SENSES[s].name} <span class="note">· ${ps.length} פרויקטים</span></h3>
+    return `<div class="sense"><h3>${sicon(s)}${SENSES[s].name} <span class="note">· ${ps.length} פרויקטים</span></h3>
     <div class="cards">${ps.map(p=>`<a class="card" href="#${p.id}" style="border-top:6px solid ${SENSES[s].color}">
       <span class="k">${esc(p.who)}</span><span class="h">${esc(p.title)}</span>
       <span class="c">${esc(p.contrast[0])} ⟷ ${esc(p.contrast[1])}</span></a>`).join("")}</div></div>`;
   }).join("");
-  return `<section class="hero">
-    <div><h2>מה קורה כשחוש אחד <mark>חסר</mark>?</h2>
-    <p class="lead">לכל אחד מארבעה-עשר הנושאים יש כאן עמוד משלו: שאלות לשלב החריש, משימות מחקר לשלב הזריעה, ולפחות 10 מקורות עם תקציר והסבר איך להשתמש בכל אחד. בשלבי הנביטה וההנצה תמצאו רק שאלות. את התשובות תמצאו בעצמכן.</p></div>
-    <div class="qbox"><h3>לפני שפותחות תוכנות עיצוב או דפי סקיצות</h3><p>התעמקו במקורות השונים כאן ואספו השראה רלוונטית לקובץ המחקר האישי שלכן.</p></div>
-  </section>
-  <div class="phases" aria-label="שלבי 7D בתיק">
-    <div class="ph d1"><div class="n">D1</div><div class="t">חריש</div><small>מפת חשיבה, תיאור הבעיה והגדרתה</small></div>
-    <div class="ph d2"><div class="n">D2</div><div class="t">זריעה</div><small>מחקר משתמשים, שוק ו-STEM</small></div>
-    <div class="ph d3"><div class="n">D3</div><div class="t">נביטה</div><small>כאן: רק שאלות דרך 5 האינטליגנציות</small></div>
-    <div class="ph d4"><div class="n">D4</div><div class="t">הנצה</div><small>כאן: רק שאלות. הקונספט שלכן.</small></div>
-    <div class="ph d5"><div class="n">D5</div><div class="t">פריחה</div><small>CMF, שרטוטים, מיתוג</small></div>
-  </div>
-  <a class="tikcta" href="#tik"><b>מלווה לתיק התהליך</b><span>חמשת השלבים, מה חייב להופיע במצגת בכל פרק, שבעה הרגלים לתיק (יומן הכרעות, אישור לשימוש במידע, קרדיטים ושאלות הכנות), ובדיקת מוכנות לייצוא PDF ←</span></a>
-  <h2 class="sec">הנושאים, לפי החוש החסר</h2>
+  return `<h2 class="sec" style="margin-top:8px">הנושאים, לפי החוש החסר</h2>
   <p class="sec-sub">בחרו את הנושא שלכן. כדאי להציץ גם בנושאים של הקבוצות האחרות באותו חוש; הרבה מקורות משותפים.</p>
   <div class="senses">${groups}</div>
+  <a class="tikcta" href="#tik" style="margin-top:36px"><b>הדרכה: מלווה לתיק התהליך</b><span>חמשת השלבים, מה חייב להופיע במצגת בכל פרק, שבעה הרגלים לתיק, הכוכב שלי ובדיקת מוכנות לייצוא PDF ←</span></a>
   <h2 class="sec">חמש האינטליגנציות של עזרי טרזי</h2>
   <p class="sec-sub">בכל עמוד נושא תמצאו שאלה אחת לכל אינטליגנציה, לשלבי הנביטה וההנצה. השתמשו בהן כדי לבדוק כל אחד מהרעיונות שלכן (לפחות 10).</p>
   <p style="margin-top:28px"><a class="btn" href="#gallery" style="text-decoration:none;display:inline-block">לגלריית ההשראה: ${GALLERY.length} מוצרים שמחליפים חוש ←</a></p>
@@ -1077,8 +1068,9 @@ function tik(){
   const total = TIK.reduce((a,c)=>a+c.must.length,0)+PDFCHECK.length;
   const box=(key,txt)=>{const [sl,tx]=Array.isArray(txt)?txt:["",txt];return `<li><label><input type="checkbox" data-ck="${key}" ${ck[key]?"checked":""}><span>${sl?`<b class="sl">${esc(sl)}</b> `:""}${esc(tx)}</span></label></li>`;};
   const sum = TIK.reduce((a,c)=>a+c.rub.reduce((x,r)=>x+r[1],0),0);
-  return `<div class="crumb"><a href="#home">כל הנושאים</a> · מלווה לתיק</div>
-  <h2 class="ptitle">מלווה לתיק התהליך</h2>
+  return `<div class="crumb"><a href="#home">כל הנושאים</a> · הדרכה</div>
+  <h2 class="ptitle">הדרכה</h2>
+  <p class="lead2">מלווה לתיק התהליך, שלב אחרי שלב.</p>
   <p class="sec-sub" style="margin-top:10px">התיק הוא העותק שלכן של המצגת, ״החוש החסר | מיני־פרויקט בעיצוב מוצר״. הוא גדל לאורך הפרויקט, ובסוף יוצא כקובץ PDF אחד. כאן הכול לפי סדר השקפים: מה חייב להופיע בכל שקף, משימה שמחברת בין האתר, כלי הבינה והמצגת, וטיוטת מחוון. מספרי השקפים הם המספרים שרואים בצד שמאל של העורך ב-Google Slides. סמנו מה כבר נמצא בתיק. הסימון נשמר רק בדפדפן שלכן.</p>
   <section class="stages" style="margin-top:24px" aria-labelledby="stages-h">
     <h2 id="stages-h">חמשת השלבים של הפרויקט</h2>
@@ -1269,8 +1261,8 @@ function route(){
   const p=PROJECTS.find(x=>x.id===id);
   const app=document.getElementById("app");
   if(id==="kochav"){app.innerHTML=kochav();wireKochav();document.title="הכוכב שלי · החוש החסר";window.scrollTo(0,0);return;}
-  if(id==="habits"){app.innerHTML=tik();wireTik();document.title="מלווה לתיק · החוש החסר";document.getElementById("habits-sec").scrollIntoView();return;}
-  if(id==="tik"){app.innerHTML=tik();wireTik();document.title="מלווה לתיק · החוש החסר";window.scrollTo(0,0);return;}
+  if(id==="habits"){app.innerHTML=tik();wireTik();document.title="הדרכה · החוש החסר";document.getElementById("habits-sec").scrollIntoView();return;}
+  if(id==="tik"){app.innerHTML=tik();wireTik();document.title="הדרכה · החוש החסר";window.scrollTo(0,0);return;}
   if(id==="gallery"){app.innerHTML=gallery();wireGallery();document.title="גלריית השראה · החוש החסר";window.scrollTo(0,0);return;}
   app.innerHTML = p ? project(p) : home();
   wire(p);
