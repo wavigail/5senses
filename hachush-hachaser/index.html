@@ -111,7 +111,8 @@ h2.sec{font-size:30px;margin:48px 0 6px}
 .stage>aside small{display:block;font-size:13px;line-height:1.35;margin-top:4px}
 .stage.d1>aside{background:var(--d1);color:#1d3a4b}
 .stage.d2>aside{background:var(--d2);color:#0f3442}
-.stage.d34>aside{background:var(--d3);color:#1d3a4b;border-bottom:12px solid var(--red)}
+.stage.d3>aside{background:var(--d3);color:#1d3a4b}
+.stage.d4>aside{background:var(--d4);color:#fff}
 .stage>div{min-width:0;display:grid;gap:22px}
 .stage h3{font-size:23px;margin-bottom:8px}
 .stage h4{font-size:18px;margin-bottom:6px}
@@ -824,9 +825,12 @@ function project(p){
     <div>${linkList(p.links,p.id)}</div>
   </div></section>
 
-  <section class="stage d34" id="d34-${p.id}"><aside><div class="n">D3·D4</div><div class="t">נביטה והנצה</div><small>רעיונאות, סינון ומודלים</small></aside><div>
-    <div class="nosol"><b>כאן אין פתרונות.</b>רק שאלות. כל אחד מהרעיונות שלכן (לפחות 10) צריך לעבור דרך חמש השאלות האלה.</div>
+  <section class="stage d3" id="d3-${p.id}"><aside><div class="n">D3</div><div class="t">נביטה</div><small>רעיונאות: לפחות 10 רעיונות</small></aside><div>
+    <div class="nosol"><b>NEVITA_HEAD</b>NEVITA_BODY</div>
     <div class="iq">${INTEL.map((i,n)=>`<details ${n===0?"open":""}><summary>${i.n}</summary><div><p class="def">${i.d}</p><p>${esc(p.intel[i.k])}</p></div></details>`).join("")}</div>
+  </div></section>
+
+  <section class="stage d4" id="d4-${p.id}"><aside><div class="n">D4</div><div class="t">הנצה</div><small>סינון, בחירת כיוון ומודלים</small></aside><div>
     <div><h4>שאלות לסינון (מטריצת ההחלטה)</h4><ul class="q">
       <li>איזה רעיון עונה הכי מדויק על הכאב שהגדרתן בחריש, ולא על כאב אחר?</li>
       <li>מה תלמדו ממודל מקרטון בקנה מידה 1:1 שלא תלמדו מסקיצה?</li>
