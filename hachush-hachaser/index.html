@@ -770,7 +770,7 @@ const HATS=[
 const hatIcon=c=>`<svg viewBox="0 0 44 36" aria-hidden="true"><ellipse cx="22" cy="29" rx="20" ry="5" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 29V9q0-5 11-5t11 5v20" fill="${c}" stroke="var(--fg)" stroke-width="1.5"/><path d="M11 22h22" stroke="var(--fg)" stroke-width="1.5" opacity=".55"/></svg>`;
 const SENSES = {hear:{name:"שמיעה",color:"var(--orange)"},see:{name:"ראייה",color:"var(--teal)"},touch:{name:"מגע וטמפרטורה",color:"var(--red)"}};
 const SENSE_ICON = {"see":"<path d=\"M9 25.5 Q24 12 39 25.5 Q24 39 9 25.5Z\" fill=\"#fff\"/><circle cx=\"24\" cy=\"25.5\" r=\"6.2\" fill=\"C\"/><circle cx=\"24\" cy=\"25.5\" r=\"2.4\" fill=\"#fff\"/><path d=\"M11 17.5 Q24 7.5 37 17.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>","hear":"<path d=\"M24.5 9.5 C33 9.5 37 16 35.5 22.5 C34.6 26.6 31 28 30 32 C29 36.8 26 39.5 21.8 38.5 C16.5 37.2 13.5 31.5 13.5 24 C13.5 15 18 9.5 24.5 9.5Z\" fill=\"#fff\"/><path d=\"M19.5 22 C19.5 16.5 23 14.5 26.5 15 C30.5 15.6 31.5 20 29.4 22.7 C27.8 24.7 25.4 24.6 24.6 27.4 C24 29.6 25.4 31 26.6 31.2\" fill=\"none\" stroke=\"C\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>","touch":"<g fill=\"#fff\"><rect x=\"15.5\" y=\"22\" width=\"16\" height=\"16.5\" rx=\"6\"/><rect x=\"15.5\" y=\"12.5\" width=\"3.8\" height=\"15\" rx=\"1.9\"/><rect x=\"20\" y=\"9.5\" width=\"3.8\" height=\"17\" rx=\"1.9\"/><rect x=\"24.5\" y=\"10.5\" width=\"3.8\" height=\"16\" rx=\"1.9\"/><rect x=\"29\" y=\"13.5\" width=\"3.6\" height=\"14\" rx=\"1.8\"/><rect x=\"31\" y=\"21\" width=\"3.8\" height=\"12\" rx=\"1.9\" transform=\"rotate(38 33 27)\"/></g>"};
-const sicon = (k,px=34) => SENSE_ICON[k]?`<svg class="sicon" viewBox="0 0 48 48" width="${px}" height="${px}" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="${SENSES[k].color}"/>${SENSE_ICON[k].replace(/"C"/g,`"${SENSES[k].color}"`)}</svg>`:"";
+const sicon = (k,px=34) => SENSE_ICON[k]?`<svg class="sicon" viewBox="0 0 48 48" width="${px}" height="${px}" aria-hidden="true" focusable="false"><rect width="48" height="48" fill="${SENSES[k].color}"/>${SENSE_ICON[k].replace(/"C"/g,`"${SENSES[k].color}"`)}</svg>`:"";
 
 const GENERAL = [
 {t:"עזרי טרזי (ויקיפדיה)",u:"https://he.wikipedia.org/wiki/%D7%A2%D7%96%D7%A8%D7%99_%D7%98%D7%A8%D7%96%D7%99",p:"d1",k:"שיטה",lang:"HE",s:"מי הוא פרופ׳ עזרי טרזי, מעצב ישראלי ופיתח את שיטת ה-7D."},
@@ -1087,10 +1087,10 @@ function tik(){
   <div class="tprog" aria-live="polite"><div class="bar"><span id="tik-bar"></span></div><b id="tik-count"></b></div>
   <div class="airules"><h3>ארבעה כללים לעבודה עם בינה בתיק</h3><ol>
     <li><b>משתמשות רק בכלי שהמורה אישרה לכן בבית הספר.</b></li>
-    <li><b>הבינה שואלת, אתן עונות.</b> בנביטה ובהנצה היא לא מציעה רעיונות או פתרונות.</li>
-    <li><b>כל טקסט או תמונה מבינה מסומנים.</b> תווית ״בינה״ או צבע כתום, ולידם משפט שלכן: מה שיניתן ולמה.</li>
+    <li><b>הבינה שואלת, אתן עונות.</b></li>
+    <li><b>מה שהגיע מבינה מסומן, וכל הכרעה נרשמת.</b> טקסט או תמונה מבינה מקבלים תווית ״בינה״ או צבע כתום. כל הצעה שהזיזה החלטה, מבינה, מאדם או מחיפוש, נכנסת ליומן ההכרעות בנספחים (שקף 28): אימצתי, שיניתי או פסלתי, ולמה. <a href="#tik" data-jump="habits-sec" style="color:var(--yellow);font-weight:700">איך מנהלים את היומן ←</a></li>
     <li><b>המשתמשים אמיתיים.</b> ציטוטים, ראיונות, תצפיות וצילומים מגיעים רק מהעולם.</li></ol>
-    <p style="margin-top:10px">כל הצעה שהזיזה החלטה, מאדם, מבינה או מחיפוש, נרשמת ב״יומן הכרעות״ בנספחים (שקף 28): אימצתי, שיניתי או פסלתי, ולמה. <a href="#tik" data-jump="habits-sec" style="color:var(--yellow);font-weight:700">לשבעה הרגלים לתיק ←</a></p></div>
+</div>
   <nav class="tjump" aria-label="פרקי התיק">${TIK.map(c=>`<a href="#tik" data-jump="${c.id}" style="background:${c.bg};color:${c.ink}">${c.n==="פתיחה"||c.n==="סיכום"?esc(c.n):c.n+" "+esc(c.t)}</a>`).join("")}<a href="#tik" data-jump="habits-sec" style="border:2px solid var(--fg)">שבעה הרגלים</a><a href="#tik" data-jump="pdf" style="border:2px solid var(--fg)">ייצוא PDF</a></nav>
   ${TIK.map(c=>`<section class="stage tk" id="${c.id}"><aside style="background:${c.bg};color:${c.ink}"><div class="n">${c.n.length<4?c.n:""}</div><div class="t">${esc(c.t)}</div><small>${esc(c.pages)}</small></aside><div>
     ${c.nosol?`<div class="nosol"><b>כאן אין פתרונות.</b>לא מהאתר ולא מכלי הבינה. הרעיונות שלכן בלבד.</div>`:""}
